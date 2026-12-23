@@ -48,7 +48,7 @@ export default function Misses() {
       <p>The start time can be far off too. The pin for Alaska in April 1946 sits in water only 85 metres deep, where waves crawl. That adds about the same delay to every trip, so the clocks still agree, but on a start 175 minutes before the quake. The app never looks at the quake’s time, so it can’t notice.</p>
       <p>The flat ocean uses one speed, 550 km an hour. At 750 its middle miss drops from {km(score.flatKm)} to 361 km, so part of its bad score is that choice of speed.</p>
       <h2>Check me</h2>
-      <p>This is the cleaned table of gauge times behind every number here: {rows.toLocaleString("en-US")} readings, made from NOAA’s tsunami records. The “used” column marks the ones the app got, at most 12 a wave.</p>
+      <p>This is the cleaned table of gauge times I worked from: {rows.toLocaleString("en-US")} readings, made from NOAA’s tsunami records. The “used” column marks the ones the app got, at most 12 a wave.</p>
       <p><a className="main" href="/orphan-wave-gauge-times.csv" download>Download the gauge times (CSV)</a></p>
       <p className="sources">My cleaning is free to use under CC BY 4.0. The records are NOAA’s: NCEI/WDS Global Historical Tsunami Database, <a href="https://doi.org/10.7289/V5PN93H7">doi:10.7289/V5PN93H7</a>. The plan, the scripts and the results are in the open-data folder of the code.</p>
     </Page>

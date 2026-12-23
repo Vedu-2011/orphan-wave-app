@@ -7,7 +7,7 @@ import { Oops, type Readings, type Row } from "./lib";
 const REACH_KM = 60; // the data project's limit for how far a gauge may sit from open sea
 export const place = (p: Spot) => `${Math.abs(p.lat).toFixed(2)}° ${p.lat < 0 ? "S" : "N"}, ${Math.abs(p.lon).toFixed(2)}° ${p.lon < 0 ? "W" : "E"}`;
 /** A time on the person's own clock: minutes as they gave them, or a UTC date. */
-export const clock = (hours: number, zero: number | null) => (zero === null ? `minute ${Math.round(hours * 60)}` : `${new Date(zero + hours * 3.6e6).toISOString().slice(0, 16).replace("T", " ")} UTC`);
+export const clock = (hours: number, zero: number | null) => (zero === null ? `minute ${Math.round(hours * 60)}` : `${new Date(Math.round((zero + hours * 3.6e6) / 6e4) * 6e4).toISOString().slice(0, 16).replace("T", " ")} UTC`);
 
 export type Solved = {
   rows: Row[]; zero: number | null; found: Found; title: string; lines: string[];
@@ -22,6 +22,7 @@ export function solve({ rows, zero }: Readings, set: Settings, fine: Fine, step:
     if (!near) throw new Oops(`${r.gauge} (${r.lat}, ${r.lon}) is more than ${REACH_KM} km from any sea on my map, which runs from 80° S to 80° N. Check that latitude and longitude are not swapped.`);
     return near.square;
   });
+  if (rows.length === 1) throw new Oops(`Can’t tell from one gauge. It fits every spot in the sea equally well. I need at least ${set.min_gauges}.`);
   const readings = rows.map((r, i) => { step(i + 1, rows.length); return { hours: r.hours, trip: fine.trips(squares[i]!) }; });
   const found = locate(readings, set);
   if (!found) throw new Oops("No single spot in the sea can reach all of these gauges. One of them may be on a lake or a closed sea.");

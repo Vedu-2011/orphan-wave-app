@@ -8,7 +8,7 @@ sys.dont_write_bytecode = True; sys.path.insert(0, str(SRC / "scripts"))
 from export_app import CAUSE
 from geo import hav
 from locate import load_T, load_rows, locate
-PICKED = [1762, 1902, 5413, 5802, 2398, 2257]              # the six os2 chose for the first list; the first one is the opener
+PICKED = [1762, 1902, 5413, 5802, 2398, 2257]              # the six chosen in the data project for the first list; the first one is the opener
 WANT = 60                                                  # gauge spots for "Hide one yourself"
 
 def pack(a):

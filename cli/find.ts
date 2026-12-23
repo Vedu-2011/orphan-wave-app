@@ -28,7 +28,7 @@ export async function find(csv: string, now = Date.now(), step: (n: number, of: 
   const depth = await openU16(new Uint8Array(data("depth_05deg.u16.gz")).buffer), set = JSON.parse(data("settings.json").toString()) as Settings;
   const fine = openFine(gunzipSync(readFileSync(new URL("sea-fine.bin.gz", import.meta.url))));
   const s = solve(readings, set, fine, step);
-  return { ...s, depth, text: [s.title, ...s.lines, WARNING].join("\n") };
+  return { ...s, depth, text: [s.title, ...s.lines, ...(s.zero === null ? ["Your times have no date, so I can’t check that this wave is long over. That part is up to you."] : []), WARNING].join("\n") };
 }
 
 async function main([from, to = "source-map.svg", ...rest]: string[]) {

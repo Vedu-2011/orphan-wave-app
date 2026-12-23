@@ -8,9 +8,10 @@ export type Readings = { rows: Row[]; /** the moment hours are counted from, in 
 export const WARNING = "For past waves only. In a real event follow official warnings.";
 const MOST = 200, QUIET_DAYS = 30, SAME_KM = 0.1;
 
-/** Splits CSV text into cells. Handles "quoted, cells" and Windows line ends. Keeps each row's line number. */
+/** Splits CSV text into cells. Handles "quoted, cells", Windows line ends, and tabs or semicolons from a spreadsheet. Keeps each row's line number. */
 function cells(raw: string) {
   const text = raw.replace(/\r\n?/g, "\n");
+  const top = text.trimStart().split("\n", 1)[0]!, comma = top.includes(",") ? "," : top.includes("\t") ? "\t" : top.includes(";") ? ";" : ",";
   const out: { line: number; cells: string[] }[] = [];
   let row: string[] = [], cell = "", quoted = false, line = 1, began = 1;
   const endRow = () => { row.push(cell.trim()); if (row.some(Boolean)) out.push({ line: began, cells: row }); row = []; cell = ""; };
@@ -19,7 +20,7 @@ function cells(raw: string) {
     if (c === "\n") line++;
     if (quoted) { if (c !== '"') cell += c; else if (text[i + 1] === '"') { cell += '"'; i++; } else quoted = false; }
     else if (c === '"') quoted = true;
-    else if (c === ",") { row.push(cell.trim()); cell = ""; }
+    else if (c === comma) { row.push(cell.trim()); cell = ""; }
     else if (c === "\n") { endRow(); began = line; }
     else cell += c;
   }
@@ -28,7 +29,7 @@ function cells(raw: string) {
   return out;
 }
 const COLUMNS = { gauge: ["gauge", "name", "place"], lat: ["latitude", "lat"], lon: ["longitude", "lon", "lng"], time: ["time"] };
-const number = (s: string) => (/^[+-]?(\d+\.?\d*|\.\d+)$/.test(s) ? Number(s) : NaN);
+const number = (raw: string, s = raw.replace(/^\u2212/, "-")) => (/^[+-]?(\d+\.?\d*|\.\d+)$/.test(s) ? Number(s) : NaN);
 
 function time(s: string): { kind: "count" | "date"; hours: number } | null {
   if (/^[+-]?(\d+\.?\d*|\.\d+)$/.test(s)) return { kind: "count", hours: Number(s) / 60 };

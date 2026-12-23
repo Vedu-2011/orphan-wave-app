@@ -6,6 +6,7 @@ import { promisify } from "node:util";
 import { afterAll, describe, expect, it } from "vitest";
 import { find } from "../cli/find";
 import { geojson, readCsv, svg } from "../cli/lib";
+import { clock } from "../cli/solve";
 import { kmBetween } from "../src/engine/grid";
 import { report } from "../src/own/report";
 import { events } from "./helpers/real";
@@ -34,6 +35,14 @@ describe("the CSV", () => {
     [`${HEAD}"A,1,2,5`, /never closed/], [HEAD + "A,1,2,5\n".repeat(201), /most I take is 200/],
     [`${HEAD}A,1,190,5\nB,3,4,6\nC,1,-170,9`, /Lines 2 and 4 \(C\) are the same place/],
   ])("explains a bad file in plain words: %j", (csv, says) => expect(() => readCsv(csv, NOW)).toThrow(says));
+  it("takes a table pasted from a spreadsheet, and a printed minus sign", () => {
+    for (const c of ["\t", ";"]) expect(readCsv(`gauge,latitude,longitude,time\nSitka,57.05,\u2212135.34,174`.replaceAll(",", c), NOW).rows).toEqual([{ gauge: "Sitka", lat: 57.05, lon: -135.34, hours: 2.9 }]);
+  });
+  it("shows every UTC time exactly as it was given", () => {
+    const rows = Array.from({ length: 180 }, (_, i) => new Date(Date.UTC(1995, 8, 21, 20, 20) + i * 7 * 6e4).toISOString().slice(0, 16) + "Z");
+    const r = readCsv(HEAD + rows.map((t, i) => `G${i},${i / 4},${i / 4},${t}`).join("\n"), NOW);
+    expect(r.rows.map((x) => clock(x.hours, r.zero))).toEqual(rows.map((t) => t.replace("T", " ").replace("Z", " UTC")));
+  });
   it("reads old Mac line ends too", () => expect(readCsv(`${HEAD}${ok}174\nB,1,2,5`.replaceAll("\n", "\r"), NOW).rows).toHaveLength(2));
   it("refuses a wave that is happening now or has not happened yet", () => {
     for (const t of ["2026-12-22T10:00Z", "2027-01-05T10:00Z"]) expect(() => read(`${ok}${t}`)).toThrow(/past waves only.*official warnings/);
@@ -58,7 +67,7 @@ describe("the answer", () => {
     // The report a visitor saves from /own.
     const page = report(r, r.depth, "<script>x</script>", "1946-04-01", new Date(NOW));
     expect(r.off).toHaveLength(12); expect(r.off.some((n) => n === 0)).toBe(true); // the middle gauge sets the start
-    for (const part of [r.title, "not a warning tool", "official warnings", "SITKA, AK", "minute 174", "Day of the wave: 1946-04-01", "2026-12-23", "How far to trust it", "<svg"]) expect(page).toContain(part);
+    for (const part of [r.title, "not a warning tool", "official warnings", "SITKA, AK", "minute 174", "as typed in by the person who made this: 1946-04-01", "2026-12-23", "How far to trust it", "<svg"]) expect(page).toContain(part);
     expect(page).not.toContain("<script>"); expect(page).not.toMatch(/NaN|undefined|Infinity|https?:\/\/(?!www\.w3\.org)/);
   }, 120_000);
   it("says \"Can't tell\" with too few gauges, and draws no pin", async () => {
@@ -70,6 +79,7 @@ describe("the answer", () => {
     expect(page).toContain("<h1>Can’t tell where the wave started</h1>"); expect(page).toContain("which is not an answer"); expect(page).not.toContain("translate(");
     expect(geojson([{ gauge: "Hilo", lat: 19.7, lon: 204.9, hours: 1 }], r.found)).toContain("[-155.1,19.7]");
   }, 60_000);
+  it("gives no spot at all for one gauge", async () => { await expect(find(`${HEAD}${ok}174`, NOW)).rejects.toThrow(/Can’t tell from one gauge.*at least 4/); }, 60_000);
   it("names a gauge that is nowhere near the sea", async () => { await expect(find(`${HEAD}Denver,39.7,-105,5`, NOW)).rejects.toThrow(/Denver .* more than 60 km from any sea/); }, 60_000);
 });
 

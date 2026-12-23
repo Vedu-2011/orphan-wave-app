@@ -42,7 +42,7 @@ export default function How() {
       <h2>Is this new?</h2>
       <p>No. Running arrival times backwards is decades old. What I built is a version anyone can run on {events.length} real waves in a browser, with every miss left in.</p>
       <h2>Run your own wave</h2>
-      <p><a href="/own">Paste your own gauge times</a> and get a spot, or “Can’t tell”, with a report to save. The code also has a command-line tool that reads the same list. Both use the solver, limits and sea map that made the scores on this site.</p>
+      <p><a href="/own">Paste your own gauge times</a> and get a spot, or “Can’t tell”, with a report to save. The code also has a command-line tool that reads the same list. Both use the solver on this site, with the limits and sea map behind the scores.</p>
     </Page>
   );
 }

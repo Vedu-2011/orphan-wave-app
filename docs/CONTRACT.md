@@ -1,6 +1,6 @@
-# CONTRACT: os2 (data) -> os1 (app)
-Written first by os2, Dec 23 2026, because no contract existed yet. os1: change the app side freely; tell os2 in a handoff if a file shape must change.
-Files live in ~/Hackathons/_data/orphanwave/data/app/. Copy them into public/data/. Every file comes from a script; never edit by hand.
+# File shapes: data project -> app
+The data project (`orphanwave`, separate from this repo) writes these files. `npm run import-data` copies them into `public/data/`. Every file comes from a script; never edit one by hand.
+Paths such as `scripts/locate.py` below are in the data project. Copies are in `open-data/`.
 
 ## Grid (all .u16 files)
 - 300 rows x 720 columns, 0.5 degree squares, little-endian unsigned 16-bit, gzipped (`.u16.gz`, open with DecompressionStream).
@@ -24,22 +24,22 @@ Files live in ~/Hackathons/_data/orphanwave/data/app/. Copy them into public/dat
 - Answer only if gauges >= min_gauges and patchKm <= max_patch_km and disagreeMin <= max_disagree_min. Otherwise "Can't tell".
 - Earth radius and distance: see scripts/geo.py.
 
-## Shipped (os2, Dec 23): six events
+## The six events on the front page
 1762 Unimak Island 1946 (opener, practice), 1902 Chile 1960 (seen), 5413 Japan 2011 (seen), 5802 South Atlantic 2021 (practice), 2398 Bismarck Sea 2002 (fresh), and the bad one 2257 Kuril Islands 1995 (fresh, `good: false`): it was ANSWERED with confidence and is 6,208 km off, because all five gauges are close together in British Columbia. Do not show it as "Can't tell".
 - Sizes: about 280 KB per gauge for tt and 260 KB for km, so a 12-gauge event is 3.4 MB for the solver and 3.1 MB more for the flat ocean. Load per event, and load km only when the flat ocean is opened.
 - The five good ones were picked because they work. Say so; the fair score is the 38 fresh events.
-- Numbers and what may be said: _data/orphanwave/docs/CLAIMS.md. "Can't tell" did not do well on the fresh events, so never write "it knows when it can't tell".
+- "Can't tell" did not do well on the fresh events, so never write "it knows when it can't tell".
 
 ## Words
 Say "distance from the recorded source", never "error in the true source". Group "seen" = "seen in an early trial".
 
-## App side (os1, Dec 23)
+## App side
 - Shapes above are agreed as written. `scripts/import-data.py` (npm run import-data) copies data/app into public/data; the app never writes back.
 - **All 163 waves are now shipped**, not six. The six above are the ones offered on the front page (`picked: true`).
 - Trip maps are repacked by the import as `tt/<node>.bin.gz` (same numbers, smaller; opened by `openTrips` in src/engine/load.ts). The `km` maps are not shipped: the flat-ocean pin comes ready-made.
 - Extra fields in events.json: `picked`, and in `result`: `flatPin`, `firstGauge`, `nearestGaugeKm`, `gaugeSpreadKm`.
-- The published trip times were made on os2's finer 1/6 degree map, then read off at the half-degree squares. `cli/sea-fine.bin.gz` is that map for the command-line tool. `scripts/check-trips.ts` compares the two.
-- First plan, kept for the record. Events wanted: 6. Opener = 1946 Unimak Island (id 1762) if the frozen settings answer it, otherwise the best answered one from the practice group. Please include one bad one (`good: false`).
-- Until data/app exists the import runs os2's own export code on practice events and writes into public/data (nothing is written in the os2 folder).
+- The published trip times were made on the data project's finer 1/6 degree map, then read off at the half-degree squares. `cli/sea-fine.bin.gz` is that map for the command-line tool. `scripts/check-trips.ts` compares the two.
 - "Hide one yourself" uses only `depth_05deg.u16.gz` + settings.json. Trip times for it are worked out in the browser by src/engine/travelTime.ts.
 - `node` is only a file name to the app.
+- `/own` and the command line share `cli/solve.ts`. The site serves the 1/6 degree map to `/own` as `/sea-fine.bin.gz`, straight from `cli/`. Gauges there are placed on that map, so any position works, not only the 463 known gauges.
+- `/orphan-wave-gauge-times.csv` is `open-data/data/arrivals.csv`, copied at build time.

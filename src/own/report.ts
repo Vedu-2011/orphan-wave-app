@@ -15,13 +15,13 @@ export const LIMITS = [
 
 /** One file that opens in any browser and prints: what went in, what came out, and how far to trust it. */
 export function report(s: Solved, depth: ArrayLike<number>, csv: string, day: string, made: Date) {
-  const { rows, zero, found, title, lines, off } = s, when = zero === null ? day : new Date(zero).toISOString().slice(0, 10);
+  const { rows, zero, found, title, lines, off } = s, when = zero === null ? `Day of the wave, as typed in by the person who made this: ${day}` : `First arrival on the list: ${clock(0, zero)}`;
   const row = (cells: string[], tag = "td") => `<tr>${cells.map((c) => `<${tag}>${safe(c)}</${tag}>`).join("")}</tr>`;
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${safe(title)} | Orphan Wave report</title>
 <style>body{font:16px/1.5 "Instrument Sans",Helvetica,Arial,sans-serif;color:#062b38;background:#fff;max-width:860px;margin:0 auto;padding:32px 20px}h1{font-size:34px;line-height:1.1;margin:0 0 12px}h2{font-size:22px;margin:36px 0 8px}p{margin:8px 0}.stop{background:#f3dfa6;padding:12px 16px;border-radius:8px;font-weight:600}svg{display:block;width:100%;height:auto;margin-top:20px;border-radius:8px}.wide{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:6px 14px 6px 0;vertical-align:top}tr:nth-child(even) td{background:#eef6f5}pre{background:#eef6f5;padding:14px;border-radius:8px;overflow-x:auto;font-size:13px}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}@media print{body{padding:0}pre{white-space:pre-wrap}}</style></head><body><main>
 <h1>${safe(title)}</h1>
-<p>Day of the wave: ${safe(when)}. Report made ${made.toISOString().slice(0, 10)} with Orphan Wave, from ${rows.length} gauge ${rows.length === 1 ? "time" : "times"}.</p>
+<p>${safe(when)}. Report made ${made.toISOString().slice(0, 10)} with Orphan Wave, from ${rows.length} gauge ${rows.length === 1 ? "time" : "times"}.</p>
 <p class="stop">${NOT_A_WARNING} ${WARNING}</p>
 ${lines.map((l) => `<p>${safe(l)}</p>`).join("\n")}
 ${svg(depth, rows, found, title)}

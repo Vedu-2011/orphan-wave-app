@@ -3,21 +3,51 @@ Finds where a past tsunami started, using only the times it reached each tide ga
 
 **For past waves only. In a real event follow official warnings.**
 
+![The 1946 Alaska wave on the globe](docs/screenshots/screens/laptop-first.jpg)
+
+## Why
+Some old tsunamis were written down only by the clocks they reached. The wave's trip can be run backwards: a long wave moves at √(g × depth), so each gauge gives a guess at the start time for every square of sea. Where the guesses agree best is the best spot. The idea is decades old. What I built is a version anyone can run, tested on 163 real waves, with the bad misses left in.
+
+## How well it does
+I fixed the plan, then scored 38 test waves once.
+
+| | Middle miss from the recorded source |
+|---|---|
+| Orphan Wave | 126 km (95% range 92 to 284) |
+| Guess the first gauge the wave reached | 228 km |
+| Same search on a flat ocean | 448 km |
+
+Read these with it:
+- 7 of the 38 are more than 1,000 km off.
+- The gap to the first-gauge guess runs from -8 to 198 km, so it touches zero.
+- The 126 km counts 31 waves where the app says "Can't tell". That label did badly: the 7 waves it answered have a middle miss of 246 km, the 31 it refused 111 km.
+- The recorded source is an estimate too, so I say "distance from the recorded source".
+
+Work every number out again, about half a minute, with Python 3 and NumPy:
+```
+python3 scripts/rescore.py
+```
+
+## Run it
+I used Node 25. Next.js needs at least 20.9.
 ```
 npm install
-npm run dev          # http://localhost:3160
-npm test             # solver, data and command-line tests
-npm run lint
-npm run e2e          # builds, then runs the browser tests
+npm run dev              # http://localhost:3160
+npm test                 # solver, data and command-line tests
+npm run typecheck && npm run lint
+npx playwright install chromium
+npm run e2e              # builds, then runs the browser tests
+npm run open-data:check  # the open data is unchanged
 ```
 
 ## Pages
 - `/` finds the 1946 wave, or any other: `/?wave=<id>`. You can also hide a wave yourself and break a gauge's clock.
+- `/own` takes your own gauge times, gives a best spot or "Can't tell", and saves a report. Nothing you paste leaves your browser.
 - `/waves` lists every wave with its miss, and compares the app with two simple guesses.
-- `/misses` shows every test wave that came out more than 1,000 km off, and why.
+- `/misses` shows every test wave that came out more than 1,000 km off and why, what one broken clock does, and the table to download.
 - `/how` is one worked example to check with a calculator.
 
-## On your own list of gauges
+## The same thing from the command line
 ```
 npm run find -- examples/alaska-1946.csv map.svg
 ```
@@ -26,12 +56,24 @@ The CSV starts with the line `gauge,latitude,longitude,time`. Times can be:
 - hours and minutes: `2:54`. Past midnight keep counting: `26:30`
 - UTC dates: `1946-04-01T15:23Z`. The wave must be at least 30 days old
 
-Only the gaps between the times matter. End the map's name in `.svg` for a picture or `.geojson` for map software. `examples/kuril-1995.csv` is a wave the tool gets badly wrong while sounding sure.
+Tabs or semicolons from a spreadsheet work too. Only the gaps between the times matter. End the map's name in `.svg` for a picture or `.geojson` for map software. `examples/kuril-1995.csv` is a wave the tool gets badly wrong while sounding sure.
 
 ## What is where
 - `src/engine/`: wave speed, trip times, the search, and when to say "Can't tell"
 - `cli/`: the command-line tool. Same solver, same settings
+- `src/own/`: the worker and the report behind `/own`
 - `src/components/`, `src/app/`: the globe, the charts and the pages
-- `public/data/`: made by `npm run import-data`, never edited by hand. File shapes: [docs/CONTRACT.md](docs/CONTRACT.md)
+- `public/data/`: made by `npm run import-data`, which needs my data project. Never edited by hand. File shapes: [docs/CONTRACT.md](docs/CONTRACT.md)
+- [open-data/](open-data/README.md): the gauge times, every row I threw out and why, the plan, the scripts and the results
 - `scripts/check-trips.ts`: checks the tool's trip times against the published ones
-- [docs/CREDITS.md](docs/CREDITS.md): data, code and AI use
+
+## Built with
+TypeScript, Next.js (static export), React, web workers, canvas, SVG and plain CSS. Python and NumPy for the data. Vitest, Playwright and axe for tests. No server, no database, no AI model in the app.
+
+## What was hard
+- **Clocks.** With one gauge set 3 hours late, the pin moved more than 1,000 km in 18% of 160 tries.
+- **Gauges on one coast.** For the Kuril Islands wave of 1995, all five are in British Columbia. The app answers with confidence and is 6,208 km off.
+- **Knowing when to stop.** On practice waves the ones my "Can't tell" rule let through did a bit better than the ones it stopped (102 km against 123). On the test waves they did worse. I left the rule alone, because changing it after seeing the score would be cheating.
+
+## Credits and licence
+[docs/CREDITS.md](docs/CREDITS.md) lists the data, code, fonts and AI use. Claude (Anthropic) wrote the code, tests and docs to my plan. Code is [MIT](LICENSE). My part of the tables is CC BY 4.0, with NOAA cited: [open-data/LICENSE-DATA.md](open-data/LICENSE-DATA.md).

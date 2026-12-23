@@ -5,7 +5,7 @@ import { CELLS, type Found, type Reading, type Settings } from "./types";
 /**
  * Try every sea square as the start. Each gauge then says when the wave left: its clock minus the trip time.
  * At the true start all gauges say the same time. The pin is the square where they disagree least.
- * Same maths as scripts/locate.py in lane os2, which makes the published score.
+ * Same maths as open-data/scripts/locate.py, which makes the published score.
  */
 export function locate(readings: Reading[], set: Settings): Found | null {
   const n = readings.length;

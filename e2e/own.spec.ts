@@ -56,7 +56,18 @@ test("a run can be stopped, and a failed download can be tried again", async ({ 
   await page.getByRole("button", { name: "Try Alaska, 1946" }).click();
   await page.getByRole("button", { name: "Stop" }).click();
   await expect(page.getByRole("status")).toHaveText("");
+  const go = page.getByRole("button", { name: "Find where it started" }); await expect(go).toBeFocused(); // the keyboard keeps its place
   await page.getByRole("button", { name: "Try Kuril Islands, 1995" }).click();
   await expect(page.locator("#answer")).toContainText("Best fit", { timeout: 80_000 });
   await expect(page.getByText(/This one fools me/)).toBeVisible();
+  await go.click(); await expect(page.locator(".result")).toHaveCount(0);
+  await expect(page.locator("#answer")).toContainText("Best fit", { timeout: 80_000 }); await expect(page.getByText(/This one fools me/)).toBeVisible(); // the warning stays on a second run
+});
+test("on a slow line the buttons wait until they work", async ({ page }) => {
+  let hold = true;
+  await page.route("**/*.js", async (r) => { while (hold) await new Promise((ok) => setTimeout(ok, 100)); await r.continue(); });
+  await page.goto("/own", { waitUntil: "commit" });
+  const go = page.getByRole("button", { name: "Try Alaska, 1946" });
+  await expect(go).toBeDisabled(); hold = false;
+  await go.click(); await expect(page.getByRole("status")).not.toHaveText("");
 });

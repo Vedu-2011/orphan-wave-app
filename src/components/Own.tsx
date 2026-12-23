@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { clock, type Solved } from "../../cli/solve";
 import type { OwnAsk, OwnTell } from "../own/worker";
 import { late, report } from "../own/report";
@@ -12,14 +12,16 @@ const SHAPE = "gauge,latitude,longitude,time\nSitka,57.05,-135.34,174\nHonolulu,
 
 export function Own({ examples }: { examples: Example[] }) {
   const [csv, setCsv] = useState(""), [day, setDay] = useState(""), [step, setStep] = useState(""), [oops, setOops] = useState(""), [answer, setAnswer] = useState<Answer | null>(null);
-  const worker = useRef<Worker | null>(null), title = useRef<HTMLHeadingElement>(null), picker = useRef<HTMLInputElement>(null);
+  const worker = useRef<Worker | null>(null), title = useRef<HTMLHeadingElement>(null), picker = useRef<HTMLInputElement>(null), go = useRef<HTMLButtonElement>(null);
+  const awake = useSyncExternalStore(() => () => {}, () => true, () => false), busy = !awake || !!step; // on a slow line, no button should take a tap and do nothing
   useEffect(() => () => worker.current?.terminate(), []);
   useEffect(() => { if (answer) { title.current?.focus({ preventScroll: true }); title.current?.scrollIntoView({ block: "start" }); } }, [answer]);
 
   const change = (to: { csv?: string; day?: string }) => { stop(); setOops(""); setAnswer(null); if (to.csv !== undefined) setCsv(to.csv); if (to.day !== undefined) setDay(to.day); };
   /** A run can be stopped at any time. The next one starts a fresh worker. */
   function stop() { if (step) { worker.current?.terminate(); worker.current = null; setStep(""); } }
-  function find(text = csv, on = day, note?: string) {
+  function find(text = csv, on = day) {
+    const note = examples.find((x) => x.csv === text)?.note;
     const failed = () => { worker.current?.terminate(); worker.current = null; setStep(""); setOops("The sea map did not load. Check your connection and try again."); };
     setOops(""); setAnswer(null); setStep("Reading your list");
     try { worker.current ??= new Worker(new URL("../own/worker.ts", import.meta.url), { type: "module" }); } catch { return failed(); }
@@ -42,18 +44,18 @@ export function Own({ examples }: { examples: Example[] }) {
     <>
       <form className="own" onSubmit={(e) => { e.preventDefault(); find(); }}>
         <div className="row">
-          {examples.map((x) => <button key={x.name} type="button" disabled={!!step} onClick={() => { setCsv(x.csv); setDay(x.day); find(x.csv, x.day, x.note); }}>Try {x.name}</button>)}
-          <button type="button" disabled={!!step} onClick={() => picker.current?.click()}>Open a CSV file</button>
+          {examples.map((x) => <button key={x.name} type="button" disabled={busy} onClick={() => { setCsv(x.csv); setDay(x.day); find(x.csv, x.day); }}>Try {x.name}</button>)}
+          <button type="button" disabled={busy} onClick={() => picker.current?.click()}>Open a CSV file</button>
           <input ref={picker} type="file" accept=".csv,text/csv,text/plain" hidden onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ""; if (f) f.text().then((t) => change({ csv: t }), () => setOops("I can’t read that file.")); }} />
         </div>
-        <label htmlFor="day">Day of the wave</label>
+        <label htmlFor="day">Day of the wave (not needed if your times are dates)</label>
         <input id="day" type="date" value={day} onChange={(e) => change({ day: e.target.value })} />
         <label htmlFor="times">Gauge times, one gauge on each line</label>
         <textarea id="times" rows={9} spellCheck={false} autoCapitalize="off" autoCorrect="off" value={csv} placeholder={SHAPE} aria-describedby="shape" onChange={(e) => change({ csv: e.target.value })} />
         <p id="shape">First line: gauge,latitude,longitude,time. West and south are minus. Times can be minutes (174), hours and minutes (2:54) or UTC dates (1946-04-01T15:23Z). Any shared zero works. Nothing you paste leaves your browser.</p>
         <div className="row">
-          <button className="main" disabled={!!step}>Find where it started</button>
-          {step && <button type="button" onClick={stop}>Stop</button>}
+          <button ref={go} className="main" disabled={busy}>Find where it started</button>
+          {step && <button type="button" onClick={() => { stop(); requestAnimationFrame(() => go.current?.focus()); }}>Stop</button>}
         </div>
         <p role="status" className="step">{step}</p>
         {oops && <p role="alert" className="note">{oops}</p>}

@@ -8,3 +8,4 @@ playwright-report
 .netlify
 .env*
 .DS_Store
+docs/GATE.md

@@ -24,10 +24,10 @@ npm run open-data:check              # these copies are unchanged (needs npm ins
 | `settings.json` | the frozen settings |
 | `scripts/` | cleaning, trip times, solver, score and tests |
 | `results/` | one row per wave, one row per gauge, and the summaries |
-| `recount/` | a second program that worked the score out again, with its complaints in `RECOUNT.md` |
+| `recount/` | a second program that worked the score out again. A separate Claude agent wrote it, and its complaints are in `RECOUNT.md` |
 | `story/` | the broken-clock check, run after the score and not in the plan |
 
-These are copies from my data project. Three things there are not here: NOAA's raw downloads, the trip-time files (`travel.py` makes them, and the same trips are repacked in `../public/data/tt`), and the tables of times typed in from papers, because one paper is under copyright. So links to `docs/CLAIMS.md` or `data/published_*` inside the copies go nowhere.
+These are copies from my data project. Three things there are not here: NOAA's raw downloads, the trip-time files (`travel.py` makes them, and the same trips are repacked in `../public/data/tt`), and the tables of times taken from papers, because one paper is under copyright (the few numbers I compared with it are listed in LICENSE-DATA.md). So links to `docs/CLAIMS.md` or `data/published_*` inside the copies go nowhere.
 
 ## Columns
 **arrivals.csv**
@@ -62,9 +62,10 @@ Do this in a copy of the folder. It downloads NOAA's files and takes hours.
 cp -R open-data ../orphan-wave-rerun && cd ../orphan-wave-rerun
 python3.12 -m venv .venv && . .venv/bin/activate && pip install -r requirements.txt
 cd scripts
-python fetch_catalogue.py            # NOAA's waves and gauge times, into raw/
+python fetch_catalogue.py            # NOAA's waves and gauge times, into ../raw/
+mkdir -p ../raw/etopo
 #   put the ETOPO 2022 60 second surface file (link in docs/CREDITS.md) here:
-#   raw/etopo/ETOPO_2022_v1_60s_N90W180_surface.nc
+#   ../raw/etopo/ETOPO_2022_v1_60s_N90W180_surface.nc
 python make_grid.py                  # sea depth on 10-minute squares
 python clean.py                      # kept and dropped rows
 python travel.py 2                   # trip times from every gauge, the slow part
