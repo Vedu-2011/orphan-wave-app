@@ -1,15 +1,15 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 const WARNING = "For past waves only. In a real event follow official warnings.";
-const PAGES = [["/waves", "waves"], ["/misses", "misses"], ["/how", "how"]] as const;
+const PAGES = [["/waves", "waves"], ["/misses", "misses"], ["/how", "how"], ["/own", "own"]] as const;
 const shot = (p: Page, name: string, fullPage = false) => p.screenshot({ path: `docs/screenshots/screens/${test.info().project.name}-${name}.jpg`, type: "jpeg", quality: 72, fullPage });
 
 for (const [path, name] of PAGES) test(`${path}: loads clean, fits the screen, keeps the warning, no axe problems`, async ({ page }) => {
   const errors: string[] = []; page.on("pageerror", (e) => errors.push(e.message)); page.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); });
   await page.goto(path); await page.waitForLoadState("networkidle");
   await expect(page.locator("h1")).toHaveCount(1);
-  await expect(page.locator("nav a[aria-current]")).toHaveCount(1);
-  await expect(page.getByText(WARNING)).toBeInViewport();
+  await expect(page.locator("nav a[aria-current]")).toHaveCount(path === "/own" ? 0 : 1); // /own opens from the first screen, not the menu
+  await expect(page.locator(".last")).toBeInViewport({ ratio: 1 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
   // Every link and button is at least 24 px tall, unless it sits inside a sentence.
   expect(await page.evaluate(() => [...document.querySelectorAll("a, button")].filter((e) => { const b = e.getBoundingClientRect(); return b.height > 0 && b.height < 24 && !e.closest("p, figcaption"); }).map((e) => e.outerHTML.slice(0, 80)))).toEqual([]);

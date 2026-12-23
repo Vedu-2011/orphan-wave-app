@@ -1,7 +1,7 @@
 import { CELLS, COLS, ROWS } from "./types";
 
 /** Some hosts unzip the file on the way. Only unzip it here if it still is a gzip file. */
-async function unzip(bytes: ArrayBuffer): Promise<ArrayBuffer> {
+export async function unzip(bytes: ArrayBuffer): Promise<ArrayBuffer> {
   const b = new Uint8Array(bytes);
   return b[0] === 0x1f && b[1] === 0x8b ? new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer() : bytes;
 }

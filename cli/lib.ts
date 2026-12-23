@@ -41,9 +41,12 @@ function time(s: string): { kind: "count" | "date"; hours: number } | null {
   return at.getUTCMonth() === mo - 1 && at.getUTCDate() === d && h < 24 && mi < 60 && sec < 60 ? { kind: "date", hours: at.getTime() / 3.6e6 } : null;
 }
 
+export function mustBePast(at: number, now: number) {
+  if (at > now - QUIET_DAYS * 864e5) throw new Oops(`This tool is for past waves only, at least ${QUIET_DAYS} days old. For a wave happening now, follow official warnings.`);
+}
 export function readCsv(text: string, now: number): Readings {
   const [head, ...body] = cells(text.replace(/^\uFEFF/, ""));
-  if (!head) throw new Oops("The file is empty.");
+  if (!head) throw new Oops("The list is empty.");
   const names = head.cells.map((c) => c.toLowerCase());
   const at = Object.fromEntries(Object.entries(COLUMNS).map(([k, words]) => {
     const i = names.findIndex((n) => words.includes(n));
@@ -70,7 +73,7 @@ export function readCsv(text: string, now: number): Readings {
   });
   if (kind !== "date") return { rows, zero: null };
   const first = rows.reduce((a, r) => Math.min(a, r.hours), Infinity), last = rows.reduce((a, r) => Math.max(a, r.hours), -Infinity);
-  if (last * 3.6e6 > now - QUIET_DAYS * 864e5) throw new Oops(`This tool is for past waves only, at least ${QUIET_DAYS} days old. For a wave happening now, follow official warnings.`);
+  mustBePast(last * 3.6e6, now);
   return { rows: rows.map((r) => ({ ...r, hours: r.hours - first })), zero: first * 3.6e6 };
 }
 
@@ -93,7 +96,7 @@ export function geojson(rows: Row[], found: Found) {
   }) + "\n";
 }
 
-const safe = (s: string) => s.replace(/[\u0000-\u0008\u000b-\u001f]/g, "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
+export const safe = (s: string) => s.replace(/[\u0000-\u0008\u000b-\u001f]/g, "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
 /** A flat world map with the pin's longitude in the middle: 2 units per square, north up. */
 export function svg(depth: ArrayLike<number>, rows: Row[], found: Found, title: string) {
   const shift = COLS / 2 - (found.square % COLS), S = 2, W = COLS * S, H = ROWS * S, TOP = 64, FOOT = 40;

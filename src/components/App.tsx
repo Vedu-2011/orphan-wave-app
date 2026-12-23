@@ -217,6 +217,7 @@ export function App({ children }: { children?: React.ReactNode }) {
         <div className="act">
           {note && <p role="alert" className="note">{note}</p>}
           {(phase === "loading" || phase === "ready") && <button ref={main} className="main" disabled={phase === "loading"} onClick={() => event && find(event)}>Find where {event ? `the ${event.year} wave` : "it"} started</button>}
+          {(phase === "loading" || phase === "ready") && <a className="own-link" href="/own">Use your own gauge times</a>}
           {phase === "error" && <button ref={main} className="main" onClick={() => location.reload()}>Reload</button>}
           {phase === "pick" && <><button ref={main} className="main" onClick={() => { picks.current = 0; anySpot(); }}>Pick a spot for me</button>{event && <button onClick={() => find(event)}>Back to {event.year}</button>}</>}
           {phase === "done" && result && (result.hidden

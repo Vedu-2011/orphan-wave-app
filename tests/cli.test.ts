@@ -7,6 +7,7 @@ import { afterAll, describe, expect, it } from "vitest";
 import { find } from "../cli/find";
 import { geojson, readCsv, svg } from "../cli/lib";
 import { kmBetween } from "../src/engine/grid";
+import { report } from "../src/own/report";
 import { events } from "./helpers/real";
 
 const NOW = Date.UTC(2026, 11, 23), HEAD = "gauge,latitude,longitude,time\n", ok = "Sitka,57.05,-135.34,";
@@ -54,12 +55,19 @@ describe("the answer", () => {
     expect(map.match(/<circle/g)).toHaveLength(12); expect(map).toContain("official warnings");
     const geo = JSON.parse(geojson(r.rows, r.found)) as { features: { geometry: { coordinates: number[][] }; properties: { what: string } }[] };
     expect(geo.features).toHaveLength(14); expect(geo.features[0]!.geometry.coordinates).toHaveLength(r.found.patch.length); expect(geo.features[1]!.properties.what).toBe("pin");
+    // The report a visitor saves from /own.
+    const page = report(r, r.depth, "<script>x</script>", "1946-04-01", new Date(NOW));
+    expect(r.off).toHaveLength(12); expect(r.off.some((n) => n === 0)).toBe(true); // the middle gauge sets the start
+    for (const part of [r.title, "not a warning tool", "official warnings", "SITKA, AK", "minute 174", "Day of the wave: 1946-04-01", "2026-12-23", "How far to trust it", "<svg"]) expect(page).toContain(part);
+    expect(page).not.toContain("<script>"); expect(page).not.toMatch(/NaN|undefined|Infinity|https?:\/\/(?!www\.w3\.org)/);
   }, 120_000);
   it("says \"Can't tell\" with too few gauges, and draws no pin", async () => {
     const r = await find(`${HEAD}${ok}174\nHonolulu,21.3,-157.9,274`, NOW);
     expect(r.text).toMatch(/^Can’t tell.*\nI need at least 4 gauges and you gave 2/);
     expect(svg(r.depth, r.rows, r.found, r.title)).not.toContain('translate(');
     expect(geojson(r.rows, r.found)).toContain("not an answer");
+    const page = report(r, r.depth, "", "1946-04-01", new Date(NOW));
+    expect(page).toContain("<h1>Can’t tell where the wave started</h1>"); expect(page).toContain("which is not an answer"); expect(page).not.toContain("translate(");
     expect(geojson([{ gauge: "Hilo", lat: 19.7, lon: 204.9, hours: 1 }], r.found)).toContain("[-155.1,19.7]");
   }, 60_000);
   it("names a gauge that is nowhere near the sea", async () => { await expect(find(`${HEAD}Denver,39.7,-105,5`, NOW)).rejects.toThrow(/Denver .* more than 60 km from any sea/); }, 60_000);

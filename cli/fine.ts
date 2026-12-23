@@ -1,4 +1,3 @@
-import { gunzipSync } from "node:zlib";
 import { shortest } from "../src/engine/travelTime";
 import { kmBetween } from "../src/engine/grid";
 import { CELLS, COLS, ROWS, type Spot } from "../src/engine/types";
@@ -12,8 +11,9 @@ const MOVES = [[0, 1], [1, 0], [1, 1], [1, -1], [1, 2], [1, -2], [2, 1], [2, -1]
 const POND = 300; // fewer joined-up squares than this is a lake
 const spot = (s: number): Spot => ({ lat: -80 + (Math.floor(s / NX) + 0.5) * D, lon: -180 + ((s % NX) + 0.5) * D });
 
-export function openFine(gz: Uint8Array) {
-  const raw = gunzipSync(gz), slow = new Float32Array(N).fill(NaN); // hours per km, NaN = land
+/** Takes the unzipped bytes of sea-fine.bin.gz. Runs in Node and in the browser. */
+export function openFine(raw: Uint8Array) {
+  const slow = new Float32Array(N).fill(NaN); // hours per km, NaN = land
   if (raw.length !== N * 2) throw new Error("The fine sea map is damaged");
   for (let s = 0; s < N; s++) { const v = raw[s]! | (raw[N + s]! << 8); if (v) slow[s] = Math.exp(LOW + ((v - 1) / 65534) * (HIGH - LOW)); }
 
