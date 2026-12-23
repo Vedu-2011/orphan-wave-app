@@ -39,7 +39,7 @@ export default function Misses() {
       <p>Great quakes do badly. The test had only {score.bigEvents} of magnitude 8 or more, and their middle miss was {km(score.bigMedianKm)}. {score.bigOver1000} of the {score.bigEvents} are on this page.</p>
       <p>“Can’t tell” is a poor judge. It refused {score.refused} of {score.events} waves, and many of those pins were good. It also let the Kuril Islands wave of 1995 through.</p>
       <p>My sea map has squares about 18 km wide, and the pin can only land on a half-degree square, about 55 km from north to south. Harbours, bays and narrow straits are smaller than that, so a wave’s last few minutes to a gauge are a guess.</p>
-      <p>The start time can be far off too. The 1946 pin sits in water only 85 metres deep, where waves crawl. That adds about the same delay to every trip, so the clocks still agree, but on a start 175 minutes before the quake. The app never looks at the quake’s time, so it can’t notice.</p>
+      <p>The start time can be far off too. The pin for Alaska in April 1946 sits in water only 85 metres deep, where waves crawl. That adds about the same delay to every trip, so the clocks still agree, but on a start 175 minutes before the quake. The app never looks at the quake’s time, so it can’t notice.</p>
       <p>The flat ocean uses one speed, 550 km an hour. At 750 its middle miss drops from {km(score.flatKm)} to 361 km, so part of its bad score is that choice of speed.</p>
     </Page>
   );

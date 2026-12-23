@@ -40,7 +40,7 @@ export async function find(csv: string, now = Date.now(), step: (n: number, of: 
   const why = found.why === "few-gauges" ? `I need at least ${set.min_gauges} gauges and you gave ${rows.length}.`
     : found.why === "wide-patch" ? `Places up to ${Math.round(found.patchKm).toLocaleString("en-US")} km apart fit these clocks almost equally well.`
     : `Even at the best spot, the gauges disagree by ${Math.round(found.disagreeMin)} minutes on when the wave began.`;
-  const title = found.answered ? `The wave started near ${spot}` : "Can’t tell where the wave started";
+  const title = found.answered ? `Best fit: the wave started near ${spot}` : "Can’t tell where the wave started";
   const text = found.answered
     ? `${title}\nCounting back from there, it left at about ${began}. If that spot is in shallow water, the time can be hours early.\nThe gauges disagree by ${Math.round(found.disagreeMin)} minutes there. Spots within about ${Math.round(found.patchKm)} km fit almost as well.\nA pin can still be far off. Read "Where it fails" on the site.`
     : `${title}\n${why}\nThe best single spot is ${spot}, but don’t trust it.`;

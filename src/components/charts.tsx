@@ -1,7 +1,11 @@
 import { fresh } from "../data/read";
 import score from "../../public/data/score.json";
 import { Dots, type Dot } from "./Dots";
-import { eventName, km } from "./words";
+import { eventDate, km, wavePlace } from "./words";
+import type { EventFile } from "../engine/messages";
+
+/** Many places repeat, so a dot is named by its date too. */
+const dated = (e: EventFile) => `${wavePlace(e)}, ${eventDate(e)}`;
 
 const LOW = 10, HIGH = 20000, TICKS = [10, 100, 1000, 10000];
 /** Misses run from 19 km to 15,697 km, so each step along the scale is ten times the last. */
@@ -26,10 +30,10 @@ function lanes(values: number[]) {
 export function ThreeWays() {
   return (
     <figure className="ways">
-      <figcaption>Each dot is one of the {score.events} test waves. Farther right is a bigger miss, and the bar marks the middle wave.</figcaption>
+      <figcaption>Each dot is one of the {score.events} test waves. Farther right is a bigger miss, and the bar marks the middle wave. The same numbers are in <a href="/waves">a table</a>.</figcaption>
       {WAYS.map((w) => {
         const xs = fresh.map((e) => along(e.result[w.key])), l = lanes(xs);
-        const dots: Dot[] = fresh.map((e, i) => ({ id: e.id, x: xs[i]!, y: (l.of[i]! + 0.7) / (Math.max(l.n, 7) + 0.4), km: e.result[w.key], text: `${eventName(e)}: ${km(e.result[w.key])}`, to: `/?wave=${e.id}` }));
+        const dots: Dot[] = fresh.map((e, i) => ({ id: e.id, x: xs[i]!, y: (l.of[i]! + 0.7) / (Math.max(l.n, 7) + 0.4), km: e.result[w.key], text: `${dated(e)}: ${km(e.result[w.key])}`, to: `/?wave=${e.id}` }));
         return (
           <div key={w.key} className={w.key === "missKm" ? "way mine" : "way"}>
             <h3>{w.name} <b>{km(w.mid)}</b></h3>
@@ -46,10 +50,10 @@ export function ThreeWays() {
 }
 export function FarFromGauges() {
   const dots: Dot[] = fresh.map((e) => ({ id: e.id, x: along(e.result.nearestGaugeKm), y: along(e.result.missKm), km: e.result.missKm, hollow: !e.result.answered, to: `/?wave=${e.id}`,
-    text: `${eventName(e)}: ${km(e.result.missKm)} off, nearest gauge ${km(e.result.nearestGaugeKm)} away` }));
+    text: `${dated(e)}: ${km(e.result.missKm)} off, nearest gauge ${km(e.result.nearestGaugeKm)} away` }));
   return (
     <figure className="far mine">
-      <figcaption>Up is a bigger miss. Right is a longer way to the nearest gauge I used. Filled dots are the {score.answered} waves the app answered.</figcaption>
+      <figcaption>Up is a bigger miss. Right is a longer way to the nearest gauge I used. Filled dots are the {score.answered} waves the app answered. Every miss is also in <a href="/waves">a table</a>.</figcaption>
       <Dots className="square" dots={dots} label={`${score.events} test waves. With a gauge within 300 km the middle miss was ${km(score.nearGauge.medianKm)}. Farther away it was ${km(score.farFromGauge.medianKm)}.`}>
         {TICKS.map((t) => <u key={t} style={{ left: `${along(t) * 100}%` }} />)}
         {TICKS.map((t) => <em key={t} style={{ bottom: `${along(t) * 100}%` }}>{t === 10000 ? "10,000 km off" : tick(t)}</em>)}

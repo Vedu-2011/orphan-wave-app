@@ -16,7 +16,7 @@ export default function How() {
       <p>You need a calculator and two minutes. The wave is {eventName(wave)}, one of the test waves.</p>
       <h2>Depth sets the speed</h2>
       <p className="formula">speed = √(g × depth)</p>
-      <p>g is gravity, 9.81. Take water {leg.depth.toLocaleString("en-US")} m deep. 9.81 × {leg.depth} is {Math.round(9.81 * leg.depth).toLocaleString("en-US")}, and its square root is {Math.round(ms)}. So the wave moves at {Math.round(ms)} metres a second. Times 3.6, that is {leg.kmh} km an hour.</p>
+      <p>g is gravity, 9.81. Take water {leg.depth.toLocaleString("en-US")} m deep. 9.81 × {leg.depth} is {Math.round(9.81 * leg.depth).toLocaleString("en-US")}, and its square root is {ms.toFixed(1)}. So the wave moves at {ms.toFixed(1)} metres a second. Times 3.6, that is {leg.kmh} km an hour.</p>
       <p>This works because a tsunami is far longer than the sea is deep, often more than 100 km from crest to crest.</p>
       <h2>Speed gives the trip</h2>
       <p>Yap Island is {km(yap.rows.reduce((a, r) => a + r.km, 0))} from the recorded source. I cut the straight line into five equal legs and read the mean depth of each off my sea map.</p>
@@ -27,7 +27,7 @@ export default function How() {
       </table>
       <p>That adds up to <b>{yap.minutes} minutes</b>. The app gets {yap.app}, because it steps from square to square on a map with squares about 18 km wide, and bends around land.</p>
       <h2>The trip gives the start</h2>
-      <p>Yap’s gauge saw the wave {yap.clock} minutes after the quake. Take away the {yap.minutes}-minute trip and the wave left at minute {yap.clock - yap.minutes}. Do that for all four gauges, and then for a wrong spot on the equator at 155° east.</p>
+      <p>Yap’s gauge saw the wave {yap.clock} minutes after the quake. Take away the {yap.minutes}-minute trip and the wave left at minute {yap.clock - yap.minutes}. Do that for all four gauges, and then for a wrong spot on the equator at 155° east. For the wrong spot I used the app’s own trip times, to save you the sums.</p>
       <table>
         <caption className="hush">When each gauge says the wave left, in minutes after the quake</caption>
         <thead><tr><th scope="col">Gauge</th><th scope="col">Clock</th><th scope="col">Trip</th><th scope="col">Left at</th><th scope="col">From the wrong spot</th></tr></thead>

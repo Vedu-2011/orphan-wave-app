@@ -12,7 +12,7 @@ for (const [path, name] of PAGES) test(`${path}: loads clean, fits the screen, k
   await expect(page.getByText(WARNING)).toBeInViewport();
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
   // Every link and button is at least 24 px tall, unless it sits inside a sentence.
-  expect(await page.evaluate(() => [...document.querySelectorAll("a, button")].filter((e) => { const b = e.getBoundingClientRect(); return b.height > 0 && b.height < 24 && !e.closest("p"); }).map((e) => e.outerHTML.slice(0, 80)))).toEqual([]);
+  expect(await page.evaluate(() => [...document.querySelectorAll("a, button")].filter((e) => { const b = e.getBoundingClientRect(); return b.height > 0 && b.height < 24 && !e.closest("p, figcaption"); }).map((e) => e.outerHTML.slice(0, 80)))).toEqual([]);
   await shot(page, name);
   await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 600) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 20)); } });
   await expect(page.getByText(WARNING)).toBeInViewport();
@@ -47,4 +47,39 @@ test("reduced motion: nothing moves on the first screen", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator(".stage")).toHaveAttribute("data-phase", "ready", { timeout: 30_000 });
   expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
+});
+
+for (const [width, height] of [[320, 568], [375, 667], [360, 640]] as const) test(`${width} by ${height}: no page runs wide, and the warning covers no button`, async ({ page }) => {
+  test.skip(test.info().project.name !== "phone", "one run is enough");
+  await page.setViewportSize({ width, height }); await page.emulateMedia({ reducedMotion: "reduce" });
+  for (const [path] of PAGES) {
+    await page.goto(path); await page.waitForLoadState("networkidle");
+    expect(await page.evaluate(() => [...document.querySelectorAll("nav a, table, .plot, h1")].filter((e) => e.getBoundingClientRect().right > innerWidth).map((e) => e.outerHTML.slice(0, 60))), path).toEqual([]);
+  }
+  for (const wave of [2257, 1770, 2230, 5413]) {
+    await page.goto(`/?wave=${wave}`);
+    await expect(page.locator(".stage")).toHaveAttribute("data-phase", "done", { timeout: 60_000 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+    expect(await page.evaluate(() => document.querySelector(".act")!.getBoundingClientRect().bottom - document.querySelector(".stage .warning")!.getBoundingClientRect().top), `wave ${wave}`).toBeLessThanOrEqual(1);
+    await shot(page, `${width}-wave-${wave}`);
+  }
+});
+
+test("on a touch screen the first tap on a dot reads it and the second opens it", async ({ browser, baseURL }) => {
+  test.skip(test.info().project.name !== "phone", "one run is enough");
+  const ctx = await browser.newContext({ hasTouch: true, isMobile: true, viewport: { width: 375, height: 667 }, baseURL: baseURL! }), page = await ctx.newPage();
+  await page.goto("/misses"); await page.waitForLoadState("networkidle");
+  const plot = page.locator(".plot.square"); await plot.scrollIntoViewIfNeeded(); await page.evaluate(() => document.querySelector(".plot.square")!.scrollIntoView({ block: "center" }));
+  const b = (await plot.locator(".dot").first().boundingBox())!, tap = () => page.touchscreen.tap(b.x + b.width / 2, b.y + b.height / 2);
+  await tap(); await expect(page.locator(".tip")).toContainText("Tap again to run it."); await page.waitForTimeout(300); await expect(page).toHaveURL(/misses/);
+  await tap(); await expect(page).toHaveURL(/wave=\d+/);
+  await ctx.close();
+});
+
+test("hiding a wave drops the old wave's name from the address", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/?wave=2398");
+  await expect(page.locator(".stage")).toHaveAttribute("data-phase", "done", { timeout: 60_000 });
+  await page.getByRole("button", { name: "Hide one yourself" }).click();
+  await expect(page).not.toHaveURL(/wave=/);
 });

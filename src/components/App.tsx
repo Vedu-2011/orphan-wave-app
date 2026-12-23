@@ -28,7 +28,7 @@ export function App({ children }: { children?: React.ReactNode }) {
   const canvas = useRef<HTMLCanvasElement>(null), slot = useRef<HTMLDivElement>(null), stage = useRef<HTMLElement>(null);
   const globe = useRef<Globe | null>(null), scene = useRef<Scene>(EMPTY), facing = useRef<Spot>({ lat: 20, lon: -150 }), worker = useRef<Worker | null>(null);
   const turned = useRef(false), acted = useRef(false), main = useRef<HTMLButtonElement>(null);
-  const frame = useRef(0), seed = useRef(1), waiting = useRef<Ask["type"]>("open");
+  const frame = useRef(0), seed = useRef(1), waiting = useRef<Ask["type"]>("open"), picks = useRef(0);
   const [phase, setPhase] = useState<Phase>("loading");
   const [events, setEvents] = useState<EventFile[]>([]), [settings, setSettings] = useState<Settings | null>(null);
   const [event, setEvent] = useState<EventFile | null>(null), [result, setResult] = useState<Result | null>(null);
@@ -105,7 +105,10 @@ export function App({ children }: { children?: React.ReactNode }) {
         latest.current.play({ ...m, source: e.source, hidden: false });
       } else if (m.type === "hide-step") setStep(`Tracing back from gauge ${m.done} of ${m.of}`);
       else if (m.type === "hide-solved") latest.current.play({ ...m, hidden: true });
-      else if (m.type === "not-sea") { setNote(m.cutOff ? "No gauge can hear that water. Tap the open sea." : LAND_NOTE); draw({ source: null }); setPhase("pick"); }
+      else if (m.type === "not-sea") {
+        // The app picked a closed sea by itself, so it picks again.
+        if (picks.current > 0 && picks.current < 20) return anyNow.current();
+        setNote(m.cutOff ? "No gauge can hear that water. Tap the open sea." : LAND_NOTE); draw({ source: null }); setPhase("pick"); }
       else if (m.type === "failed" && m.during !== "prepare") {
         if (m.during === "open") setPhase("error");
         else if (m.during === "hide") { setNote("That one went wrong on my side. Try another spot."); draw({ source: null }); setPhase("pick"); }
@@ -143,6 +146,7 @@ export function App({ children }: { children?: React.ReactNode }) {
     cancelAnimationFrame(frame.current);
     setNote(""); setResult(null); setPhase("pick");
     draw({ ...EMPTY, labels: true });
+    history.replaceState(null, "", location.pathname);
   }
   function hide(spot: Spot, broken = false, again = false) {
     if (!globe.current?.isSea(spot)) { setNote(globe.current?.onMap(spot) ? LAND_NOTE : "My map stops at 75 degrees north and south. Tap another sea."); return; }
@@ -154,9 +158,10 @@ export function App({ children }: { children?: React.ReactNode }) {
   function anySpot() {
     for (let i = 0; i < 200; i++) {
       const p = { lat: Math.random() * 100 - 50, lon: Math.random() * 360 - 180 };
-      if (globe.current?.isSea(p)) { face(p); return hide(p); }
+      if (globe.current?.isSea(p)) { picks.current++; face(p); return hide(p); }
     }
   }
+  const anyNow = useRef(anySpot); anyNow.current = anySpot;
 
   // Drag turns the globe. A tap that did not move picks a spot.
   const hold = useRef<{ x: number; y: number; at: Spot; moved: boolean } | null>(null), queued = useRef(0);
@@ -177,7 +182,7 @@ export function App({ children }: { children?: React.ReactNode }) {
     if (h.moved) { cancelAnimationFrame(queued.current); face(facing.current); return draw(); }
     if (phaseNow.current !== "pick") return;
     const box = canvas.current!.getBoundingClientRect(), p = g.place(e.clientX - box.left, e.clientY - box.top);
-    if (p) hide(p);
+    if (p) { picks.current = 0; hide(p); }
   };
   const drop = () => { if (hold.current?.moved) { face(facing.current); draw(); } hold.current = null; };
 
@@ -213,7 +218,7 @@ export function App({ children }: { children?: React.ReactNode }) {
           {note && <p role="alert" className="note">{note}</p>}
           {(phase === "loading" || phase === "ready") && <button ref={main} className="main" disabled={phase === "loading"} onClick={() => event && find(event)}>Find where {event ? `the ${event.year} wave` : "it"} started</button>}
           {phase === "error" && <button ref={main} className="main" onClick={() => location.reload()}>Reload</button>}
-          {phase === "pick" && <><button ref={main} className="main" onClick={anySpot}>Pick a spot for me</button>{event && <button onClick={() => find(event)}>Back to {event.year}</button>}</>}
+          {phase === "pick" && <><button ref={main} className="main" onClick={() => { picks.current = 0; anySpot(); }}>Pick a spot for me</button>{event && <button onClick={() => find(event)}>Back to {event.year}</button>}</>}
           {phase === "done" && result && (result.hidden
             ? <><button ref={main} className="main" onClick={startHide}>Hide another</button>{result.broken ? <button onClick={() => hide(hidden!, false, true)}>Fix the clock</button> : <button onClick={() => hide(hidden!, true)}>Break one clock</button>}</>
             : <><button ref={main} className="main" onClick={startHide}>Hide one yourself</button><button onClick={() => find(event!)}>Run it again</button></>)}

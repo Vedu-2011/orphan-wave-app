@@ -31,7 +31,9 @@ describe("the CSV", () => {
     [`${HEAD}A,1,x,5`, /longitude "x"/], [`${HEAD}A,1,2,soon`, /can't read the time "soon"/], [`${HEAD}A,1,2`, /can't read the time ""/], [`${HEAD}A,1,2,3:75`, /3:75/],
     [`${HEAD}A,1,2,1946-02-30T10:00Z`, /can't read the time/], [`${HEAD}A,1,2,1946-04-01T10:00`, /can't read the time/], [`${HEAD}A,1,2,5\n\nB,1,2,1946-04-01T10:00Z`, /Line 4 \(B\): some times are dates/],
     [`${HEAD}"A,1,2,5`, /never closed/], [HEAD + "A,1,2,5\n".repeat(201), /most I take is 200/],
+    [`${HEAD}A,1,190,5\nB,3,4,6\nC,1,-170,9`, /Lines 2 and 4 \(C\) are the same place/],
   ])("explains a bad file in plain words: %j", (csv, says) => expect(() => readCsv(csv, NOW)).toThrow(says));
+  it("reads old Mac line ends too", () => expect(readCsv(`${HEAD}${ok}174\nB,1,2,5`.replaceAll("\n", "\r"), NOW).rows).toHaveLength(2));
   it("refuses a wave that is happening now or has not happened yet", () => {
     for (const t of ["2026-12-22T10:00Z", "2027-01-05T10:00Z"]) expect(() => read(`${ok}${t}`)).toThrow(/past waves only.*official warnings/);
   });
@@ -58,6 +60,7 @@ describe("the answer", () => {
     expect(r.text).toMatch(/^Can’t tell.*\nI need at least 4 gauges and you gave 2/);
     expect(svg(r.depth, r.rows, r.found, r.title)).not.toContain('translate(');
     expect(geojson(r.rows, r.found)).toContain("not an answer");
+    expect(geojson([{ gauge: "Hilo", lat: 19.7, lon: 204.9, hours: 1 }], r.found)).toContain("[-155.1,19.7]");
   }, 60_000);
   it("names a gauge that is nowhere near the sea", async () => { await expect(find(`${HEAD}Denver,39.7,-105,5`, NOW)).rejects.toThrow(/Denver .* more than 60 km from any sea/); }, 60_000);
 });

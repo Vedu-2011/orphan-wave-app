@@ -1,4 +1,4 @@
-import { spotOf } from "../src/engine/grid";
+import { kmBetween, spotOf, wrapLon } from "../src/engine/grid";
 import { COLS, ROWS, type Found, type Spot } from "../src/engine/types";
 
 /** A mistake in the person's file, told in plain words. */
@@ -6,10 +6,11 @@ export class Oops extends Error {}
 export type Row = { gauge: string; lat: number; lon: number; hours: number };
 export type Readings = { rows: Row[]; /** the moment hours are counted from, in ms, when the file has real dates */ zero: number | null };
 export const WARNING = "For past waves only. In a real event follow official warnings.";
-const MOST = 200, QUIET_DAYS = 30;
+const MOST = 200, QUIET_DAYS = 30, SAME_KM = 0.1;
 
 /** Splits CSV text into cells. Handles "quoted, cells" and Windows line ends. Keeps each row's line number. */
-function cells(text: string) {
+function cells(raw: string) {
+  const text = raw.replace(/\r\n?/g, "\n");
   const out: { line: number; cells: string[] }[] = [];
   let row: string[] = [], cell = "", quoted = false, line = 1, began = 1;
   const endRow = () => { row.push(cell.trim()); if (row.some(Boolean)) out.push({ line: began, cells: row }); row = []; cell = ""; };
@@ -20,7 +21,7 @@ function cells(text: string) {
     else if (c === '"') quoted = true;
     else if (c === ",") { row.push(cell.trim()); cell = ""; }
     else if (c === "\n") { endRow(); began = line; }
-    else if (c !== "\r") cell += c;
+    else cell += c;
   }
   if (quoted) throw new Oops(`Line ${began}: a quote mark is never closed.`);
   endRow();
@@ -62,6 +63,11 @@ export function readCsv(text: string, now: number): Readings {
     kind = t.kind;
     return { gauge, lat, lon, hours: t.hours };
   });
+  // The same gauge twice is one witness, not two. Counting it twice would slip past the four-gauge limit.
+  rows.forEach((r, i) => {
+    const j = rows.findIndex((q) => kmBetween(q, r) < SAME_KM);
+    if (j < i) throw new Oops(`Lines ${body[j]!.line} and ${body[i]!.line} (${r.gauge}) are the same place. Keep one time for each gauge, the first arrival.`);
+  });
   if (kind !== "date") return { rows, zero: null };
   const first = rows.reduce((a, r) => Math.min(a, r.hours), Infinity), last = rows.reduce((a, r) => Math.max(a, r.hours), -Infinity);
   if (last * 3.6e6 > now - QUIET_DAYS * 864e5) throw new Oops(`This tool is for past waves only, at least ${QUIET_DAYS} days old. For a wave happening now, follow official warnings.`);
@@ -69,7 +75,7 @@ export function readCsv(text: string, now: number): Readings {
 }
 
 const round = (n: number, d = 4) => Number(n.toFixed(d));
-const point = (p: Spot) => ({ type: "Point", coordinates: [round(p.lon), round(p.lat)] });
+const point = (p: Spot) => ({ type: "Point", coordinates: [round(wrapLon(p.lon)), round(p.lat)] });
 
 export function geojson(rows: Row[], found: Found) {
   const squares = [...found.patch].map((s) => {
