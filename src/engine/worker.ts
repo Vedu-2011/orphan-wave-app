@@ -35,7 +35,9 @@ async function answer(m: Ask) {
     const s = sea, r = hideAndFind(s, network, settings, m.spot, m.seed, m.broken, (q) => {
       let t = gaugeTrips.get(q); if (!t) gaugeTrips.set(q, (t = tripTimes(s, q))); return t;
     }, (done, of) => tell({ type: "hide-step", done, of }));
-    return tell(r ? { type: "hide-solved", ...r } : { type: "not-sea" });
+    if (gaugeTrips.size > 100) gaugeTrips.clear(); // hidden spots pile up; the 60 gauges are quick to redo
+    // Lakes and closed seas are water, but no gauge can hear them.
+    return tell(r?.gauges.length ? { type: "hide-solved", ...r } : { type: "not-sea", cutOff: r !== null });
   }
   const e = events.find((x) => x.id === m.id);
   if (!e) throw new Error(`No event ${m.id}`);

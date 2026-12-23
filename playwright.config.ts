@@ -3,7 +3,7 @@ import { defineConfig } from "@playwright/test";
 export default defineConfig({
   testDir: "e2e", timeout: 90_000, workers: 1, retries: 0, reporter: "list",
   use: { baseURL: process.env.BASE_URL ?? "http://localhost:3160" },
-  webServer: process.env.BASE_URL ? undefined : { command: "npm start", port: 3160, reuseExistingServer: true },
+  webServer: process.env.BASE_URL ? undefined : { command: "npm start", port: 3160, reuseExistingServer: false },
   projects: [
     { name: "phone", use: { viewport: { width: 375, height: 667 }, hasTouch: true, isMobile: true, deviceScaleFactor: 2 } },
     { name: "laptop", use: { viewport: { width: 1440, height: 900 } } },

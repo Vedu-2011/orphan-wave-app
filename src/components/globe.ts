@@ -175,6 +175,7 @@ export class Globe {
     g.beginPath(); g.arc(p[0], y - 31, 5, 0, 7); g.fillStyle = INK; g.fill();
     g.globalAlpha = 1;
   }
+  onMap(p: Spot) { return Math.abs(p.lat) < 75; }
   isSea(p: Spot) { return Math.abs(p.lat) < 75 && this.depth[squareAt(p.lat, p.lon)]! > 0; }
 }
 /** The middle of a group of places, for choosing which way the globe faces. */

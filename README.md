@@ -7,7 +7,7 @@ Finds where a past tsunami started, using only the times it reached each tide ga
 npm install
 npm run dev          # http://localhost:3160
 npm test             # solver tests
-npm run build && npm run e2e
+npm run e2e          # builds, then runs the browser tests
 ```
 - `src/engine/`: wave speed, trip times, the search, and when to say "Can't tell"
 - `src/components/`: the globe and the screen

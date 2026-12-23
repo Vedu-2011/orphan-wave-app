@@ -19,5 +19,5 @@ export type Tell =
   | ({ type: "event-solved"; id: number } & Solved)
   | { type: "hide-step"; done: number; of: number }
   | ({ type: "hide-solved"; source: Spot } & Solved)
-  | { type: "not-sea" }
+  | { type: "not-sea"; cutOff: boolean }
   | { type: "failed"; during: Ask["type"]; message: string };

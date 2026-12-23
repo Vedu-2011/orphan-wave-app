@@ -3,6 +3,12 @@ import { expect, test, type Page } from "@playwright/test";
 const WARNING = "For past waves only. In a real event follow official warnings.";
 const stage = (p: Page) => p.locator(".stage");
 const done = (p: Page) => expect(stage(p)).toHaveAttribute("data-phase", "done", { timeout: 60_000 });
+/** Counts canvas pixels: pin and patch pink, and the exact foam colour of the rings. */
+const paint = (p: Page) => p.locator("canvas").evaluate((c: HTMLCanvasElement) => {
+  const d = c.getContext("2d")!.getImageData(0, 0, c.width, c.height).data; let pink = 0, foam = 0;
+  for (let i = 0; i < d.length; i += 4) { if (d[i]! > d[i + 1]! + 60 && d[i + 2]! > d[i + 1]! + 30) pink++; if (d[i] === 234 && d[i + 1] === 250 && d[i + 2] === 244) foam++; }
+  return { pink, foam };
+});
 const shot = (p: Page, name: string) => p.screenshot({ path: `docs/screenshots/first-app/${test.info().project.name}-${name}.png` });
 
 test("one tap finds the 1946 wave in under 10 seconds, counted from page load", async ({ page }) => {
@@ -13,7 +19,10 @@ test("one tap finds the 1946 wave in under 10 seconds, counted from page load", 
   await done(page);
   const seconds = (Date.now() - start) / 1000;
   console.log(`page load to pin: ${seconds.toFixed(1)} s`);
-  await expect(page.locator(".answer")).toHaveText(/^\d+ km from the recorded source$/);
+  await expect(page.locator(".answer")).toHaveText("312 km from the recorded source");
+  const after = await paint(page);
+  expect(after.pink).toBeGreaterThan(400); expect(after.foam).toBeGreaterThan(200); // pin and rings are really drawn
+  await expect(page.getByRole("button", { name: "Hide one yourself" })).toBeFocused();
   await shot(page, "found");
   expect(errors).toEqual([]);
   expect(seconds).toBeLessThan(10);
@@ -23,11 +32,15 @@ test("first screen: one button, the warning, no sideways scroll, no axe problems
   await page.goto("/");
   await expect(stage(page)).toHaveAttribute("data-phase", "ready", { timeout: 30_000 });
   await expect(stage(page).getByRole("button")).toHaveCount(1);
+  expect((await paint(page)).pink).toBe(0);
   await expect(stage(page).getByText(WARNING)).toBeInViewport();
   await expect(stage(page).getByRole("button")).toBeInViewport();
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
   expect((await new AxeBuilder({ page: page as never }).analyze()).violations.map((v) => `${v.id}: ${v.nodes[0]?.html}`)).toEqual([]);
   await shot(page, "first");
+  await page.getByRole("heading", { name: "How close it gets" }).scrollIntoViewIfNeeded();
+  await expect(page.locator(".last")).toBeInViewport();
+  await page.evaluate(() => scrollTo(0, 0));
   await page.screenshot({ path: `docs/screenshots/first-app/${test.info().project.name}-whole.png`, fullPage: true });
 });
 
@@ -68,4 +81,36 @@ test("a failed download gives a plain message and a second try works", async ({ 
   await button.click();
   await expect(page.locator(".note")).toContainText("did not load");
   block = false; await button.click(); await done(page);
+});
+
+test("\"Can't tell\" is a real answer, with the reason and no pin claim", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await page.getByRole("button", { name: /Find where the/ }).click(); await done(page);
+  await page.getByRole("button", { name: "Hide one yourself" }).click();
+  for (let i = 0; i < 25; i++) {
+    await page.getByRole("button", { name: "Pick a spot for me" }).click(); await done(page);
+    if ((await stage(page).getAttribute("data-answered")) === "false") break;
+    await page.getByRole("button", { name: "Hide another" }).click();
+  }
+  await expect(page.locator(".answer")).toHaveText("Can’t tell");
+  await expect(page.locator(".say p").first()).toContainText(/Too many places|disagree by|Fewer than/);
+  expect((await paint(page)).pink).toBeGreaterThan(400); // the shaded patch
+  await shot(page, "cant-tell");
+});
+
+test("dragging turns the globe and does not pick a spot; a second run and going back work", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await page.getByRole("button", { name: /Find where the/ }).click(); await done(page);
+  await page.getByRole("button", { name: "Run it again" }).click(); await done(page);
+  await page.getByRole("button", { name: "Hide one yourself" }).click();
+  const box = (await page.locator(".slot").boundingBox())!, x = box.x + box.width / 2, y = box.y + box.height / 2;
+  const look = () => page.locator("canvas").evaluate((c: HTMLCanvasElement) => c.toDataURL().length);
+  const before = await look();
+  await page.mouse.move(x, y); await page.mouse.down(); await page.mouse.move(x + 90, y, { steps: 5 }); await page.mouse.up();
+  await expect(stage(page)).toHaveAttribute("data-phase", "pick");
+  expect(await look()).not.toBe(before);
+  await page.getByRole("button", { name: "Back to 1946" }).click(); await done(page);
+  await expect(page.locator(".answer")).toHaveText("312 km from the recorded source");
 });

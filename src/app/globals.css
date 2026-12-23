@@ -13,14 +13,14 @@ button.main { background: var(--chart); color: var(--ink); }
 a { color: var(--chart); }
 
 .stage { position: relative; min-height: 100svh; display: grid; grid-template-rows: auto minmax(168px, auto) minmax(240px, 1fr) auto auto; padding: 18px 20px 14px; overflow: hidden; background: radial-gradient(120% 70% at 50% 62%, #17677a 0%, var(--sea) 60%); }
-.stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; }
+.stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y pinch-zoom; cursor: grab; }
 .stage canvas.picking { cursor: crosshair; }
 .name, .say, .slot, .act, .warning { position: relative; pointer-events: none; }
 .act button { pointer-events: auto; }
 .name { font: 700 18px/1 var(--head); color: var(--chart); padding-bottom: 14px; }
 .say h1 { font-size: clamp(46px, 13.4vw, 60px); }
 .say h1.answer { font-size: 27px; line-height: 1.08; letter-spacing: -.02em; }
-.say .figure { display: block; font-size: clamp(60px, 19vw, 84px); line-height: .92; white-space: nowrap; color: var(--mark); font-variant-numeric: tabular-nums; }
+.say .figure { display: block; font-size: clamp(60px, 19vw, 84px); line-height: 1; white-space: nowrap; color: var(--mark); font-variant-numeric: tabular-nums; }
 .say p { margin-top: 10px; max-width: 34em; }
 .say .clock { font-style: italic; font-variant-numeric: tabular-nums; }
 .act { display: flex; flex-wrap: wrap; gap: 10px; padding-top: 12px; min-height: 64px; }
@@ -28,14 +28,15 @@ a { color: var(--chart); }
 .note { flex-basis: 100%; font-weight: 600; color: var(--chart); }
 .warning { font-size: 14px; padding-top: 12px; text-align: center; text-wrap: balance; }
 
-.more { background: var(--deep); padding: 64px 20px 72px; }
+.more { background: var(--deep); padding: 64px 20px 0; }
 .more > * { max-width: 680px; margin-inline: auto; }
 .more h2 { font-size: clamp(34px, 9vw, 52px); margin-top: 72px; }
 .more h2:first-child { margin-top: 0; }
 .more p { margin-top: 16px; }
 .more .formula { font: 700 clamp(26px, 7.4vw, 44px)/1.1 var(--head); color: var(--chart); margin-top: 24px; }
 .more .sources { font-size: 15px; margin-top: 40px; overflow-wrap: anywhere; }
-.more .last { font-weight: 600; }
+/* Stays at the bottom edge while the lower half scrolls, so the warning is always on screen. */
+.more .last { position: sticky; bottom: 0; max-width: none; margin: 40px -20px 0; padding: 12px 20px; background: var(--ink); font-size: 14px; font-weight: 600; text-align: center; }
 .waves { list-style: none; padding: 0; margin-top: 24px; display: grid; gap: 8px; }
 .waves button { width: 100%; text-align: left; background: var(--sea); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; }
 .waves span { font-weight: 400; }
@@ -53,7 +54,7 @@ a { color: var(--chart); }
   .say h1.answer { font-size: clamp(34px, 3vw, 54px); }
   .say .figure { font-size: clamp(96px, 9vw, 180px); }
   .say p { font-size: 20px; max-width: 24em; padding-right: 24px; }
-  .more { padding-block: 110px; }
+  .more { padding-top: 110px; }
   .waves { grid-template-columns: 1fr 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { button { transition: none; } }
