@@ -215,7 +215,7 @@ export function App({ children }: { children?: React.ReactNode }) {
             : <h1>A wave has no return address.</h1>}
           {phase === "done" && result?.broken && <p>One clock, {placeName(result.broken)}, was set {BROKEN_MIN / 60} hours wrong.</p>}
           {phase === "done" && result && !result.hidden && (event!.id === OPENER
-            ? <><p>The middle miss of all {score.events} test waves is <b className="middle">{km(score.medianKm)}</b>.</p><p className="role">I picked this one. The app had never been tuned on it, and it did better here than on most.</p></>
+            ? <><p className="beside">The middle miss of all {score.events} test waves is <b className="middle">{km(score.medianKm)}</b>.</p><p className="role">I picked this one. The app had never been tuned on it, and it did better here than on most. Of the {score.answered} test waves it answered, this is the closest. Their middle miss is {km(score.answeredMedianKm)}.</p></>
             : <p className="role">{GROUPS[event!.group].line}</p>)}
         </div>
         <div ref={slot} className="slot" />
@@ -234,7 +234,7 @@ export function App({ children }: { children?: React.ReactNode }) {
 
       <section className="more">
         <h2>Try another real wave</h2>
-        <p>I picked these six, so they are not a fair sample. The distance is how far off the pin was. <a href="/waves">See all {events.length || 163} waves and every miss</a>.</p>
+        <p>I picked these six, mostly because the app does well on them, so they are not a fair sample. The distance is how far off the pin was. <a href="/waves">See all {events.length || 163} waves and every miss</a>.</p>
         <ul className="waves">
           {events.filter((e) => e.picked).sort((a, b) => listed(a) - listed(b)).map((e) => <li key={e.id}><button disabled={busy} onClick={() => { stage.current?.scrollIntoView({ behavior: "instant" }); find(e); }}>
             <strong>{eventName(e)}</strong><span>{e.gauges.length} gauges{e.magnitude ? `, magnitude ${e.magnitude}` : ""}</span><span>{km(e.result.missKm)} off</span></button></li>)}

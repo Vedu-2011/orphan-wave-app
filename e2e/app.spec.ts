@@ -28,7 +28,7 @@ test("one tap finds the 2002 wave in under 10 seconds, counted from page load", 
   await expect(page.locator(".answer")).toHaveText("90 km from the recorded source");
   // The good example is never the only number on screen.
   await expect(page.getByText("The middle miss of all 38 test waves is 126 km.")).toBeInViewport({ ratio: 1 });
-  await expect(page.getByText("I picked this one. The app had never been tuned on it, and it did better here than on most.")).toBeInViewport({ ratio: 1 });
+  await expect(page.getByText("I picked this one. The app had never been tuned on it, and it did better here than on most. Of the 7 test waves it answered, this is the closest. Their middle miss is 246 km.")).toBeInViewport({ ratio: 1 });
   const after = await paint(page);
   expect(after.pink).toBeGreaterThan(400); expect(after.foam).toBeGreaterThan(200); // pin and rings are really drawn
   await expect(page.getByRole("button", { name: "Hide one yourself" })).toBeFocused();
@@ -60,9 +60,9 @@ test("hide one yourself: tap land, tap sea, break a clock", async ({ page }) => 
   await page.getByRole("button", { name: "Hide one yourself" }).click();
   const box = (await page.locator(".slot").boundingBox())!;
   const tap = async (x: number, y: number) => page.mouse.click(box.x + box.width * x, box.y + box.height * y);
-  await tap(0.7, 0.4); // Canada
+  await tap(0.5, 0.68); // Australia
   await expect(page.locator(".note")).toHaveText("That spot is land. Tap the sea.");
-  await tap(0.5, 0.62); // open Pacific
+  await tap(0.7, 0.4); // open Pacific
   await expect(stage(page)).toHaveAttribute("data-phase", /working|done/);
   await done(page);
   await expect(page.locator(".answer")).toHaveText(/km from where you hid it|Can’t tell/);

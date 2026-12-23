@@ -51,7 +51,7 @@ a { color: var(--chart); }
 .waves span { font-weight: 400; }
 
 /* A short phone gives up some globe before it hides a button. */
-@media (max-width: 899px) and (max-height: 740px) { .stage { grid-template-rows: auto minmax(150px, auto) minmax(170px, 1fr) auto auto; } .say p { margin-top: 8px; } .say h1.answer + p { font-size: 16px; line-height: 1.4; } }
+@media (max-width: 899px) and (max-height: 740px) { .stage { grid-template-rows: auto minmax(150px, auto) minmax(150px, 1fr) auto auto; } .say p { margin-top: 8px; } .say h1.answer + p, .say .beside { font-size: 16px; line-height: 1.4; } .say .beside + .role { font-size: 14px; line-height: 1.35; } }
 
 @media (hover: hover) and (pointer: fine) { button.main:not(:disabled):hover { background: #ffedb9; } .waves button:not(:disabled):hover { background: #14586c; } .top nav a:hover { background: var(--sea); } }
 @media (min-width: 900px) {
@@ -75,7 +75,7 @@ a { color: var(--chart); }
 
 /* The narrowest phones */
 @media (max-width: 359px) { .top { gap: 4px; } .name { font-size: 15px; } .top nav a { font-size: 13px; padding: 9px 4px; } }
-@media (max-width: 374px), (max-height: 600px) and (max-width: 899px) { .stage { grid-template-rows: auto auto minmax(110px, 1fr) auto auto; padding-top: 8px; } .stage .top { padding-bottom: 8px; } .say h1.answer { font-size: 22px; } .say h1.answer .figure { font-size: 48px; } .say h1.answer + p, .say .role { font-size: 14px; line-height: 1.35; } .say p { margin-top: 5px; } .act { padding-top: 6px; gap: 8px; } .act button { font-size: 15px; min-height: 44px; padding: 10px 12px; } .stage .warning { padding: 8px 20px; font-size: 13px; } }
+@media (max-width: 374px), (max-height: 600px) and (max-width: 899px) { .stage { grid-template-rows: auto auto minmax(110px, 1fr) auto auto; padding-top: 8px; } .stage .top { padding-bottom: 8px; } .say h1.answer { font-size: 22px; } .say h1.answer .figure { font-size: 48px; } .say h1.answer + p, .say .beside, .say .role { font-size: 14px; line-height: 1.35; } .say p { margin-top: 5px; } .act { padding-top: 6px; gap: 8px; } .act button { font-size: 15px; min-height: 44px; padding: 10px 12px; } .stage .warning { padding: 8px 20px; font-size: 13px; } }
 
 /* Reading pages */
 .page { background: var(--deep); min-height: 100svh; display: flow-root; }

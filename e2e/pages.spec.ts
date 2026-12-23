@@ -56,7 +56,7 @@ for (const [width, height] of [[320, 568], [375, 667], [360, 640]] as const) tes
     await page.goto(path); await page.waitForLoadState("networkidle");
     expect(await page.evaluate(() => [...document.querySelectorAll("nav a, table, .plot, h1")].filter((e) => e.getBoundingClientRect().right > innerWidth).map((e) => e.outerHTML.slice(0, 60))), path).toEqual([]);
   }
-  for (const wave of [2257, 1770, 2230, 5413]) {
+  for (const wave of [2398, 2257, 1770, 2230, 5413]) {
     await page.goto(`/?wave=${wave}`);
     await expect(page.locator(".stage")).toHaveAttribute("data-phase", "done", { timeout: 60_000 });
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
@@ -78,8 +78,9 @@ test("on a touch screen the first tap on a dot reads it and the second opens it"
 
 test("hiding a wave drops the old wave's name from the address", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/?wave=2398");
+  await page.goto("/?wave=1762");
   await expect(page.locator(".stage")).toHaveAttribute("data-phase", "done", { timeout: 60_000 });
+  await expect(page).toHaveURL(/wave=1762/);
   await page.getByRole("button", { name: "Hide one yourself" }).click();
   await expect(page).not.toHaveURL(/wave=/);
 });

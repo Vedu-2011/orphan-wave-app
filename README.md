@@ -5,7 +5,7 @@ Finds where a past tsunami started, using only the times it reached each tide ga
 
 ![Bismarck Sea, 2002: the pin lands 90 km from the recorded source. The middle miss of all 38 test waves is 126 km](docs/screenshots/screens/laptop-found.jpg)
 
-I picked the wave in this picture. The app had never been tuned on it, and it did better here than on most.
+I picked the wave in this picture. The app had never been tuned on it, and it did better here than on most. Of the 7 test waves it answered, this is the closest. Their middle miss is 246 km.
 
 ## Why
 Some old tsunamis were written down only by the clocks they reached. The wave's trip can be run backwards: a long wave moves at √(g × depth), so each gauge gives a guess at the start time for every square of sea. Where the guesses agree best is the best spot. The idea is decades old. What I built is a version anyone can run, tested on 163 real waves, with the bad misses left in.

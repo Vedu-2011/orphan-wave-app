@@ -27,6 +27,9 @@ describe("plan test 9: the browser solver agrees with the Python scorer on every
     expect(e.group).toBe("fresh"); expect(e.picked).toBe(true); expect(e.result.answered).toBe(true); expect(e.result.missKm).toBe(89.9);
     expect((all[18]! + all[19]!) / 2).toBeCloseTo(score.medianKm, 0); // the middle miss shown beside it
     expect(all.filter((n) => n > e.result.missKm).length).toBeGreaterThan(19); // "better here than on most"
+    const answered = events.filter((x) => x.group === "fresh" && x.result.answered).map((x) => x.result.missKm).sort((a, b) => a - b);
+    expect(answered).toHaveLength(score.answered); expect(answered[0]).toBe(e.result.missKm); // "the closest of the 7"
+    expect(answered[3]).toBeCloseTo(score.answeredMedianKm, 0); // "their middle miss"
   });
   it("lists Alaska 1946 second, a practice wave with its pin north of the islands, and keeps one that fools it", () => {
     const e = events.find((x) => x.id === SECOND)!;
