@@ -8,6 +8,7 @@ import { find } from "../cli/find";
 import { geojson, readCsv, svg } from "../cli/lib";
 import { clock } from "../cli/solve";
 import { kmBetween } from "../src/engine/grid";
+import { OPENER, SECOND } from "../src/components/words";
 import { report } from "../src/own/report";
 import { events } from "./helpers/real";
 
@@ -51,7 +52,7 @@ describe("the CSV", () => {
 
 describe("the answer", () => {
   it("gives the published pin for the 1946 wave, and draws it", async () => {
-    const wave = events[0]!, r = await find(readFileSync("examples/alaska-1946.csv", "utf8"), NOW);
+    const wave = events.find((e) => e.id === SECOND)!, r = await find(readFileSync("examples/alaska-1946.csv", "utf8"), NOW);
     expect(r.rows.map((x) => Math.round(x.hours * 60))).toEqual(wave.gauges.map((g) => g.minutes));
     expect(kmBetween(r.found.pin, wave.result.pin)).toBeLessThan(1);
     expect(r.found.answered).toBe(true);
@@ -70,6 +71,12 @@ describe("the answer", () => {
     for (const part of [r.title, "not a warning tool", "official warnings", "SITKA, AK", "minute 174", "as typed in by the person who made this: 1946-04-01", "2026-12-23", "How far to trust it", "<svg"]) expect(page).toContain(part);
     expect(page).not.toContain("<script>"); expect(page).not.toMatch(/NaN|undefined|Infinity|https?:\/\/(?!www\.w3\.org)/);
   }, 120_000);
+  it("gives the published pin for the opening wave, and answers", async () => {
+    const wave = events.find((e) => e.id === OPENER)!, r = await find(readFileSync("examples/bismarck-2002.csv", "utf8"), NOW);
+    expect(r.rows.map((x) => Math.round(x.hours * 60))).toEqual(wave.gauges.map((g) => g.minutes));
+    expect(kmBetween(r.found.pin, wave.result.pin)).toBeLessThan(1); expect(r.found.answered).toBe(true);
+    expect(Math.round(kmBetween(r.found.pin, wave.source))).toBe(90);
+  }, 60_000);
   it("says \"Can't tell\" with too few gauges, and draws no pin", async () => {
     const r = await find(`${HEAD}${ok}174\nHonolulu,21.3,-157.9,274`, NOW);
     expect(r.text).toMatch(/^Can’t tell.*\nI need at least 4 gauges and you gave 2/);

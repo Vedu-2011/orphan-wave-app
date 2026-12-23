@@ -1,6 +1,6 @@
 /**
  * Orphan Wave on the command line. A CSV of gauge, latitude, longitude, time goes in; a map of where the wave started comes out.
- *   npm run find -- examples/alaska-1946.csv map.svg
+ *   npm run find -- examples/bismarck-2002.csv map.svg
  * It uses the same solver and settings as the web page, and the same fine sea map the page's trip times were made with.
  */
 import { readFileSync, writeFileSync } from "node:fs";

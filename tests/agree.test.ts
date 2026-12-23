@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import { kmBetween, squareAt } from "../src/engine/grid";
 import { locate } from "../src/engine/locate";
 import { COLS } from "../src/engine/types";
+import { OPENER, SECOND } from "../src/components/words";
+import score from "../public/data/score.json";
 import { events, settings, trips } from "./helpers/real";
 
 describe("plan test 9: the browser solver agrees with the Python scorer on every wave", () => {
@@ -20,8 +22,16 @@ describe("plan test 9: the browser solver agrees with the Python scorer on every
     expect(Math.abs(f.disagreeMin - e.result.disagreeMin)).toBeLessThan(0.3);
     expect(Math.abs(kmBetween(f.pin, e.source) - e.result.missKm)).toBeLessThan(0.2);
   }, 60_000);
-  it("opens on an event it can answer, and keeps one that fools it", () => {
-    expect(events[0]!.result.answered).toBe(true);
+  it("opens on a test wave it answers, and what the first page says about it is true", () => {
+    const e = events.find((x) => x.id === OPENER)!, all = events.filter((x) => x.group === "fresh").map((x) => x.result.missKm).sort((a, b) => a - b);
+    expect(e.group).toBe("fresh"); expect(e.picked).toBe(true); expect(e.result.answered).toBe(true); expect(e.result.missKm).toBe(89.9);
+    expect((all[18]! + all[19]!) / 2).toBeCloseTo(score.medianKm, 0); // the middle miss shown beside it
+    expect(all.filter((n) => n > e.result.missKm).length).toBeGreaterThan(19); // "better here than on most"
+  });
+  it("lists Alaska 1946 second, a practice wave with its pin north of the islands, and keeps one that fools it", () => {
+    const e = events.find((x) => x.id === SECOND)!;
+    expect(e.group).toBe("practice"); expect(e.picked).toBe(true); expect(Math.round(e.result.missKm)).toBe(312);
+    expect(e.source.lat).toBeLessThan(54); expect(e.result.pin.lat).toBeGreaterThan(55); // Unimak Island lies between
     expect(events.some((e) => e.picked && e.result.missKm > 1000)).toBe(true);
   });
 });

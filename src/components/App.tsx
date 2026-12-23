@@ -6,7 +6,8 @@ import type { Ask, EventFile, Solved, Tell } from "../engine/messages";
 import type { Settings, Spot } from "../engine/types";
 import { EMPTY, Globe, middleOf, type Mark, type Scene } from "./globe";
 import { Nav, Warning, WARNING } from "./frame";
-import { eventName, gap, GROUPS, km, placeName, whyText } from "./words";
+import score from "../../public/data/score.json";
+import { eventName, gap, GROUPS, km, OPENER, placeName, SECOND, whyText } from "./words";
 
 type Phase = "loading" | "ready" | "working" | "rings" | "done" | "pick" | "error";
 type Result = Solved & { source: Spot; hidden: boolean };
@@ -22,6 +23,8 @@ const marks = (g: Solved["gauges"], broken: string | null): Mark[] => {
 };
 const fromFile = (e: EventFile) => marks(e.gauges.map((g) => ({ ...g, hours: g.minutes / 60 })), null);
 
+/** The opener first, Alaska second, then the rest as they come. */
+const listed = (e: EventFile) => (e.id === OPENER ? 0 : e.id === SECOND ? 1 : 2);
 const rivals = (e: EventFile) => `Guessing the first gauge is ${km(e.result.firstGaugeKm)} off, and a flat ocean is ${km(e.result.flatKm)} off.`;
 
 export function App({ children }: { children?: React.ReactNode }) {
@@ -92,7 +95,7 @@ export function App({ children }: { children?: React.ReactNode }) {
     w.onmessage = ({ data: m }: MessageEvent<Tell>) => {
       if (m.type === "opened") {
         // A link from the wave list names its wave: /?wave=1902
-        const asked = Number(new URLSearchParams(location.search).get("wave")), named = m.events.find((x) => x.id === asked), first = named ?? m.events[0]!;
+        const asked = Number(new URLSearchParams(location.search).get("wave")), named = m.events.find((x) => x.id === asked), first = named ?? m.events.find((x) => x.id === OPENER) ?? m.events[0]!;
         linked.current = named ?? null;
         setEvents(m.events); setSettings(m.settings); setEvent(first);
         globe.current = new Globe(canvas.current!, m.depth);
@@ -137,7 +140,7 @@ export function App({ children }: { children?: React.ReactNode }) {
     setNote(""); setResult(null); setHidden(null); setStep("Fetching the gauge maps"); setPhase("working");
     if (e.id !== event?.id || hidden) face(middleOf(e.gauges));
     setEvent(e);
-    history.replaceState(null, "", e.id === events[0]!.id ? location.pathname : `?wave=${e.id}`);
+    history.replaceState(null, "", e.id === OPENER ? location.pathname : `?wave=${e.id}`);
     draw({ ...EMPTY, labels: true, gauges: fromFile(e) });
     ask({ type: "event", id: e.id });
   }
@@ -211,7 +214,9 @@ export function App({ children }: { children?: React.ReactNode }) {
             : busy && event ? <><h1 className="answer">{hidden ? "Finding your wave" : eventName(event)}</h1><p className="clock" aria-hidden="true">{clock || step}</p></>
             : <h1>A wave has no return address.</h1>}
           {phase === "done" && result?.broken && <p>One clock, {placeName(result.broken)}, was set {BROKEN_MIN / 60} hours wrong.</p>}
-          {phase === "done" && result && !result.hidden && <p className="role">{GROUPS[event!.group].line}</p>}
+          {phase === "done" && result && !result.hidden && (event!.id === OPENER
+            ? <><p>The middle miss of all {score.events} test waves is <b className="middle">{km(score.medianKm)}</b>.</p><p className="role">I picked this one. The app had never been tuned on it, and it did better here than on most.</p></>
+            : <p className="role">{GROUPS[event!.group].line}</p>)}
         </div>
         <div ref={slot} className="slot" />
         <div className="act">
@@ -229,10 +234,10 @@ export function App({ children }: { children?: React.ReactNode }) {
 
       <section className="more">
         <h2>Try another real wave</h2>
-        <p>I picked these six. Five work well and one fools me. <a href="/waves">See all {events.length || 163} waves and every miss</a>.</p>
+        <p>I picked these six, so they are not a fair sample. The distance is how far off the pin was. <a href="/waves">See all {events.length || 163} waves and every miss</a>.</p>
         <ul className="waves">
-          {events.filter((e) => e.picked).map((e) => <li key={e.id}><button disabled={busy} onClick={() => { stage.current?.scrollIntoView({ behavior: "instant" }); find(e); }}>
-            <strong>{eventName(e)}</strong><span>{e.gauges.length} gauges{e.magnitude ? `, magnitude ${e.magnitude}` : ""}</span></button></li>)}
+          {events.filter((e) => e.picked).sort((a, b) => listed(a) - listed(b)).map((e) => <li key={e.id}><button disabled={busy} onClick={() => { stage.current?.scrollIntoView({ behavior: "instant" }); find(e); }}>
+            <strong>{eventName(e)}</strong><span>{e.gauges.length} gauges{e.magnitude ? `, magnitude ${e.magnitude}` : ""}</span><span>{km(e.result.missKm)} off</span></button></li>)}
         </ul>
         {children}
         <Warning />

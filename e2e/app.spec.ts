@@ -17,15 +17,18 @@ const paint = (p: Page) => p.locator("canvas").evaluate((c: HTMLCanvasElement) =
 });
 const shot = (p: Page, name: string) => p.screenshot({ path: `docs/screenshots/screens/${test.info().project.name}-${name}.jpg`, type: "jpeg", quality: 72 });
 
-test("one tap finds the 1946 wave in under 10 seconds, counted from page load", async ({ page }) => {
+test("one tap finds the 2002 wave in under 10 seconds, counted from page load", async ({ page }) => {
   const errors: string[] = []; page.on("pageerror", (e) => errors.push(e.message));
   const start = Date.now();
   await page.goto("/");
-  await page.getByRole("button", { name: "Find where the 1946 wave started" }).click();
+  await page.getByRole("button", { name: "Find where the 2002 wave started" }).click();
   await done(page);
   const seconds = (Date.now() - start) / 1000;
   console.log(`page load to pin: ${seconds.toFixed(1)} s`);
-  await expect(page.locator(".answer")).toHaveText("312 km from the recorded source");
+  await expect(page.locator(".answer")).toHaveText("90 km from the recorded source");
+  // The good example is never the only number on screen.
+  await expect(page.getByText("The middle miss of all 38 test waves is 126 km.")).toBeInViewport({ ratio: 1 });
+  await expect(page.getByText("I picked this one. The app had never been tuned on it, and it did better here than on most.")).toBeInViewport({ ratio: 1 });
   const after = await paint(page);
   expect(after.pink).toBeGreaterThan(400); expect(after.foam).toBeGreaterThan(200); // pin and rings are really drawn
   await expect(page.getByRole("button", { name: "Hide one yourself" })).toBeFocused();
@@ -68,6 +71,20 @@ test("hide one yourself: tap land, tap sea, break a clock", async ({ page }) => 
   await expect(page.getByText(/was set 3 hours wrong/)).toBeVisible({ timeout: 60_000 });
   await shot(page, "broken");
   expect((await new AxeBuilder({ page: page as never }).analyze()).violations.map((v) => v.id)).toEqual([]);
+});
+
+test("Alaska 1946 is second in the list, with its miss on the button", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  const list = page.locator(".waves button");
+  await expect(list).toHaveCount(6); await expect(list.nth(0)).toContainText("Bismarck Sea, 2002"); await expect(list.nth(0)).toContainText("90 km off");
+  await expect(list.nth(1)).toContainText("Alaska, 1946"); await expect(list.nth(1)).toContainText("312 km off");
+  await list.nth(1).click(); await done(page);
+  await expect(page).toHaveURL(/wave=1762/);
+  await expect(page.locator(".answer")).toHaveText("312 km from the recorded source");
+  await expect(page.getByText("I used this wave to choose the rule")).toBeVisible();
+  await expect(page.getByText("I picked this one")).toHaveCount(0);
+  await shot(page, "alaska");
 });
 
 test("the wave that fools it says so", async ({ page }) => {
@@ -117,6 +134,6 @@ test("dragging turns the globe and does not pick a spot; a second run and going 
   await page.mouse.move(x, y); await page.mouse.down(); await page.mouse.move(x + 90, y, { steps: 5 }); await page.mouse.up();
   await expect(stage(page)).toHaveAttribute("data-phase", "pick");
   expect(await look()).not.toBe(before);
-  await page.getByRole("button", { name: "Back to 1946" }).click(); await done(page);
-  await expect(page.locator(".answer")).toHaveText("312 km from the recorded source");
+  await page.getByRole("button", { name: "Back to 2002" }).click(); await done(page);
+  await expect(page.locator(".answer")).toHaveText("90 km from the recorded source");
 });

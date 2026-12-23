@@ -25,8 +25,9 @@ Paths such as `scripts/locate.py` below are in the data project. Copies are in `
 - Earth radius and distance: see scripts/geo.py.
 
 ## The six events on the front page
-1762 Unimak Island 1946 (opener, practice), 1902 Chile 1960 (seen), 5413 Japan 2011 (seen), 5802 South Atlantic 2021 (practice), 2398 Bismarck Sea 2002 (fresh), and the bad one 2257 Kuril Islands 1995 (fresh, `good: false`): it was ANSWERED with confidence and is 6,208 km off, because all five gauges are close together in British Columbia. Do not show it as "Can't tell".
+2398 Bismarck Sea 2002 (fresh, the opener), 1762 Unimak Island 1946 (practice, listed second), 1902 Chile 1960 (seen), 5413 Japan 2011 (seen), 5802 South Atlantic 2021 (practice), and the bad one 2257 Kuril Islands 1995 (fresh, `good: false`): it was ANSWERED with confidence and is 6,208 km off, because all five gauges are close together in British Columbia. Do not show it as "Can't tell".
 - Sizes: about 280 KB per gauge for tt and 260 KB for km, so a 12-gauge event is 3.4 MB for the solver and 3.1 MB more for the flat ocean. Load per event, and load km only when the flat ocean is opened.
+- The opener is set in the app: `OPENER` in src/components/words.ts. The order in events.json does not change it. The opener was picked because it is a fresh event that did better than most, so the page shows the middle miss of all 38 beside it.
 - The five good ones were picked because they work. Say so; the fair score is the 38 fresh events.
 - "Can't tell" did not do well on the fresh events, so never write "it knows when it can't tell".
 

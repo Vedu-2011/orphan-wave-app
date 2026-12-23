@@ -13,17 +13,18 @@ test("one tap from the first screen, an example runs, and the report saves", asy
   await page.goto("/");
   await page.getByRole("link", { name: "Use your own gauge times" }).click();
   await expect(page.getByText("This is not a warning tool.")).toBeInViewport();
-  await page.getByRole("button", { name: "Try Alaska, 1946" }).click();
+  await page.getByRole("button", { name: "Try Bismarck Sea, 2002" }).click();
   await expect(page.getByRole("status")).toContainText(/Reading|Opening|Tracing/);
   const answer = page.locator("#answer");
-  await expect(answer).toHaveText("Best fit: the wave started near 56.25° N, 163.75° W", { timeout: 80_000 });
+  await expect(answer).toHaveText("Best fit: the wave started near 3.25° S, 143.75° E", { timeout: 80_000 });
   await expect(answer).toBeFocused(); await expect(answer).toBeInViewport();
-  await expect(page.locator(".result tbody tr")).toHaveCount(12);
+  await expect(page.locator(".result tbody tr")).toHaveCount(4);
+  await expect(page.getByText("The recorded source is 90 km from the spot below.")).toBeVisible();
   await clean(page); await shot(page, "own-found");
   const [file] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: "Save the report" }).click()]);
-  expect(file.suggestedFilename()).toBe("orphan-wave-report-1946-04-01.html");
+  expect(file.suggestedFilename()).toBe("orphan-wave-report-2002-09-08.html");
   const html = readFileSync((await file.path())!, "utf8");
-  for (const part of ["56.25° N, 163.75° W", "SITKA, AK", "not a warning tool", "How far to trust it", "<svg"]) expect(html).toContain(part);
+  for (const part of ["3.25° S, 143.75° E", "WAKE ISLAND", "not a warning tool", "How far to trust it", "<svg"]) expect(html).toContain(part);
   // The saved file works by itself, with nothing fetched.
   const saved = await page.context().newPage(); await saved.setContent(html);
   expect(await saved.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
@@ -54,6 +55,8 @@ test("a run can be stopped, and a failed download can be tried again", async ({ 
   await page.getByRole("button", { name: "Try Kuril Islands, 1995" }).click();
   await expect(page.locator(".own .note")).toContainText("did not load"); block = false;
   await page.getByRole("button", { name: "Try Alaska, 1946" }).click();
+  await expect(page.locator("#answer")).toContainText("56.25° N, 163.75° W", { timeout: 80_000 }); await expect(page.getByText(/312 km from the spot below, on the other side/)).toBeVisible();
+  await page.getByRole("button", { name: "Try Bismarck Sea, 2002" }).click();
   await page.getByRole("button", { name: "Stop" }).click();
   await expect(page.getByRole("status")).toHaveText("");
   const go = page.getByRole("button", { name: "Find where it started" }); await expect(go).toBeFocused(); // the keyboard keeps its place

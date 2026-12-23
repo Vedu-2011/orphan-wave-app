@@ -3,7 +3,9 @@ Finds where a past tsunami started, using only the times it reached each tide ga
 
 **For past waves only. In a real event follow official warnings.**
 
-![The 1946 Alaska wave on the globe](docs/screenshots/screens/laptop-first.jpg)
+![Bismarck Sea, 2002: the pin lands 90 km from the recorded source. The middle miss of all 38 test waves is 126 km](docs/screenshots/screens/laptop-found.jpg)
+
+I picked the wave in this picture. The app had never been tuned on it, and it did better here than on most.
 
 ## Why
 Some old tsunamis were written down only by the clocks they reached. The wave's trip can be run backwards: a long wave moves at √(g × depth), so each gauge gives a guess at the start time for every square of sea. Where the guesses agree best is the best spot. The idea is decades old. What I built is a version anyone can run, tested on 163 real waves, with the bad misses left in.
@@ -41,7 +43,7 @@ npm run open-data:check  # the open data is unchanged
 ```
 
 ## Pages
-- `/` finds the 1946 wave, or any other: `/?wave=<id>`. You can also hide a wave yourself and break a gauge's clock.
+- `/` opens on Bismarck Sea, 2002, a test wave the app got 90 km off. Alaska, 1946 is next in the list, 312 km off and in the wrong sea. Any other wave: `/?wave=<id>`. You can also hide a wave yourself and break a gauge's clock.
 - `/own` takes your own gauge times, gives a best spot or "Can't tell", and saves a report. Nothing you paste leaves your browser.
 - `/waves` lists every wave with its miss, and compares the app with two simple guesses.
 - `/misses` shows every test wave that came out more than 1,000 km off and why, what one broken clock does, and the table to download.
@@ -49,14 +51,14 @@ npm run open-data:check  # the open data is unchanged
 
 ## The same thing from the command line
 ```
-npm run find -- examples/alaska-1946.csv map.svg
+npm run find -- examples/bismarck-2002.csv map.svg
 ```
 The CSV starts with the line `gauge,latitude,longitude,time`. Times can be:
 - minutes: `174`
 - hours and minutes: `2:54`. Past midnight keep counting: `26:30`
 - UTC dates: `1946-04-01T15:23Z`. The wave must be at least 30 days old
 
-Tabs or semicolons from a spreadsheet work too. Only the gaps between the times matter. End the map's name in `.svg` for a picture or `.geojson` for map software. `examples/kuril-1995.csv` is a wave the tool gets badly wrong while sounding sure.
+Tabs or semicolons from a spreadsheet work too. Only the gaps between the times matter. End the map's name in `.svg` for a picture or `.geojson` for map software. `examples/alaska-1946.csv` is a longer list, 12 gauges. `examples/kuril-1995.csv` is a wave the tool gets badly wrong while sounding sure.
 
 ## What is where
 - `src/engine/`: wave speed, trip times, the search, and when to say "Can't tell"

@@ -23,6 +23,8 @@ export const wavePlace = (e: EventFile) => PLACES[e.place] ?? placeName(e.place.
 export const eventName = (e: EventFile) => NAMES[e.id] ?? `${wavePlace(e)}, ${e.year}`;
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 export const eventDate = (e: EventFile) => `${MONTHS[e.month - 1]} ${e.day}, ${e.year}`;
+/** The wave the first page opens on, and the one listed second. The opener is a test wave, never used to choose the rule. */
+export const OPENER = 2398, SECOND = 1762;
 /** What part this wave played, so nobody mistakes a practice wave for a test. */
 export const GROUPS = {
   fresh: { title: "The test", line: "I scored this wave once, after the rule was fixed." },

@@ -27,6 +27,7 @@ a { color: var(--chart); }
 .say .figure { display: block; font-size: clamp(60px, 19vw, 84px); line-height: 1; white-space: nowrap; color: var(--mark); font-variant-numeric: tabular-nums; }
 .say p { margin-top: 10px; max-width: 34em; text-wrap: pretty; }
 .say .role { font-size: 15px; }
+.say .middle { color: var(--mark); font-variant-numeric: tabular-nums; }
 .say .clock { font-style: italic; font-variant-numeric: tabular-nums; }
 .act { display: flex; flex-wrap: wrap; gap: 10px; padding-top: 12px; min-height: 64px; }
 .act button { flex: 1 1 auto; }
