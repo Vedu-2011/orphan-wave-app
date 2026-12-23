@@ -8,7 +8,7 @@ export function hillySea() {
     d[r * COLS + c] = 3500 + 1200 * Math.sin((c / COLS) * 10 * Math.PI) * Math.cos(r / 23) + 800 * Math.sin(r / 11);
   return d;
 }
-/** Test settings only. The app reads the frozen settings.json from lane os2. */
+/** The same values as the frozen settings.json, except flat_kmh. */
 export const testSettings: Settings = {
-  rule: "weighted", a: 0.1, b: 0.1, delta: 10 / 60, min_gauges: 4, max_patch_km: 1000, max_disagree_min: 60, flat_kmh: 713,
+  rule: "weighted", a: 0.1, b: 0.1, delta: 10 / 60, min_gauges: 4, max_patch_km: 750, max_disagree_min: 60, flat_kmh: 713,
 };

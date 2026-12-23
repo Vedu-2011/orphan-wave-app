@@ -15,7 +15,14 @@ Files live in ~/Hackathons/_data/orphanwave/data/app/. Copy them into public/dat
   result: { pin: {lat, lon}, missKm, firstGaugeKm, flatKm, patchKm, disagreeMin, answered } }   // from the Python scorer: the app must match pin within one square
 
 ## settings.json (frozen before scoring; do not retune)
-{ rule, a, b, delta, min_gauges, max_patch_km, max_disagree_min, flat_kmh }  Exact maths: top of scripts/locate.py.
+{ rule, a, b, delta, min_gauges, max_patch_km, max_disagree_min, flat_kmh }  Exact maths: scripts/locate.py. To match the pins:
+- Work in hours. Use only squares every gauge can reach. trip = value/1200 (flat ocean: km value/flat_kmh). start_i = minutes_i/60 - trip_i.
+- rule "weighted": w_i = 1/(a + b*trip_i). Middle = LOWER weighted median: sort the starts, take the first whose running weight >= half the total (minus 1e-12). cost = sum(w*|start - middle|)/sum(w).
+- Round cost to 6 decimals, then take the lowest; on a tie take the lowest index. That square's centre is the pin.
+- Patch = squares with cost <= best + delta (delta is in HOURS). patchKm = the distance from the pin that holds 90% of the patch squares (sorted, item ceil(0.9*n)-1).
+- disagreeMin = plain mean of |start_i - plain median| at the pin, in minutes.
+- Answer only if gauges >= min_gauges and patchKm <= max_patch_km and disagreeMin <= max_disagree_min. Otherwise "Can't tell".
+- Earth radius and distance: see scripts/geo.py.
 
 ## Words
 Say "distance from the recorded source", never "error in the true source". Group "seen" = "seen in an early trial".

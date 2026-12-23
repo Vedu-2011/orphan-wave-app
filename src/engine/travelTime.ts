@@ -11,7 +11,7 @@ const MOVES: readonly (readonly [number, number])[] = [
   [0, 1], [1, 0], [1, 1], [1, -1], [1, 2], [1, -2], [2, 1], [2, -1], [1, 3], [1, -3], [3, 1], [3, -1],
   [2, 3], [2, -3], [1, 4], [1, -4], [1, 6], [1, -6],
 ];
-const M = MOVES.length;
+const M = MOVES.length, DY = MOVES.map((m) => m[0]), DX = MOVES.map((m) => m[1]);
 
 export type Sea = { depth: Float32Array; /** hours for move m starting at square s, at [m * CELLS + s]; Infinity = land in the way */ cost: Float32Array };
 
@@ -20,15 +20,21 @@ export function buildSea(depth: Float32Array | Uint16Array): Sea {
   for (let s = 0; s < CELLS; s++) slow[s] = d[s]! > 0 ? 1 / waveSpeedKmh(d[s]!) : Infinity;
   for (let m = 0; m < M; m++) {
     const [dy, dx] = MOVES[m]!, wide = Math.abs(dx), sign = Math.sign(dx);
-    // Squares the straight step passes over, each with its share of the step. Two squares side by side at a
-    // half-way point share it; if either one is land the step is closed, so nothing slips between corners.
+    // Squares the straight step passes over, each with its share of the step. Any land among them closes the step.
     const over = passes(dy, wide).map(([y, x, w]) => [y, x * sign, w] as const);
+    const n = over.length, offY = over.map((o) => o[0] * COLS), offX = over.map((o) => o[1]), part = over.map((o) => o[2]);
+    // A step with two odd sides passes exactly through a corner half-way. It is closed if both squares beside that corner are land.
+    const corner = dy % 2 === 1 && wide % 2 === 1, midRow = ((dy - 1) / 2) * COLS, near = sign * ((wide - 1) / 2), far = near + sign;
     for (let r = 0; r + dy < ROWS; r++) {
-      const km = kmBetween(spotOf(r * COLS), spotOf((r + dy) * COLS + wide));
+      const km = kmBetween(spotOf(r * COLS), spotOf((r + dy) * COLS + wide)), row = r * COLS, base = m * CELLS + row;
       for (let c = 0; c < COLS; c++) {
         let mean = 0;
-        for (const [y, x, w] of over) mean += w * slow[(r + y) * COLS + ((c + x + COLS) % COLS)]!;
-        cost[m * CELLS + r * COLS + c] = km * mean;
+        for (let i = 0; i < n; i++) {
+          let x = c + offX[i]!; if (x < 0) x += COLS; else if (x >= COLS) x -= COLS;
+          mean += part[i]! * slow[row + offY[i]! + x]!;
+        }
+        if (corner && slow[row + midRow + ((c + far + COLS) % COLS)] === Infinity && slow[row + midRow + COLS + ((c + near + COLS) % COLS)] === Infinity) mean = Infinity;
+        cost[base + c] = km * mean;
       }
     }
   }
@@ -40,12 +46,6 @@ function passes(dy: number, dx: number): [number, number, number][] {
   const share = new Map<string, number>(), n = 240;
   const add = (y: number, x: number, w: number) => { const k = `${y},${x}`; share.set(k, (share.get(k) ?? 0) + w); };
   for (let i = 0; i < n; i++) { const f = (i + 0.5) / n; add(Math.floor(f * dy + 0.5), Math.floor(f * dx + 0.5), 1 / n); }
-  // A step through an exact corner also has to have both side squares open.
-  for (let i = 1; i < 2 * Math.max(dy, dx, 1); i++) {
-    for (let y = 0; y < dy; y++) for (let x = 0; x < dx; x++)
-      if (Math.abs((y + 0.5) * dx - (x + 0.5) * dy) < 1e-9) { add(y, x + 1, 0); add(y + 1, x, 0); }
-    break;
-  }
   return [...share].map(([k, w]) => { const [y, x] = k.split(",").map(Number) as [number, number]; return [y, x, w]; });
 }
 
@@ -81,7 +81,7 @@ export function tripTimes(sea: Sea, start: number): Float32Array {
     done[s] = 1;
     const t = out[s]!, r = (s / COLS) | 0, c = s - r * COLS;
     for (let m = 0; m < M; m++) {
-      const dy = MOVES[m]![0], dx = MOVES[m]![1];
+      const dy = DY[m]!, dx = DX[m]!;
       if (r + dy < ROWS) {
         let x = c + dx; if (x < 0) x += COLS; else if (x >= COLS) x -= COLS;
         const q = (r + dy) * COLS + x, h = t + cost[m * CELLS + s]!;
