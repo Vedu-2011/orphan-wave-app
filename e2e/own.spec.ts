@@ -55,8 +55,6 @@ test("a run can be stopped, and a failed download can be tried again", async ({ 
   await page.getByRole("button", { name: "Try Kuril Islands, 1995" }).click();
   await expect(page.locator(".own .note")).toContainText("did not load"); block = false;
   await page.getByRole("button", { name: "Try Alaska, 1946" }).click();
-  await expect(page.locator("#answer")).toContainText("56.25° N, 163.75° W", { timeout: 80_000 }); await expect(page.getByText(/312 km from the spot below, on the other side/)).toBeVisible();
-  await page.getByRole("button", { name: "Try Bismarck Sea, 2002" }).click();
   await page.getByRole("button", { name: "Stop" }).click();
   await expect(page.getByRole("status")).toHaveText("");
   const go = page.getByRole("button", { name: "Find where it started" }); await expect(go).toBeFocused(); // the keyboard keeps its place
@@ -65,6 +63,8 @@ test("a run can be stopped, and a failed download can be tried again", async ({ 
   await expect(page.getByText(/This one fools me/)).toBeVisible();
   await go.click(); await expect(page.locator(".result")).toHaveCount(0);
   await expect(page.locator("#answer")).toContainText("Best fit", { timeout: 80_000 }); await expect(page.getByText(/This one fools me/)).toBeVisible(); // the warning stays on a second run
+  await page.getByRole("button", { name: "Try Alaska, 1946" }).click();
+  await expect(page.locator("#answer")).toContainText("56.25° N, 163.75° W", { timeout: 80_000 }); await expect(page.getByText(/312 km from the spot below, on the other side/)).toBeVisible();
 });
 test("on a slow line the buttons wait until they work", async ({ page }) => {
   let hold = true;
