@@ -35,7 +35,11 @@ Say "distance from the recorded source", never "error in the true source". Group
 
 ## App side (os1, Dec 23)
 - Shapes above are agreed as written. `scripts/import-data.py` (npm run import-data) copies data/app into public/data; the app never writes back.
-- Events wanted: 6. Opener = 1946 Unimak Island (id 1762) if the frozen settings answer it, otherwise the best answered one from the practice group. Please include one bad one (`good: false`).
+- **All 163 waves are now shipped**, not six. The six above are the ones offered on the front page (`picked: true`).
+- Trip maps are repacked by the import as `tt/<node>.bin.gz` (same numbers, smaller; opened by `openTrips` in src/engine/load.ts). The `km` maps are not shipped: the flat-ocean pin comes ready-made.
+- Extra fields in events.json: `picked`, and in `result`: `flatPin`, `firstGauge`, `nearestGaugeKm`, `gaugeSpreadKm`.
+- The published trip times were made on os2's finer 1/6 degree map, then read off at the half-degree squares. `cli/sea-fine.bin.gz` is that map for the command-line tool. `scripts/check-trips.ts` compares the two.
+- First plan, kept for the record. Events wanted: 6. Opener = 1946 Unimak Island (id 1762) if the frozen settings answer it, otherwise the best answered one from the practice group. Please include one bad one (`good: false`).
 - Until data/app exists the import runs os2's own export code on practice events and writes into public/data (nothing is written in the os2 folder).
 - "Hide one yourself" uses only `depth_05deg.u16.gz` + settings.json. Trip times for it are worked out in the browser by src/engine/travelTime.ts.
 - `node` is only a file name to the app.

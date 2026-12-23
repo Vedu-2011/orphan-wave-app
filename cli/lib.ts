@@ -1,0 +1,129 @@
+import { spotOf } from "../src/engine/grid";
+import { COLS, ROWS, type Found, type Spot } from "../src/engine/types";
+
+/** A mistake in the person's file, told in plain words. */
+export class Oops extends Error {}
+export type Row = { gauge: string; lat: number; lon: number; hours: number };
+export type Readings = { rows: Row[]; /** the moment hours are counted from, in ms, when the file has real dates */ zero: number | null };
+export const WARNING = "For past waves only. In a real event follow official warnings.";
+const MOST = 200, QUIET_DAYS = 30;
+
+/** Splits CSV text into cells. Handles "quoted, cells" and Windows line ends. Keeps each row's line number. */
+function cells(text: string) {
+  const out: { line: number; cells: string[] }[] = [];
+  let row: string[] = [], cell = "", quoted = false, line = 1, began = 1;
+  const endRow = () => { row.push(cell.trim()); if (row.some(Boolean)) out.push({ line: began, cells: row }); row = []; cell = ""; };
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i]!;
+    if (c === "\n") line++;
+    if (quoted) { if (c !== '"') cell += c; else if (text[i + 1] === '"') { cell += '"'; i++; } else quoted = false; }
+    else if (c === '"') quoted = true;
+    else if (c === ",") { row.push(cell.trim()); cell = ""; }
+    else if (c === "\n") { endRow(); began = line; }
+    else if (c !== "\r") cell += c;
+  }
+  if (quoted) throw new Oops(`Line ${began}: a quote mark is never closed.`);
+  endRow();
+  return out;
+}
+const COLUMNS = { gauge: ["gauge", "name", "place"], lat: ["latitude", "lat"], lon: ["longitude", "lon", "lng"], time: ["time"] };
+const number = (s: string) => (/^[+-]?(\d+\.?\d*|\.\d+)$/.test(s) ? Number(s) : NaN);
+
+function time(s: string): { kind: "count" | "date"; hours: number } | null {
+  if (/^[+-]?(\d+\.?\d*|\.\d+)$/.test(s)) return { kind: "count", hours: Number(s) / 60 };
+  const clock = /^(\d{1,3}):([0-5]\d)$/.exec(s);
+  if (clock) return { kind: "count", hours: Number(clock[1]) + Number(clock[2]) / 60 };
+  const date = /^(\d{4})-(\d\d)-(\d\d)[T ](\d\d):(\d\d)(?::(\d\d))?(?:\.\d+)?Z$/.exec(s);
+  if (!date) return null;
+  const [y, mo, d, h, mi, sec] = date.slice(1).map((x) => Number(x ?? 0)) as [number, number, number, number, number, number];
+  const at = new Date(Date.UTC(2000, mo - 1, d, h, mi, sec)); at.setUTCFullYear(y, mo - 1, d);
+  return at.getUTCMonth() === mo - 1 && at.getUTCDate() === d && h < 24 && mi < 60 && sec < 60 ? { kind: "date", hours: at.getTime() / 3.6e6 } : null;
+}
+
+export function readCsv(text: string, now: number): Readings {
+  const [head, ...body] = cells(text.replace(/^\uFEFF/, ""));
+  if (!head) throw new Oops("The file is empty.");
+  const names = head.cells.map((c) => c.toLowerCase());
+  const at = Object.fromEntries(Object.entries(COLUMNS).map(([k, words]) => {
+    const i = names.findIndex((n) => words.includes(n));
+    if (i < 0) throw new Oops(`I can't find a "${words[0]}" column. The first line should be: gauge,latitude,longitude,time`);
+    return [k, i];
+  })) as Record<keyof typeof COLUMNS, number>;
+  if (!body.length) throw new Oops("There are no gauges under the first line.");
+  if (body.length > MOST) throw new Oops(`That is ${body.length} gauges. The most I take is ${MOST}.`);
+  let kind = "";
+  const rows = body.map(({ line, cells: c }) => {
+    const get = (k: keyof typeof COLUMNS) => c[at[k]] ?? "", gauge = get("gauge") || `Gauge on line ${line}`;
+    const lat = number(get("lat")), lon = number(get("lon")), t = time(get("time"));
+    if (!(Math.abs(lat) <= 90)) throw new Oops(`Line ${line} (${gauge}): latitude "${get("lat")}" should be a number from -90 to 90.`);
+    if (!(lon >= -180 && lon <= 360)) throw new Oops(`Line ${line} (${gauge}): longitude "${get("lon")}" should be a number from -180 to 180. West is minus.`);
+    if (!t) throw new Oops(`Line ${line} (${gauge}): I can't read the time "${get("time")}". Use minutes (174), hours and minutes (2:54), or a UTC date (1946-04-01T15:23Z).`);
+    if (kind && t.kind !== kind) throw new Oops(`Line ${line} (${gauge}): some times are dates and some are not. Use one kind for every gauge.`);
+    kind = t.kind;
+    return { gauge, lat, lon, hours: t.hours };
+  });
+  if (kind !== "date") return { rows, zero: null };
+  const first = rows.reduce((a, r) => Math.min(a, r.hours), Infinity), last = rows.reduce((a, r) => Math.max(a, r.hours), -Infinity);
+  if (last * 3.6e6 > now - QUIET_DAYS * 864e5) throw new Oops(`This tool is for past waves only, at least ${QUIET_DAYS} days old. For a wave happening now, follow official warnings.`);
+  return { rows: rows.map((r) => ({ ...r, hours: r.hours - first })), zero: first * 3.6e6 };
+}
+
+const round = (n: number, d = 4) => Number(n.toFixed(d));
+const point = (p: Spot) => ({ type: "Point", coordinates: [round(p.lon), round(p.lat)] });
+
+export function geojson(rows: Row[], found: Found) {
+  const squares = [...found.patch].map((s) => {
+    const { lat, lon } = spotOf(s), h = 0.25;
+    return [[[lon - h, lat - h], [lon + h, lat - h], [lon + h, lat + h], [lon - h, lat + h], [lon - h, lat - h]]];
+  });
+  const feature = (geometry: object, properties: object) => ({ type: "Feature", geometry, properties });
+  return JSON.stringify({
+    type: "FeatureCollection",
+    features: [
+      feature({ type: "MultiPolygon", coordinates: squares }, { what: "squares that fit almost as well", within_km: found.patchKm }),
+      feature(point(found.pin), { what: found.answered ? "pin" : "best single spot, not an answer", answered: found.answered, disagree_min: found.disagreeMin, note: WARNING }),
+      ...rows.map((r) => feature(point(r), { what: "gauge", name: r.gauge })),
+    ],
+  }) + "\n";
+}
+
+const safe = (s: string) => s.replace(/[\u0000-\u0008\u000b-\u001f]/g, "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
+/** A flat world map with the pin's longitude in the middle: 2 units per square, north up. */
+export function svg(depth: ArrayLike<number>, rows: Row[], found: Found, title: string) {
+  const shift = COLS / 2 - (found.square % COLS), S = 2, W = COLS * S, H = ROWS * S, TOP = 64, FOOT = 40;
+  const path = (inside: (s: number) => boolean) => {
+    let d = "";
+    for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
+      const is = (x: number) => inside(r * COLS + ((x - shift + 2 * COLS) % COLS));
+      if (!is(c)) continue;
+      const from = c; while (c + 1 < COLS && is(c + 1)) c++;
+      d += `M${from * S} ${(ROWS - 1 - r) * S}h${(c - from + 1) * S}v${S}h-${(c - from + 1) * S}z`;
+    }
+    return d;
+  };
+  const patch = new Set(found.patch);
+  const xy = (p: Spot) => [round(((((p.lon + 180) / 0.5 + shift) % COLS + COLS) % COLS) * S, 1), round((75 - p.lat) / 0.5 * S, 1)] as const;
+  const taken: [number, number, number][] = [], [px, py] = xy(found.pin);
+  const label = (name: string, x: number, y: number) => {
+    const wide = name.length * 7.5 + 12, left = x + wide > W, from = left ? x - wide : x;
+    if (taken.some(([a, b, w]) => Math.abs(b - y) < 16 && from < a + w && a < from + wide) || (Math.abs(py - 14 - y) < 26 && from < px + 14 && px - 14 < from + wide)) return "";
+    taken.push([from, y, wide]);
+    return `<text x="${left ? x - 9 : x + 9}" y="${y + 4}" stroke="#062b38" stroke-width="3" stroke-linejoin="round" paint-order="stroke"${left ? ' text-anchor="end"' : ""}>${safe(name)}</text>`;
+  };
+  const dots = rows.map((r) => { const [x, y] = xy(r); return `<g><title>${safe(r.gauge)}</title><circle cx="${x}" cy="${y}" r="5" fill="#f3dfa6" stroke="#062b38" stroke-width="2"/>${label(r.gauge, x, y)}</g>`; }).join("\n");
+  const pin = found.answered ? `<path transform="translate(${px} ${py})" d="M0 0C-3-9-11-14-11-23a11 11 0 0 1 22 0C11-14 3-9 0 0z" fill="#ff8cc3" stroke="#062b38" stroke-width="2"/>` : "";
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H + TOP + FOOT}" font-family="Instrument Sans, Helvetica, Arial, sans-serif" font-size="14" fill="#eafaf4">
+<title>${safe(title)}</title>
+<rect width="100%" height="100%" fill="#083746"/>
+<text x="24" y="42" font-size="26" font-weight="700">${safe(title)}</text>
+<svg y="${TOP}" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
+<rect width="${W}" height="${H}" fill="#0d4a5c"/>
+<path fill="#c9b983" d="${path((s) => !(depth[s]! > 0))}"/>
+<path fill="#ff8cc3" fill-opacity=".6" d="${path((s) => patch.has(s))}"/>
+${dots}
+${pin}
+</svg>
+<text x="24" y="${H + TOP + 26}">Pink squares fit the clocks almost as well as the best spot. ${WARNING}</text>
+</svg>
+`;
+}

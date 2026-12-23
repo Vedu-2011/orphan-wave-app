@@ -25,7 +25,7 @@ export default function How() {
         <thead><tr><th scope="col">Leg</th><th scope="col">Depth</th><th scope="col">Speed</th><th scope="col">Time</th></tr></thead>
         <tbody>{yap.rows.map((r, i) => <tr key={i}><th scope="row">{r.km} km</th><td>{r.depth.toLocaleString("en-US")} m</td><td>{r.kmh} km/h</td><td>{r.minutes} min</td></tr>)}</tbody>
       </table>
-      <p>That adds up to <b>{yap.minutes} minutes</b>. The app gets {yap.app}, because it steps through every half-degree square and bends around land.</p>
+      <p>That adds up to <b>{yap.minutes} minutes</b>. The app gets {yap.app}, because it steps from square to square on a map with squares about 18 km wide, and bends around land.</p>
       <h2>The trip gives the start</h2>
       <p>Yap’s gauge saw the wave {yap.clock} minutes after the quake. Take away the {yap.minutes}-minute trip and the wave left at minute {yap.clock - yap.minutes}. Do that for all four gauges, and then for a wrong spot on the equator at 155° east.</p>
       <table>
@@ -41,6 +41,8 @@ export default function How() {
       <p>It refuses if there are fewer than {settings.min_gauges} gauges, if squares up to {settings.max_patch_km} km away fit almost as well, or if the clocks still disagree by more than {settings.max_disagree_min} minutes. I set those limits before scoring. <a href="/misses">They don’t catch every bad pin</a>.</p>
       <h2>Is this new?</h2>
       <p>No. Running arrival times backwards is decades old. What I built is a version anyone can run on {events.length} real waves in a browser, with every miss left in.</p>
+      <h2>Run your own wave</h2>
+      <p>The code comes with a small command-line tool. Give it a CSV of gauge, latitude, longitude and time, and it saves a map of where the wave started. It uses the same solver, limits and sea map as this site.</p>
     </Page>
   );
 }

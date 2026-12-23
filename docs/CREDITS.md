@@ -12,7 +12,7 @@ The cleaning, the event split, the rule's settings and the score come from my se
 Not new. Long waves travel at √(g × depth), and running arrival times backwards from gauges is decades-old practice. The shortest-trip search is Dijkstra's algorithm, written here from scratch.
 
 ## Code I did not write
-Next.js, React, TypeScript, Vitest, Playwright, axe-core, serve. Versions are in `package.json`.
+Next.js, React, TypeScript, Vitest, Playwright, axe-core, serve, tsx, ESLint, typescript-eslint, eslint-plugin-react-hooks. NumPy is used only by the import script. Versions are in `package.json`.
 
 ## Fonts
 Funnel Display and Instrument Sans, through Fontsource.

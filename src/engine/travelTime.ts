@@ -11,7 +11,7 @@ const MOVES: readonly (readonly [number, number])[] = [
   [0, 1], [1, 0], [1, 1], [1, -1], [1, 2], [1, -2], [2, 1], [2, -1], [1, 3], [1, -3], [3, 1], [3, -1],
   [2, 3], [2, -3], [1, 4], [1, -4], [1, 6], [1, -6],
 ];
-const M = MOVES.length, DY = MOVES.map((m) => m[0]), DX = MOVES.map((m) => m[1]);
+const M = MOVES.length;
 
 export type Sea = { depth: Float32Array; /** hours for move m starting at square s, at [m * CELLS + s]; Infinity = land in the way */ cost: Float32Array };
 
@@ -51,8 +51,13 @@ function passes(dy: number, dx: number): [number, number, number][] {
 
 /** Hours for a wave from one square to reach every other square. It takes the same time the other way round. */
 export function tripTimes(sea: Sea, start: number): Float32Array {
-  const { cost } = sea, out = new Float32Array(CELLS).fill(Infinity), done = new Uint8Array(CELLS);
-  if (!(sea.depth[start]! > 0)) return out;
+  return sea.depth[start]! > 0 ? shortest(sea.cost, MOVES, ROWS, COLS, start) : new Float32Array(CELLS).fill(Infinity);
+}
+
+/** Dijkstra on a grid that joins up east to west. cost[m * cells + s] is the price of move m from square s, or of the same move back to it. */
+export function shortest(cost: Float32Array, moves: readonly (readonly [number, number])[], ROWS: number, COLS: number, start: number): Float32Array {
+  const CELLS = ROWS * COLS, M = moves.length, DY = moves.map((m) => m[0]), DX = moves.map((m) => m[1]);
+  const out = new Float32Array(CELLS).fill(Infinity), done = new Uint8Array(CELLS);
   let cap = 1 << 16, n = 0, key = new Float32Array(cap), val = new Int32Array(cap);
   const push = (k: number, v: number) => {
     if (n === cap) { cap *= 2; const a = new Float32Array(cap), b = new Int32Array(cap); a.set(key); b.set(val); key = a; val = b; }

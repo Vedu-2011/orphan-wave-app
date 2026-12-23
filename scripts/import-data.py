@@ -44,6 +44,13 @@ for k in ids:
 (OUT / "events.json").write_text(json.dumps(out, separators=(",", ":")).replace('},{"id"', '},\n{"id"'))
 (OUT / "settings.json").write_text(json.dumps(st, indent=1)); shutil.copy(SRC / "data/app/depth_05deg.u16.gz", OUT)
 
+# The command-line tool works out trips for gauges nobody has listed, so it needs the fine map the scorer used (1/6 degree).
+# Each sea square holds log(hours per km) in 65,535 steps, 0 = land. That is good to 0.003%. Opened by cli/fine.ts.
+z = np.load(SRC / "work/grid10m.npz"); LO, HI = math.log(8e-4), math.log(0.03); slow = np.where(z["sea"], z["slow"], 0.03)
+assert slow.min() > 8e-4 and slow.max() <= 0.03
+steps = np.where(z["sea"], 1 + np.round((np.log(slow.astype("f8")) - LO) / (HI - LO) * 65534), 0).astype("<u2").tobytes()
+(HERE / "cli/sea-fine.bin.gz").write_bytes(gzip.compress(steps[0::2] + steps[1::2], 9, mtime=0))
+
 rows = [r for r in csv.DictReader(open(SRC / "data/arrivals.csv")) if r["used"] == "1"]
 spots = [dict(place=r["place"], lat=float(r["lat"]), lon=float(r["lon"])) for r in sorted({r["node"]: r for r in reversed(rows)}.values(), key=lambda r: int(r["row_id"]))]
 pick = [spots[0]]; near = [km(pick[0], s) for s in spots]  # always add the gauge farthest from those already picked
