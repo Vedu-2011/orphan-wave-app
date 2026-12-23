@@ -7,7 +7,7 @@ export function placeName(raw: string) {
   return first.toLowerCase().replace(/(^|[\s\-.'])([a-zà-ÿ])/g, (_, a: string, b: string) => a + b.toUpperCase()).replace(/^D(\d+) Bpr$/i, "Deep-sea gauge $1");
 }
 const NAMES: Record<number, string> = {
-  1762: "Alaska, 1946", 5802: "South Atlantic, 2021", 1867: "Aleutian Islands, 1957", 4682: "Chile, 2010", 5763: "Loyalty Islands, 2021", 2260: "Irian Jaya, Indonesia, 1996",
+  1762: "Alaska, 1946", 1902: "Chile, 1960", 5413: "Japan, 2011", 5802: "South Atlantic, 2021", 2398: "Bismarck Sea, 2002", 2257: "Kuril Islands, 1995",
 };
 export const eventName = (e: EventFile) => NAMES[e.id] ?? `${placeName(e.place)}, ${e.year}`;
 export const km = (n: number) => `${Math.round(n).toLocaleString("en-US")} km`;

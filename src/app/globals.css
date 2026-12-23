@@ -20,13 +20,13 @@ a { color: var(--chart); }
 .name { font: 700 18px/1 var(--head); color: var(--chart); padding-bottom: 14px; }
 .say h1 { font-size: clamp(46px, 13.4vw, 60px); }
 .say h1.answer { font-size: 27px; line-height: 1.08; letter-spacing: -.02em; }
-.say .figure { display: block; font-size: clamp(60px, 19vw, 84px); line-height: .92; color: var(--mark); font-variant-numeric: tabular-nums; }
+.say .figure { display: block; font-size: clamp(60px, 19vw, 84px); line-height: .92; white-space: nowrap; color: var(--mark); font-variant-numeric: tabular-nums; }
 .say p { margin-top: 10px; max-width: 34em; }
 .say .clock { font-style: italic; font-variant-numeric: tabular-nums; }
 .act { display: flex; flex-wrap: wrap; gap: 10px; padding-top: 12px; min-height: 64px; }
 .act button { flex: 1 1 auto; }
 .note { flex-basis: 100%; font-weight: 600; color: var(--chart); }
-.warning { font-size: 14px; padding-top: 12px; text-align: center; }
+.warning { font-size: 14px; padding-top: 12px; text-align: center; text-wrap: balance; }
 
 .more { background: var(--deep); padding: 64px 20px 72px; }
 .more > * { max-width: 680px; margin-inline: auto; }
@@ -51,8 +51,8 @@ a { color: var(--chart); }
   .warning { grid-area: 4 / 1; text-align: left; font-size: 15px; }
   .say h1 { font-size: clamp(76px, 8.2vw, 150px); }
   .say h1.answer { font-size: clamp(34px, 3vw, 54px); }
-  .say .figure { font-size: clamp(110px, 11vw, 200px); }
-  .say p { font-size: 20px; }
+  .say .figure { font-size: clamp(96px, 9vw, 180px); }
+  .say p { font-size: 20px; max-width: 24em; padding-right: 24px; }
   .more { padding-block: 110px; }
   .waves { grid-template-columns: 1fr 1fr; }
 }

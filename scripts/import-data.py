@@ -25,5 +25,10 @@ while len(pick) < WANT:
 typical = json.loads((SRC / "results/practice_tuning.json").read_text())["forward"]["real_floor_median_abs_min"]
 (OUT / "network.json").write_text(json.dumps(dict(typicalClockErrorMin=typical, clockErrorSource="orphanwave results/practice_tuning.json forward.real_floor_median_abs_min",
     gauges=[dict(place=r["place"], lat=float(r["lat"]), lon=float(r["lon"])) for r in pick]), indent=1))
+fresh = json.loads((SRC / "results/summary_fresh.json").read_text())   # the only score the page may show
+a, b, c = fresh["all"], fresh["answered"], fresh["cant_tell"]
+(OUT / "score.json").write_text(json.dumps(dict(source="orphanwave results/summary_fresh.json", commit=fresh["commit"], events=a["events"], medianKm=a["solver_median_km"],
+    firstGaugeKm=a["first"]["median_km"], gapCiKm=a["first"]["gap_ci"], flatKm=a["flat"]["median_km"], closerThanFirst=a["first"]["solver_closer"], over1000=a["far_misses_over_1000"], worstKm=a["worst_km"],
+    answered=b["events"], answeredMedianKm=b["solver_median_km"], refused=c["events"], refusedMedianKm=c["solver_median_km"]), indent=1))
 (OUT / "SOURCE.json").write_text(json.dumps(dict(made=made), indent=1))
 print(made, "|", sum(p.stat().st_size for p in OUT.rglob("*") if p.is_file()) // 1024, "KB in all")

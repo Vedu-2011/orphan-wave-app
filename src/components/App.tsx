@@ -5,6 +5,7 @@ import { kmBetween } from "../engine/grid";
 import type { Ask, EventFile, Solved, Tell } from "../engine/messages";
 import type { Settings, Spot } from "../engine/types";
 import { EMPTY, Globe, middleOf, type Mark, type Scene } from "./globe";
+import score from "../../public/data/score.json";
 import { eventName, gap, km, placeName, whyText } from "./words";
 
 type Phase = "loading" | "ready" | "working" | "rings" | "done" | "pick" | "error";
@@ -51,16 +52,21 @@ export function App() {
     const last = Math.max(...r.gauges.map((g) => g.hours)), start = r.found?.startHours ?? 0, sure = r.found?.answered ?? false;
     const base: Partial<Scene> = { gauges: marks(r.gauges, r.broken), patch: null, pin: null, drop: 0, source: r.hidden ? r.source : null };
     const rings = (now: number) => r.gauges.map((g, i) => ({ trip: r.trips[i]!, hours: g.hours - now }));
-    const end = () => {
+    const end = (jump = false) => {
+      if (jump) face(sure ? middleOf([r.found!.pin, r.source]) : r.source);
       draw({ ...base, rings: sure ? rings(start) : [], patch: r.found?.patch ?? null, pin: sure ? r.found!.pin : null, drop: 1, source: r.source });
       setClock(""); setPhase("done");
     };
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return end();
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return end(true);
     setPhase("rings");
+    // Turn the globe so the answer, and the recorded source, end up in view.
+    const from = facing.current, to = middleOf(sure ? [r.found!.pin, r.source, ...(kmBetween(r.found!.pin, r.source) < 3000 ? [middleOf(r.gauges)] : [])] : [r.source, middleOf(r.gauges)]);
+    const swing = ((to.lon - from.lon + 540) % 360) - 180, turn = kmBetween(from, to) > 1500;
     let t0 = 0, said = "";
     const tick = (t: number) => {
       t0 ||= t;
       const k = Math.min(1, (t - t0) / RING_MS), now = last + (start - last) * (1 - (1 - k) ** 1.6);
+      if (turn) { const q = k * k * (3 - 2 * k); face({ lat: from.lat + (to.lat - from.lat) * q, lon: from.lon + swing * q }, k < 1); }
       if (k < 1) {
         draw({ ...base, rings: rings(now) });
         const words = `${gap(last - now)} before the last gauge`;
@@ -73,7 +79,7 @@ export function App() {
       frame.current = requestAnimationFrame(tick);
     };
     frame.current = requestAnimationFrame(tick);
-  }, [draw]);
+  }, [draw, face]);
 
   const latest = useRef({ events, play }); latest.current = { events, play };
   useEffect(() => {
@@ -175,6 +181,7 @@ export function App() {
               <h1 className="answer"><span className="figure">{km(miss!)}</span> from {spotWord}</h1>
               <p>{result.hidden
                 ? `Found from ${result.gauges.length} clocks alone, each a little wrong.`
+                : miss! > 1000 ? `This one fooled me. ${result.gauges.length} clocks pointed to the wrong place. A guess at the first gauge is ${km(event!.result.firstGaugeKm)} off.`
                 : `Found from ${result.gauges.length} arrival times alone. A guess at the first gauge is ${km(event!.result.firstGaugeKm)} off.`}</p>
             </> : <>
               <h1 className="answer"><span className="figure">Can’t tell</span></h1>
@@ -201,7 +208,7 @@ export function App() {
 
       <section className="more">
         <h2>Try another real wave</h2>
-        <p>Each one runs from its recorded arrival times. One of these beats me, and I left it in.</p>
+        <p>Each one runs from its recorded arrival times. One of them fools me, and I left it in.</p>
         <ul className="waves">
           {events.map((e) => <li key={e.id}><button disabled={busy} onClick={() => { stage.current?.scrollIntoView({ behavior: "instant" }); find(e); }}>
             <strong>{eventName(e)}</strong><span>{e.gauges.length} gauges{e.magnitude ? `, magnitude ${e.magnitude}` : ""}</span></button></li>)}
@@ -211,9 +218,15 @@ export function App() {
         <p>A tsunami is so long that only water depth sets its speed. From that I know how long the trip takes from any square of sea to each gauge.</p>
         <p>Then I try every square. Each gauge’s clock, minus its trip, says when the wave left. At the true start, all the gauges name the same moment. The pin goes where they disagree least.</p>
         <p>If too many squares fit almost as well, the answer is “Can’t tell”.</p>
+        <h2>How often it is right</h2>
+        <p>I fixed the rule first, then scored it once on {score.events} waves it had never seen.</p>
+        <p className="formula">Middle miss: {km(score.medianKm)}</p>
+        <p>Half the pins landed closer than that to the recorded source, and half landed farther away. Guessing the first gauge gives {km(score.firstGaugeKm)}, and pretending the sea is flat gives {km(score.flatKm)}. My pin beat the first gauge in {score.closerThanFirst} of {score.events}.</p>
+        <p>With only {score.events} waves, the lead over the first gauge could still be luck. {score.over1000} pins were more than 1,000 km off.</p>
+        <p>“Can’t tell” is too shy, and it does not catch every bad pin. It refused {score.refused} of the {score.events}, and those had a middle miss of {km(score.refusedMedianKm)}. The {score.answered} it answered had {km(score.answeredMedianKm)}. The Kuril Islands wave above is one of those.</p>
         <h2>What to know before you trust it</h2>
         <p>The recorded source is usually an earthquake’s centre. A big quake can break along hundreds of kilometres, so the wave may not start exactly there. That is why I say “distance from the recorded source”.</p>
-        <p>The six waves here come from the group I used to choose the rule, so they are examples, not a test score.</p>
+        <p>The waves you can run here were picked because they show the idea clearly. They are examples, not the test score.</p>
         <p>When you hide a wave, I add an error to every clock. Half the errors are under {clockError || "…"} minutes, the usual gap I measured between real arrivals and my trip times. Your wave travels over the same map I search with, so it is easier than a real one.</p>
         <p className="sources">Arrival times: NCEI/WDS Global Historical Tsunami Database, NOAA, <a href="https://doi.org/10.7289/V5PN93H7">doi:10.7289/V5PN93H7</a>. Sea floor: ETOPO 2022, NOAA, <a href="https://doi.org/10.25921/fd45-gt74">doi:10.25921/fd45-gt74</a>.</p>
         <p className="last">{WARNING}</p>

@@ -1,0 +1,19 @@
+{
+ "source": "orphanwave results/summary_fresh.json",
+ "commit": "0842e742c2fe1d9774a8e5aafb08f106ad4277d0",
+ "events": 38,
+ "medianKm": 126.2,
+ "firstGaugeKm": 227.8,
+ "gapCiKm": [
+  -7.7,
+  198.4
+ ],
+ "flatKm": 448.1,
+ "closerThanFirst": 26,
+ "over1000": 7,
+ "worstKm": 6618.6,
+ "answered": 7,
+ "answeredMedianKm": 245.9,
+ "refused": 31,
+ "refusedMedianKm": 111.0
+}

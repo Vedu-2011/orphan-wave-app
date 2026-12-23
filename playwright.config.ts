@@ -1,0 +1,11 @@
+import { defineConfig } from "@playwright/test";
+// Playwright's own headless Chromium. BASE_URL points the same tests at a preview link.
+export default defineConfig({
+  testDir: "e2e", timeout: 90_000, workers: 1, retries: 0, reporter: "list",
+  use: { baseURL: process.env.BASE_URL ?? "http://localhost:3160" },
+  webServer: process.env.BASE_URL ? undefined : { command: "npm start", port: 3160, reuseExistingServer: true },
+  projects: [
+    { name: "phone", use: { viewport: { width: 375, height: 667 }, hasTouch: true, isMobile: true, deviceScaleFactor: 2 } },
+    { name: "laptop", use: { viewport: { width: 1440, height: 900 } } },
+  ],
+});
