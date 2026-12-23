@@ -1,0 +1,335 @@
+{
+ "group": "seen",
+ "label": "seen in an early trial",
+ "commit": "0ee01978fee12a578499d4048d1b922b17c4fa38",
+ "settings": {
+  "rule": "weighted",
+  "a": 0.1,
+  "b": 0.1,
+  "delta": 0.16666666666666666,
+  "min_gauges": 4,
+  "max_patch_km": 750,
+  "max_disagree_min": 60,
+  "flat_kmh": 550
+ },
+ "inputs": {
+  "grid": "ee2405e1fad7fb659a14b0a944d144629ec832c2efb8a76d26d93b6aabf2c564",
+  "travel_files": "9bac824fda1e8e2aad611a2375597d47dfaf6ec3184302570c409ada8e79eaaa"
+ },
+ "all": {
+  "events": 66,
+  "solver_median_km": 169.8,
+  "solver_ci": [
+   117.2,
+   234.5
+  ],
+  "solver_q25_q75": [
+   69.5,
+   379.5
+  ],
+  "far_misses_over_1000": 11,
+  "worst_km": 14099.1,
+  "first": {
+   "median_km": 255.7,
+   "median_ci": [
+    155.2,
+    407.8
+   ],
+   "gap_km": 85.8,
+   "gap_ci": [
+    -6.1,
+    221.2
+   ],
+   "solver_closer": 46,
+   "share": 0.697,
+   "share_ci": [
+    0.578,
+    0.794
+   ],
+   "far_misses_over_1000": 13
+  },
+  "flat": {
+   "median_km": 697.3,
+   "median_ci": [
+    437.0,
+    906.0
+   ],
+   "gap_km": 527.4,
+   "gap_ci": [
+    279.1,
+    734.0
+   ],
+   "solver_closer": 50,
+   "share": 0.758,
+   "share_ci": [
+    0.642,
+    0.845
+   ],
+   "far_misses_over_1000": 20
+  }
+ },
+ "answered": {
+  "events": 27,
+  "solver_median_km": 172.2,
+  "solver_ci": [
+   108.5,
+   218.1
+  ],
+  "solver_q25_q75": [
+   104.3,
+   250.8
+  ],
+  "far_misses_over_1000": 0,
+  "worst_km": 648.8,
+  "first": {
+   "median_km": 218.9,
+   "median_ci": [
+    152.7,
+    429.4
+   ],
+   "gap_km": 46.7,
+   "gap_ci": [
+    -19.6,
+    268.2
+   ],
+   "solver_closer": 21,
+   "share": 0.778,
+   "share_ci": [
+    0.592,
+    0.894
+   ],
+   "far_misses_over_1000": 2
+  },
+  "flat": {
+   "median_km": 651.8,
+   "median_ci": [
+    338.1,
+    869.4
+   ],
+   "gap_km": 479.6,
+   "gap_ci": [
+    157.1,
+    709.2
+   ],
+   "solver_closer": 23,
+   "share": 0.852,
+   "share_ci": [
+    0.675,
+    0.941
+   ],
+   "far_misses_over_1000": 6
+  }
+ },
+ "cant_tell": {
+  "events": 39,
+  "solver_median_km": 167.5,
+  "solver_ci": [
+   93.6,
+   382.2
+  ],
+  "solver_q25_q75": [
+   49.0,
+   1806.2
+  ],
+  "far_misses_over_1000": 11,
+  "worst_km": 14099.1,
+  "first": {
+   "median_km": 255.8,
+   "median_ci": [
+    122.3,
+    533.6
+   ],
+   "gap_km": 88.3,
+   "gap_ci": [
+    -97.8,
+    263.0
+   ],
+   "solver_closer": 25,
+   "share": 0.641,
+   "share_ci": [
+    0.484,
+    0.773
+   ],
+   "far_misses_over_1000": 11
+  },
+  "flat": {
+   "median_km": 823.1,
+   "median_ci": [
+    437.0,
+    1330.9
+   ],
+   "gap_km": 655.6,
+   "gap_ci": [
+    269.5,
+    951.3
+   ],
+   "solver_closer": 27,
+   "share": 0.692,
+   "share_ci": [
+    0.536,
+    0.814
+   ],
+   "far_misses_over_1000": 14
+  }
+ },
+ "big_quakes_m8_up": {
+  "events": 24,
+  "solver_median_km": 225.1,
+  "solver_ci": [
+   159.4,
+   379.0
+  ],
+  "solver_q25_q75": [
+   133.1,
+   406.7
+  ],
+  "far_misses_over_1000": 3,
+  "worst_km": 13326.2,
+  "first": {
+   "median_km": 400.0,
+   "median_ci": [
+    202.5,
+    644.2
+   ],
+   "gap_km": 174.9,
+   "gap_ci": [
+    11.7,
+    390.8
+   ],
+   "solver_closer": 19,
+   "share": 0.792,
+   "share_ci": [
+    0.595,
+    0.908
+   ],
+   "far_misses_over_1000": 5
+  },
+  "flat": {
+   "median_km": 987.0,
+   "median_ci": [
+    904.8,
+    1438.3
+   ],
+   "gap_km": 761.8,
+   "gap_ci": [
+    623.4,
+    1151.0
+   ],
+   "solver_closer": 22,
+   "share": 0.917,
+   "share_ci": [
+    0.742,
+    0.977
+   ],
+   "far_misses_over_1000": 11
+  }
+ },
+ "smaller_quakes": {
+  "events": 37,
+  "solver_median_km": 108.5,
+  "solver_ci": [
+   55.3,
+   199.9
+  ],
+  "solver_q25_q75": [
+   30.7,
+   297.7
+  ],
+  "far_misses_over_1000": 6,
+  "worst_km": 14099.1,
+  "first": {
+   "median_km": 156.2,
+   "median_ci": [
+    111.0,
+    392.3
+   ],
+   "gap_km": 47.7,
+   "gap_ci": [
+    -34.0,
+    220.1
+   ],
+   "solver_closer": 26,
+   "share": 0.703,
+   "share_ci": [
+    0.542,
+    0.825
+   ],
+   "far_misses_over_1000": 7
+  },
+  "flat": {
+   "median_km": 277.4,
+   "median_ci": [
+    173.5,
+    686.2
+   ],
+   "gap_km": 168.9,
+   "gap_ci": [
+    64.7,
+    576.7
+   ],
+   "solver_closer": 25,
+   "share": 0.676,
+   "share_ci": [
+    0.515,
+    0.804
+   ],
+   "far_misses_over_1000": 6
+  }
+ },
+ "not_a_plain_quake": {
+  "events": 5,
+  "solver_median_km": 142.0,
+  "solver_ci": [
+   47.8,
+   10040.0
+  ],
+  "solver_q25_q75": [
+   93.6,
+   4747.4
+  ],
+  "far_misses_over_1000": 2,
+  "worst_km": 10040.0,
+  "first": {
+   "median_km": 255.6,
+   "median_ci": [
+    31.1,
+    3745.4
+   ],
+   "gap_km": 113.6,
+   "gap_ci": [
+    -9784.4,
+    363.7
+   ],
+   "solver_closer": 1,
+   "share": 0.2,
+   "share_ci": [
+    0.036,
+    0.624
+   ],
+   "far_misses_over_1000": 1
+  },
+  "flat": {
+   "median_km": 1353.1,
+   "median_ci": [
+    437.0,
+    4747.4
+   ],
+   "gap_km": 1211.1,
+   "gap_ci": [
+    -8434.2,
+    1211.1
+   ],
+   "solver_closer": 3,
+   "share": 0.6,
+   "share_ci": [
+    0.231,
+    0.882
+   ],
+   "far_misses_over_1000": 3
+  }
+ },
+ "gate": {
+  "rule": "lower median miss than both baselines, and closer in more than half the events against both",
+  "passed": true
+ }
+}

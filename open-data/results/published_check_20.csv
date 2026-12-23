@@ -1,0 +1,21 @@
+source,kind,event_id,date,gauge,published_name,row_id,catalogue_min,published_min,gap_min,group
+merrifield_2005,paper,2439,2004-12-26,"DIEGO GARCIA, CHAGOS ISLANDS","Diego Garcia, UK",9341,226,289.0,-63.0,practice
+merrifield_2005,paper,2439,2004-12-26,"PANJANG, SE. SUMATRA","Panjang, Indonesia",9506,183,180.0,3.0,practice
+merrifield_2005,paper,2439,2004-12-26,"PRIGI, S. JAVA","Prigi, Indonesia",9507,211,141.0,70.0,practice
+merrifield_2005,paper,2439,2004-12-26,RICHARDS BAY,"Richard’s Bay, South Africa",9358,667,664.0,3.0,practice
+merrifield_2005,paper,2439,2004-12-26,COLOMBO,"Colombo, Sri Lanka",9345,170,173.0,-3.0,practice
+merrifield_2005,paper,2439,2004-12-26,SALALAH,"Salalah, Oman",9336,429,433.0,-4.0,practice
+merrifield_2005,paper,2439,2004-12-26,PORTLAND,"Portland, Aus.",6852,589,589.0,0.0,practice
+merrifield_2005,paper,2439,2004-12-26,ZANZIBAR,"Zanzibar, Tanzania",9340,581,585.0,-4.0,practice
+merrifield_2005,paper,2439,2004-12-26,GAN,"Gan, Maldives",9344,197,201.0,-4.0,practice
+merrifield_2005,paper,2439,2004-12-26,"LEMBAR, LOMBOK","Lembar, Indonesia",9505,268,111.0,157.0,practice
+ntwc_02-06-13,ntwc,5476,2013-02-06,CAPE FERGUSON,"Cape Ferguson, Australia",25705,315,318.6,-3.6,seen
+ntwc_10-28-12,ntwc,5467,2012-10-28,"SAIPAN, NORTHERN MARIANA ISLANDS","Saipan, USA",25651,646,645.8,0.2,practice
+ntwc_04-01-14,ntwc,5557,2014-04-01,"SEWARD, AK","Seward, AK",29908,1069,1066.2,2.8,practice
+ntwc_02-06-13,ntwc,5476,2013-02-06,"KAHULUI, MAUI, HI","Kahului, Maui, HI",25718,465,464.6,0.4,seen
+ntwc_10-28-12,ntwc,5467,2012-10-28,MERA,"Mera, Japan",25590,629,628.8,0.2,practice
+ntwc_04-01-14,ntwc,5557,2014-04-01,"PAPEETE, TAHITI","Papeete, Fr. Polynesia",29824,735,736.2,-1.2,practice
+ntwc_06-23-01,ntwc,2373,2001-06-23,VALPARAISO,"Valparaiso, Chile",6625,147,147.0,0.0,seen
+ntwc_02-06-13,ntwc,5476,2013-02-06,"HONOLULU, OAHU, HI","Honolulu, HI",25714,428,430.6,-2.6,seen
+ntwc_02-06-13,ntwc,5476,2013-02-06,MERA,"Mera, Japan",25727,546,549.5,-3.5,seen
+ntwc_12-26-04,ntwc,2439,2004-12-26,TALCAHUANO,"Talcahuano, Chile",6905,1479,1476.1,2.9,practice

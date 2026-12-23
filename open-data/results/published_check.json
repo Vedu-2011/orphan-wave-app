@@ -1,0 +1,45 @@
+{
+ "checked_by": "script, not a person",
+ "sample_of_20": {
+  "n": 20,
+  "median_abs_gap_min": 3.0,
+  "within_5": 17,
+  "within_15": 17,
+  "over_60": 3
+ },
+ "sample_papers": {
+  "n": 10,
+  "median_abs_gap_min": 4.0,
+  "within_5": 7,
+  "within_15": 7,
+  "over_60": 3
+ },
+ "sample_ntwc": {
+  "n": 10,
+  "median_abs_gap_min": 1.9,
+  "within_5": 10,
+  "within_15": 10,
+  "over_60": 0
+ },
+ "all_matches": {
+  "n": 233,
+  "median_abs_gap_min": 0.2,
+  "within_5": 185,
+  "within_15": 208,
+  "over_60": 6
+ },
+ "all_papers": {
+  "n": 16,
+  "median_abs_gap_min": 4.0,
+  "within_5": 10,
+  "within_15": 11,
+  "over_60": 4
+ },
+ "all_ntwc": {
+  "n": 217,
+  "median_abs_gap_min": 0.2,
+  "within_5": 175,
+  "within_15": 197,
+  "over_60": 2
+ }
+}

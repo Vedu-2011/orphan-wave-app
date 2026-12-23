@@ -6,7 +6,7 @@
 | Tsunami events and gauge arrival times | National Geophysical Data Center / World Data Service: NCEI/WDS Global Historical Tsunami Database. NOAA National Centers for Environmental Information. [doi:10.7289/V5PN93H7](https://doi.org/10.7289/V5PN93H7), accessed Dec 23, 2026 |
 | Sea depth | NOAA National Centers for Environmental Information. 2022: ETOPO 2022 15 Arc-Second Global Relief Model (60 arc-second ice-surface file). [doi:10.25921/fd45-gt74](https://doi.org/10.25921/fd45-gt74), accessed Dec 23, 2026 |
 
-The cleaning, the event split, the rule's settings and the score come from my separate data project (`orphanwave`). `npm run import-data` copies them in. Every score on the page is in `public/data/score.json`, which names the results file and commit it came from.
+The cleaning, the event split, the rule's settings and the score come from my separate data project (`orphanwave`). Its table, scripts, plan and results are copied into `open-data/`, and `npm run open-data:check` proves the copies are unchanged. `npm run import-data` copies in what the page needs. Every score on the page is in `public/data/score.json`, which names the results file and commit it came from.
 
 ## Method
 Not new. Long waves travel at √(g × depth), and running arrival times backwards from gauges is decades-old practice. The shortest-trip search is Dijkstra's algorithm, written here from scratch.

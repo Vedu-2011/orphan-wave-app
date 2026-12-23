@@ -1,0 +1,234 @@
+source,kind,event_id,date,gauge,published_name,row_id,catalogue_min,published_min,gap_min,group
+merrifield_2005,paper,2439,2004-12-26,"BELAWAN, SUMATRA","Belawan, Indonesia",9504,205,41.0,164.0,practice
+merrifield_2005,paper,2439,2004-12-26,COLOMBO,"Colombo, Sri Lanka",9345,170,173.0,-3.0,practice
+merrifield_2005,paper,2439,2004-12-26,"DIEGO GARCIA, CHAGOS ISLANDS","Diego Garcia, UK",9341,226,289.0,-63.0,practice
+merrifield_2005,paper,2439,2004-12-26,ESPERANCE,"Esperance, Aus.",6851,480,478.0,2.0,practice
+merrifield_2005,paper,2439,2004-12-26,GAN,"Gan, Maldives",9344,197,201.0,-4.0,practice
+merrifield_2005,paper,2439,2004-12-26,"HANIMAADHOO, HAA DHAALU","Hanimaadhoo, Maldives",9342,211,213.0,-2.0,practice
+merrifield_2005,paper,2439,2004-12-26,LAMU,"Lamu, Kenya",6936,533,537.0,-4.0,practice
+merrifield_2005,paper,2439,2004-12-26,"LEMBAR, LOMBOK","Lembar, Indonesia",9505,268,111.0,157.0,practice
+merrifield_2005,paper,2439,2004-12-26,"PANJANG, SE. SUMATRA","Panjang, Indonesia",9506,183,180.0,3.0,practice
+merrifield_2005,paper,2439,2004-12-26,PORT ELIZABETH,"Port Elizabeth, S. A.",9360,733,742.0,-9.0,practice
+merrifield_2005,paper,2439,2004-12-26,PORTLAND,"Portland, Aus.",6852,589,589.0,0.0,practice
+merrifield_2005,paper,2439,2004-12-26,"PRIGI, S. JAVA","Prigi, Indonesia",9507,211,141.0,70.0,practice
+merrifield_2005,paper,2439,2004-12-26,RICHARDS BAY,"Richard’s Bay, South Africa",9358,667,664.0,3.0,practice
+merrifield_2005,paper,2439,2004-12-26,SALALAH,"Salalah, Oman",9336,429,433.0,-4.0,practice
+merrifield_2005,paper,2439,2004-12-26,"SIBOLGA, SUMATRA","Sibolga, Indonesia",9137,107,81.0,26.0,practice
+merrifield_2005,paper,2439,2004-12-26,ZANZIBAR,"Zanzibar, Tanzania",9340,581,585.0,-4.0,practice
+ntwc_01-13-07,ntwc,3019,2007-01-13,"ADAK, SWEEPER COVE, AK","Adak, Alaska",10391,248,194.0,54.0,seen
+ntwc_01-13-07,ntwc,3019,2007-01-13,"ARENA COVE, CA","Arena Cove, California",10399,511,506.0,5.0,seen
+ntwc_01-13-07,ntwc,3019,2007-01-13,HANASAKI,"Hanasaki, Japan",10385,102,72.0,30.0,seen
+ntwc_01-13-07,ntwc,3019,2007-01-13,"PORT SAN LUIS, CA","Port San Luis, California",10400,547,547.0,0.0,seen
+ntwc_01-13-07,ntwc,3019,2007-01-13,WAKE ISLAND,Wake Island,10387,254,233.0,21.0,seen
+ntwc_02-06-13,ntwc,5476,2013-02-06,"APIA, UPOLU ISLAND","Apia, West Samoa",25699,241,228.6,12.4,seen
+ntwc_02-06-13,ntwc,5476,2013-02-06,"BETIO, TARAWA","Betio, Tarawa, Kiribati",25697,152,152.6,-0.6,seen
+ntwc_02-06-13,ntwc,5476,2013-02-06,CAPE FERGUSON,"Cape Ferguson, Australia",25705,315,318.6,-3.6,seen
+ntwc_02-06-13,ntwc,5476,2013-02-06,HANASAKI,"Hanasaki, Japan",25726,510,514.5,-4.5,seen
+ntwc_02-06-13,ntwc,5476,2013-02-06,"HONIARA, GUADALCANAL","Honiara, Solomon Islands",25693,152,76.5,75.5,seen
+ntwc_02-06-13,ntwc,5476,2013-02-06,"HONOLULU, OAHU, HI","Honolulu, HI",25714,428,430.6,-2.6,seen
+ntwc_02-06-13,ntwc,5476,2013-02-06,"KAHULUI, MAUI, HI","Kahului, Maui, HI",25718,465,464.6,0.4,seen
+ntwc_02-06-13,ntwc,5476,2013-02-06,"KAUMALAPAU, LANAI, HI","Kaumalapau, HI",25713,426,423.6,2.4,seen
+ntwc_02-06-13,ntwc,5476,2013-02-06,"KAWAIHAE, HAWAII, HI","Kawaihae, HI",25716,429,427.6,1.4,seen
+ntwc_02-06-13,ntwc,5476,2013-02-06,"KOROTITI BAY, GREAT BARRIER ISLAND","Korotiti Bay, New Zealand",25709,358,350.6,7.4,seen
+ntwc_02-06-13,ntwc,5476,2013-02-06,KUSHIMOTO,"Kushimoto, Japan",25724,492,506.6,-14.6,seen
+ntwc_02-06-13,ntwc,5476,2013-02-06,"LATA WHARF, NENDO IS, SANTA CRUZ IS","Lata Wharf, Solomon Islands",25688,4,3.5,0.5,seen
+ntwc_02-06-13,ntwc,5476,2013-02-06,LOTTIN POINT,"Lottin Point, N.Z.",25711,379,344.6,34.4,seen
+ntwc_02-06-13,ntwc,5476,2013-02-06,LUGANVILLE,"Luganville, Vanuatu",25684,49,48.5,0.5,seen
+ntwc_02-06-13,ntwc,5476,2013-02-06,MERA,"Mera, Japan",25727,546,549.5,-3.5,seen
+ntwc_02-06-13,ntwc,5476,2013-02-06,"NAWILIWILI, KAUAI, HI","Nawiliwili, HI",25717,446,436.6,9.4,seen
+ntwc_02-06-13,ntwc,5476,2013-02-06,NUKUALOFA (NUKU'ALOFA),"Nukualofa, Tonga",25706,321,287.6,33.4,seen
+ntwc_02-06-13,ntwc,5476,2013-02-06,OMAEZAKI,"Omaezaki, Japan",25729,564,575.5,-11.5,seen
+ntwc_02-06-13,ntwc,5476,2013-02-06,OUINNE,"Ouinne, New Caledonia",25694,133,120.5,12.5,seen
+ntwc_02-06-13,ntwc,5476,2013-02-06,"PAGO PAGO, AMERICAN SAMOA","Pago Pago, American Samoa",25700,257,246.6,10.4,seen
+ntwc_02-06-13,ntwc,5476,2013-02-06,"PAPEETE, TAHITI","Papeete, Fr. Polynesia",25722,432,425.6,6.4,seen
+ntwc_02-06-13,ntwc,5476,2013-02-06,"PORT SAN LUIS, CA","Port San Luis, CA",25731,775,765.5,9.5,seen
+ntwc_02-06-13,ntwc,5476,2013-02-06,"PORT VILA, EFATE ISLAND","Port Vila, Vanuatu",25687,72,77.5,-5.5,seen
+ntwc_02-06-13,ntwc,5476,2013-02-06,ROSSLYN BAY,"Rosslyn Bay, Australia",25708,356,347.6,8.4,seen
+ntwc_02-06-13,ntwc,5476,2013-02-06,"SAIPAN, NORTHERN MARIANA ISLANDS","Saipan, USA",25748,392,347.6,44.4,seen
+ntwc_02-06-13,ntwc,5476,2013-02-06,"SPRING BAY, TASMANIA","Spring Bay, Tasmania",25721,429,402.6,26.4,seen
+ntwc_02-06-13,ntwc,5476,2013-02-06,WAKE ISLAND,"Wake Island, USA",25702,286,286.6,-0.6,seen
+ntwc_03-09-11,ntwc,5412,2011-03-09,OFUNATO,"Ofunato, Japan",19016,23,18.7,4.3,practice
+ntwc_04-01-07,ntwc,3037,2007-04-01,"HILO, HAWAII, HI","Hilo, Hawaii",10731,575,575.0,0.0,seen
+ntwc_04-01-07,ntwc,3037,2007-04-01,"HONIARA, GUADALCANAL","Honiara, Solomon Is.",10689,45,45.0,0.0,seen
+ntwc_04-01-07,ntwc,3037,2007-04-01,JACKSON BAY,"Jackson Bay, New Zealand",10730,492,470.0,22.0,seen
+ntwc_04-01-14,ntwc,5557,2014-04-01,"ADAK, SWEEPER COVE, AK","Adak, AK",29884,1087,1087.2,-0.2,practice
+ntwc_04-01-14,ntwc,5557,2014-04-01,ANTOFAGASTA,"Antofagasta, Chile",29798,39,41.2,-2.2,practice
+ntwc_04-01-14,ntwc,5557,2014-04-01,"APIA, UPOLU ISLAND","Apia, West Samoa",29828,914,888.2,25.8,practice
+ntwc_04-01-14,ntwc,5557,2014-04-01,ARICA,"Arica, Chile",29791,27,28.2,-1.2,practice
+ntwc_04-01-14,ntwc,5557,2014-04-01,BAHIA MANSA,"Bahia Mansa, Chile",29874,199,199.2,-0.2,practice
+ntwc_04-01-14,ntwc,5557,2014-04-01,"BARBERS POINT, OAHU, HI","Barbers Point, Hawaii",29853,864,859.2,4.8,practice
+ntwc_04-01-14,ntwc,5557,2014-04-01,CALDERA,"Caldera, Chile",29788,65,67.2,-2.2,practice
+ntwc_04-01-14,ntwc,5557,2014-04-01,CALLAO LA PUNTA,"Callao La Punta, Peru",29790,117,109.2,7.8,practice
+ntwc_04-01-14,ntwc,5557,2014-04-01,CHANARAL,"Chanaral, Chile",29789,63,66.2,-3.2,practice
+ntwc_04-01-14,ntwc,5557,2014-04-01,CONSTITUCION,"Constitucion, Chile",29848,153,154.2,-1.2,practice
+ntwc_04-01-14,ntwc,5557,2014-04-01,COQUIMBO,"Coquimbo, Chile",29787,97,99.2,-2.2,practice
+ntwc_04-01-14,ntwc,5557,2014-04-01,CORONEL,"Coronel, Chile",29871,191,191.2,-0.2,practice
+ntwc_04-01-14,ntwc,5557,2014-04-01,CORRAL,"Corral, Chile",29875,218,218.2,-0.2,practice
+ntwc_04-01-14,ntwc,5557,2014-04-01,"CRESCENT CITY, CA","Crescent City, CA",29850,770,844.2,-74.2,practice
+ntwc_04-01-14,ntwc,5557,2014-04-01,DUNEDIN,"Dunedin, New Zealand",29842,948,983.2,-35.2,practice
+ntwc_04-01-14,ntwc,5557,2014-04-01,HAKODATE,"Hakodate, Japan",29823,1371,1397.2,-26.2,practice
+ntwc_04-01-14,ntwc,5557,2014-04-01,"HALEIWA, OAHU, HI","Haleiwa, Hawaii",29816,871,849.2,21.8,practice
+ntwc_04-01-14,ntwc,5557,2014-04-01,"HANALEI, KAUAI, HI","Hanalei, Hawaii",29818,882,881.2,0.8,practice
+ntwc_04-01-14,ntwc,5557,2014-04-01,HANASAKI,"Hanasaki, Japan",29833,1245,1275.2,-30.2,practice
+ntwc_04-01-14,ntwc,5557,2014-04-01,"HILO, HAWAII, HI","Hilo, Hawaii",29811,835,827.2,7.8,practice
+ntwc_04-01-14,ntwc,5557,2014-04-01,"HONOLULU, OAHU, HI","Honolulu, Hawaii",29854,864,868.2,-4.2,practice
+ntwc_04-01-14,ntwc,5557,2014-04-01,IQUIQUE,"Iquique, Chile",29800,8,8.2,-0.2,practice
+ntwc_04-01-14,ntwc,5557,2014-04-01,"KAHULUI, MAUI, HI","Kahului, Hawaii",29851,850,846.2,3.8,practice
+ntwc_04-01-14,ntwc,5557,2014-04-01,KAIKOURA,"Kaikoura, New Zealand",29841,960,970.2,-10.2,practice
+ntwc_04-01-14,ntwc,5557,2014-04-01,"KAPOHO, HAWAII, HI","Kapoho, Hawaii",29810,831,820.2,10.8,practice
+ntwc_04-01-14,ntwc,5557,2014-04-01,"KAUMALAPAU, LANAI, HI","Kaumalapau, Hawaii",29891,851,851.2,-0.2,practice
+ntwc_04-01-14,ntwc,5557,2014-04-01,"KAWAIHAE, HAWAII, HI","Kawaihae, Hawaii",29813,840,846.2,-6.2,practice
+ntwc_04-01-14,ntwc,5557,2014-04-01,"KODIAK, AK","Kodiak, AK",29901,1090,1090.2,-0.2,practice
+ntwc_04-01-14,ntwc,5557,2014-04-01,"KOROTITI BAY, GREAT BARRIER ISLAND","Korotiti Bay, New Zealand",29830,914,905.2,8.8,practice
+ntwc_04-01-14,ntwc,5557,2014-04-01,"LA JOLLA, CA","La Jolla, CA",29906,729,729.2,-0.2,practice
+ntwc_04-01-14,ntwc,5557,2014-04-01,"LATA WHARF, NENDO IS, SANTA CRUZ IS","Lata Wharf, Solomon Is.",29844,1131,1125.2,5.8,practice
+ntwc_04-01-14,ntwc,5557,2014-04-01,"LOS ANGELES, CA","Los Angeles, CA",29880,757,757.2,-0.2,practice
+ntwc_04-01-14,ntwc,5557,2014-04-01,LOTTIN POINT,"Lottin Point, New Zealand",29892,873,873.2,-0.2,practice
+ntwc_04-01-14,ntwc,5557,2014-04-01,LUGANVILLE,"Luganville, Vanuatu",29843,1133,1150.2,-17.2,practice
+ntwc_04-01-14,ntwc,5557,2014-04-01,MATARANI,"Matarani, Peru",29792,35,33.2,1.8,practice
+ntwc_04-01-14,ntwc,5557,2014-04-01,MEJILLONES,"Mejillones, Chile",29795,35,38.2,-3.2,practice
+ntwc_04-01-14,ntwc,5557,2014-04-01,MERA,"Mera, Japan",29836,1417,1417.2,-0.2,practice
+ntwc_04-01-14,ntwc,5557,2014-04-01,"NIKOLSKI, AK","Nikolski, AK",29858,1068,1072.2,-4.2,practice
+ntwc_04-01-14,ntwc,5557,2014-04-01,NUKUALOFA (NUKU'ALOFA),"Nukualofa, Tonga",29855,902,907.2,-5.2,practice
+ntwc_04-01-14,ntwc,5557,2014-04-01,"PAGO PAGO, AMERICAN SAMOA","Pago Pago, Amer. Samoa",29819,898,888.2,9.8,practice
+ntwc_04-01-14,ntwc,5557,2014-04-01,"PAPEETE, TAHITI","Papeete, Fr. Polynesia",29824,735,736.2,-1.2,practice
+ntwc_04-01-14,ntwc,5557,2014-04-01,PAPOSO,"Paposo, Chile",29793,48,47.2,0.8,practice
+ntwc_04-01-14,ntwc,5557,2014-04-01,PISAGUA,"Pisagua, Chile",29794,5,3.2,1.8,practice
+ntwc_04-01-14,ntwc,5557,2014-04-01,PORT KEMBLA,"Port Kembla, Australia",29859,1209,1173.2,35.8,practice
+ntwc_04-01-14,ntwc,5557,2014-04-01,"PORT SAN LUIS, CA","Port San Luis, CA",29907,768,768.2,-0.2,practice
+ntwc_04-01-14,ntwc,5557,2014-04-01,"PORT VILA, EFATE ISLAND","Port Vila, Vanuatu",29832,1090,1088.2,1.8,practice
+ntwc_04-01-14,ntwc,5557,2014-04-01,"SAN DIEGO, CA","San Diego, CA",29910,778,778.2,-0.2,practice
+ntwc_04-01-14,ntwc,5557,2014-04-01,"SAN FRANCISCO, CA","San Francisco, CA",29893,795,795.2,-0.2,practice
+ntwc_04-01-14,ntwc,5557,2014-04-01,"SAND POINT, AK","Sand Point, AK",29914,1061,1061.2,-0.2,practice
+ntwc_04-01-14,ntwc,5557,2014-04-01,"SANTA BARBARA, CA","Santa Barbara, CA",29890,809,809.2,-0.2,practice
+ntwc_04-01-14,ntwc,5557,2014-04-01,"SANTA MONICA, CA","Santa Monica, CA",29840,768,761.2,6.8,practice
+ntwc_04-01-14,ntwc,5557,2014-04-01,"SEWARD, AK","Seward, AK",29908,1069,1066.2,2.8,practice
+ntwc_04-01-14,ntwc,5557,2014-04-01,SUMNER HEAD,"Sumner Head, New Zealand",29899,951,951.2,-0.2,practice
+ntwc_04-01-14,ntwc,5557,2014-04-01,"SUVA, KING'S WHARF","Suva, Fiji",29904,995,995.2,-0.2,practice
+ntwc_04-01-14,ntwc,5557,2014-04-01,TALCAHUANO,"Talcahuano, Chile",29872,191,191.2,-0.2,practice
+ntwc_04-01-14,ntwc,5557,2014-04-01,"YAKUTAT, AK","Yakutat, AK",29888,1057,1057.2,-0.2,practice
+ntwc_05-03-06,ntwc,2749,2006-05-03,"APIA, UPOLU ISLAND","Apia, Samoa",9426,57,57.0,0.0,seen
+ntwc_05-03-06,ntwc,2749,2006-05-03,"CRESCENT CITY, CA","Crescent City, CA",9450,683,683.0,0.0,seen
+ntwc_05-03-06,ntwc,2749,2006-05-03,FUNAFUTI,"Funafuti, Tuvalu",9429,143,143.0,0.0,seen
+ntwc_05-03-06,ntwc,2749,2006-05-03,HANASAKI,"Hanasaki, Japan",9441,628,628.0,0.0,seen
+ntwc_05-03-06,ntwc,2749,2006-05-03,"HILO, HAWAII, HI","Hilo, Hawaii",9437,393,393.0,0.0,seen
+ntwc_05-03-06,ntwc,2749,2006-05-03,"HONOLULU, OAHU, HI","Honolulu, Hawaii",9438,393,393.0,0.0,seen
+ntwc_05-03-06,ntwc,2749,2006-05-03,"KAHULUI, MAUI, HI","Kahului, Hawaii",9439,413,413.0,0.0,seen
+ntwc_05-03-06,ntwc,2749,2006-05-03,"KAWAIHAE, HAWAII, HI","Kawaihae, Hawaii",9440,373,373.0,0.0,seen
+ntwc_05-03-06,ntwc,2749,2006-05-03,"LA JOLLA, CA","La Jolla, CA",9447,678,678.0,0.0,seen
+ntwc_05-03-06,ntwc,2749,2006-05-03,"LOS ANGELES, CA","Los Angeles, CA",9448,698,698.0,0.0,seen
+ntwc_05-03-06,ntwc,2749,2006-05-03,"NAWILIWILI, KAUAI, HI","Nawiliwili, Hawaii",9436,383,383.0,0.0,seen
+ntwc_05-03-06,ntwc,2749,2006-05-03,NOUMEA,"Noumea, New Caledonia",9433,231,231.0,0.0,seen
+ntwc_05-03-06,ntwc,2749,2006-05-03,"PAGO PAGO, AMERICAN SAMOA","Pago Pago, American Samoa",9122,48,48.0,0.0,seen
+ntwc_05-03-06,ntwc,2749,2006-05-03,"PAPEETE, TAHITI","Papeete, Fr. Polynesia",9431,208,208.0,0.0,seen
+ntwc_05-03-06,ntwc,2749,2006-05-03,"PORT ORFORD, OR","Port Orford, OR",9451,708,708.0,0.0,seen
+ntwc_05-03-06,ntwc,2749,2006-05-03,"PORT VILA, EFATE ISLAND","Port Vila, Vanuatu Is.",9432,218,218.0,0.0,seen
+ntwc_05-03-06,ntwc,2749,2006-05-03,RAROTONGA,"Rarotonga, Cook Is.",9427,103,103.0,0.0,seen
+ntwc_05-03-06,ntwc,2749,2006-05-03,"SAN FRANCISCO, CA","San Francisco, CA",9454,698,698.0,0.0,seen
+ntwc_05-03-06,ntwc,2749,2006-05-03,"SANTA BARBARA, CA","Santa Barbara, CA",9446,663,663.0,0.0,seen
+ntwc_05-03-06,ntwc,2749,2006-05-03,"SANTA MONICA, CA","Santa Monica, CA",9449,678,678.0,0.0,seen
+ntwc_05-03-06,ntwc,2749,2006-05-03,"SUVA, KING'S WHARF","Suva, Fiji",9428,113,113.0,0.0,seen
+ntwc_06-23-01,ntwc,2373,2001-06-23,ANTOFAGASTA,"Antofagasta, Chile",6614,62,62.0,0.0,seen
+ntwc_06-23-01,ntwc,2373,2001-06-23,"APIA, UPOLU ISLAND","Apia, Western Samoa",6659,889,889.0,0.0,seen
+ntwc_06-23-01,ntwc,2373,2001-06-23,ARICA,"Arica, Chile",6615,35,35.0,0.0,seen
+ntwc_06-23-01,ntwc,2373,2001-06-23,CALDERA,"Caldera, Chile",6616,90,90.0,0.0,seen
+ntwc_06-23-01,ntwc,2373,2001-06-23,COQUIMBO,"Coquimbo, Chile",6617,122,122.0,0.0,seen
+ntwc_06-23-01,ntwc,2373,2001-06-23,CORRAL,"Corral, Chile",6618,242,242.0,0.0,seen
+ntwc_06-23-01,ntwc,2373,2001-06-23,"HILO, HAWAII, HI","Hilo, HI",6640,807,807.0,0.0,seen
+ntwc_06-23-01,ntwc,2373,2001-06-23,"HONOLULU, OAHU, HI","Honolulu, HI",6642,837,837.0,0.0,seen
+ntwc_06-23-01,ntwc,2373,2001-06-23,IQUIQUE,"Iquique, Chile",6620,37,37.0,0.0,seen
+ntwc_06-23-01,ntwc,2373,2001-06-23,"KAHULUI, MAUI, HI","Kahului, HI",6643,827,827.0,0.0,seen
+ntwc_06-23-01,ntwc,2373,2001-06-23,"KAWAIHAE, HAWAII, HI","Kawaihae, HI",6644,817,817.0,0.0,seen
+ntwc_06-23-01,ntwc,2373,2001-06-23,"MAHUKONA, HAWAII, HI","Mahukona, HI",6645,828,828.0,0.0,seen
+ntwc_06-23-01,ntwc,2373,2001-06-23,"NAWILIWILI, KAUAI, HI","Nawiliwili, HI",6648,842,842.0,0.0,seen
+ntwc_06-23-01,ntwc,2373,2001-06-23,NUKUALOFA (NUKU'ALOFA),"Nukualofa, Tonga",6664,907,907.0,0.0,seen
+ntwc_06-23-01,ntwc,2373,2001-06-23,"PORT VILA, EFATE ISLAND","Port Vila, Vanuatu",6666,1097,1097.0,0.0,seen
+ntwc_06-23-01,ntwc,2373,2001-06-23,SAN ANTONIO,"San Antonio, Chile",6623,154,154.0,0.0,seen
+ntwc_06-23-01,ntwc,2373,2001-06-23,TALCAHUANO,"Talcahuano, Chile",6624,221,221.0,0.0,seen
+ntwc_06-23-01,ntwc,2373,2001-06-23,VALPARAISO,"Valparaiso, Chile",6625,147,147.0,0.0,seen
+ntwc_10-07-09,ntwc,4442,2009-10-07,"HILO, HAWAII, HI","Hilo, Hawaii",16703,448,448.0,0.0,practice
+ntwc_10-07-09,ntwc,4442,2009-10-07,"HONOLULU, OAHU, HI","Honolulu, Hawaii",16702,429,429.0,0.0,practice
+ntwc_10-07-09,ntwc,4442,2009-10-07,"KAWAIHAE, HAWAII, HI","Kawaihae, Hawaii",16704,432,432.0,0.0,practice
+ntwc_10-07-09,ntwc,4442,2009-10-07,"NAWILIWILI, KAUAI, HI","Nawiliwili, Hawaii",16701,435,435.0,0.0,practice
+ntwc_10-07-09,ntwc,4442,2009-10-07,"PORT VILA, EFATE ISLAND","Port Vila, Vanuatu",16710,58,58.0,0.0,practice
+ntwc_10-28-12,ntwc,5467,2012-10-28,ABURATSU,"Aburatsu, Japan",25584,720,719.8,0.2,practice
+ntwc_10-28-12,ntwc,5467,2012-10-28,"ALAMEDA, CA","Alameda, California",25581,248,247.8,0.2,practice
+ntwc_10-28-12,ntwc,5467,2012-10-28,"APIA, UPOLU ISLAND","Apia, Western Samoa",25620,643,642.8,0.2,practice
+ntwc_10-28-12,ntwc,5467,2012-10-28,"ARENA COVE, CA","Arena Cove, California",25564,177,176.8,0.2,practice
+ntwc_10-28-12,ntwc,5467,2012-10-28,"ASTORIA, OR","Astoria, Oregon",25603,157,156.8,0.2,practice
+ntwc_10-28-12,ntwc,5467,2012-10-28,"BARBERS POINT, OAHU, HI","Barbers Point, Hawaii",25642,330,329.8,0.2,practice
+ntwc_10-28-12,ntwc,5467,2012-10-28,"CHARLESTON, OR","Charleston, Oregon",25558,139,138.8,0.2,practice
+ntwc_10-28-12,ntwc,5467,2012-10-28,"CHIGNIK, AK","Chignik, Alaska",25629,230,229.8,0.2,practice
+ntwc_10-28-12,ntwc,5467,2012-10-28,"CRAIG, AK","Craig, Alaska",25540,82,81.8,0.2,practice
+ntwc_10-28-12,ntwc,5467,2012-10-28,"CRESCENT CITY, CA","Crescent City, California",25561,160,159.8,0.2,practice
+ntwc_10-28-12,ntwc,5467,2012-10-28,"ELFIN COVE, AK","Elfin Cove, Alaska",25543,90,89.8,0.2,practice
+ntwc_10-28-12,ntwc,5467,2012-10-28,"FRENCH FRIGATE SHOALS, HI","French Frigate Shoals, Hawaii",25591,351,350.8,0.2,practice
+ntwc_10-28-12,ntwc,5467,2012-10-28,FUNAFUTI,"Funafuti, Tuvalu",25634,632,631.8,0.2,practice
+ntwc_10-28-12,ntwc,5467,2012-10-28,"GARIBALDI, OR","Garibaldi, Oregon",25556,128,127.8,0.2,practice
+ntwc_10-28-12,ntwc,5467,2012-10-28,"HALEIWA, OAHU, HI","Haleiwa, Hawaii",25575,326,325.8,0.2,practice
+ntwc_10-28-12,ntwc,5467,2012-10-28,"HANALEI, KAUAI, HI","Hanalei, Hawaii",25593,325,324.8,0.2,practice
+ntwc_10-28-12,ntwc,5467,2012-10-28,"HILO, HAWAII, HI","Hilo, Hawaii",25572,333,332.8,0.2,practice
+ntwc_10-28-12,ntwc,5467,2012-10-28,"HONOLULU, OAHU, HI","Honolulu, Hawaii",25576,340,339.8,0.2,practice
+ntwc_10-28-12,ntwc,5467,2012-10-28,HUAHINE,"Huahine, Fr. Polynesia",25599,620,619.8,0.2,practice
+ntwc_10-28-12,ntwc,5467,2012-10-28,"KAHULUI, MAUI, HI","Kahului, Hawaii",25573,333,332.8,0.2,practice
+ntwc_10-28-12,ntwc,5467,2012-10-28,"KAUMALAPAU, LANAI, HI","Kaumalapau, Hawaii",25601,348,347.8,0.2,practice
+ntwc_10-28-12,ntwc,5467,2012-10-28,"KAWAIHAE, HAWAII, HI","Kawaihae, Hawaii",25574,338,337.8,0.2,practice
+ntwc_10-28-12,ntwc,5467,2012-10-28,"KETCHIKAN, AK","Ketchikan, Alaska",25624,96,95.8,0.2,practice
+ntwc_10-28-12,ntwc,5467,2012-10-28,"LA JOLLA, CA","La Jolla, California",25569,277,276.8,0.2,practice
+ntwc_10-28-12,ntwc,5467,2012-10-28,"LA PUSH, WA","La Push, Washington",25554,108,107.8,0.2,practice
+ntwc_10-28-12,ntwc,5467,2012-10-28,"LAHAINA, MAUI, HI","Lahaina, Hawaii",25604,342,341.8,0.2,practice
+ntwc_10-28-12,ntwc,5467,2012-10-28,"LATA WHARF, NENDO IS, SANTA CRUZ IS","Lata Wharf, Solomon Islands",25605,704,725.8,-21.8,practice
+ntwc_10-28-12,ntwc,5467,2012-10-28,"LOS ANGELES, CA","Los Angeles, California",25654,264,263.8,0.2,practice
+ntwc_10-28-12,ntwc,5467,2012-10-28,LOTTIN POINT,"Lottin Point, NZ",25630,866,865.8,0.2,practice
+ntwc_10-28-12,ntwc,5467,2012-10-28,MERA,"Mera, Japan",25590,629,628.8,0.2,practice
+ntwc_10-28-12,ntwc,5467,2012-10-28,"NEAH BAY, WA","Neah Bay, Washington",25552,119,118.8,0.2,practice
+ntwc_10-28-12,ntwc,5467,2012-10-28,"NEPTUNE05, BRITISH COLUMBIA","Neptune05, B.C., Canada",25626,99,98.8,0.2,practice
+ntwc_10-28-12,ntwc,5467,2012-10-28,"NORTH SPIT, HUMBOLDT BAY, CA","North Spit, California",25563,162,161.8,0.2,practice
+ntwc_10-28-12,ntwc,5467,2012-10-28,"OLD HARBOR, KODIAK, AK","Old Harbor, Kodiak, Alaska",25628,177,176.8,0.2,practice
+ntwc_10-28-12,ntwc,5467,2012-10-28,OUINNE,"Ouinne, New Caldonia",25643,938,937.8,0.2,practice
+ntwc_10-28-12,ntwc,5467,2012-10-28,"PAGO PAGO, AMERICAN SAMOA","Pago Pago, Amer. Samoa",25621,640,639.8,0.2,practice
+ntwc_10-28-12,ntwc,5467,2012-10-28,"PAPEETE, TAHITI","Papeete, Fr. Polynesia",25623,624,624.8,-0.8,practice
+ntwc_10-28-12,ntwc,5467,2012-10-28,POINT MURAT,"Point Murat, Ausralia",25640,645,644.8,0.2,practice
+ntwc_10-28-12,ntwc,5467,2012-10-28,"POINT REYES, CA","Point Reyes, California",25565,195,194.8,0.2,practice
+ntwc_10-28-12,ntwc,5467,2012-10-28,"PORT ALEXANDER, AK","Port Alexander, Alaska",25625,66,65.8,0.2,practice
+ntwc_10-28-12,ntwc,5467,2012-10-28,"PORT ANGELES, WA","Port Angeles, Washington",25553,166,165.8,0.2,practice
+ntwc_10-28-12,ntwc,5467,2012-10-28,"PORT ORFORD, OR","Port Orford, Oregon",25560,137,136.8,0.2,practice
+ntwc_10-28-12,ntwc,5467,2012-10-28,"PORT SAN LUIS, CA","Port San Luis, California",25568,234,233.8,0.2,practice
+ntwc_10-28-12,ntwc,5467,2012-10-28,RAROTONGA,"Rarotonga, Cook Is. (NZ)",25644,685,684.8,0.2,practice
+ntwc_10-28-12,ntwc,5467,2012-10-28,"RICHMOND, CA","Richmond, California",25616,244,243.8,0.2,practice
+ntwc_10-28-12,ntwc,5467,2012-10-28,"SAIPAN, NORTHERN MARIANA ISLANDS","Saipan, USA",25651,646,645.8,0.2,practice
+ntwc_10-28-12,ntwc,5467,2012-10-28,"SAN DIEGO, CA","San Diego, California",25611,360,359.8,0.2,practice
+ntwc_10-28-12,ntwc,5467,2012-10-28,"SAN FRANCISCO, CA","San Francisco, California",25566,228,227.8,0.2,practice
+ntwc_10-28-12,ntwc,5467,2012-10-28,"SAND POINT, AK","Sand Point, Alaska",25627,224,223.8,0.2,practice
+ntwc_10-28-12,ntwc,5467,2012-10-28,"SANTA MONICA, CA","Santa Monica, California",25610,259,258.8,0.2,practice
+ntwc_10-28-12,ntwc,5467,2012-10-28,"SITKA, AK","Sitka, Alaska",25542,82,81.8,0.2,practice
+ntwc_10-28-12,ntwc,5467,2012-10-28,"SOUTH BEACH, OR","South Beach, Oregon",25557,144,143.8,0.2,practice
+ntwc_10-28-12,ntwc,5467,2012-10-28,"TAREKUKURE, TARO ISLAND","Tarekukure, Solomon Islands",25614,777,776.8,0.2,practice
+ntwc_10-28-12,ntwc,5467,2012-10-28,"TOKE POINT, WA","Toke Point, Washington",25600,141,140.8,0.2,practice
+ntwc_10-28-12,ntwc,5467,2012-10-28,"VALDEZ, AK","Valdez, Alaska",25631,194,193.8,0.2,practice
+ntwc_10-28-12,ntwc,5467,2012-10-28,"WESTPORT, WA","Westport, Washington",25555,129,128.8,0.2,practice
+ntwc_10-28-12,ntwc,5467,2012-10-28,"YAKUTAT, AK","Yakutat, Alaska",25544,138,137.8,0.2,practice
+ntwc_11-15-06,ntwc,3016,2006-11-15,"ADAK, SWEEPER COVE, AK","Adak, Alaska",10295,189,189.0,0.0,seen
+ntwc_11-15-06,ntwc,3016,2006-11-15,"AMCHITKA, AK","Amchitka, Alaska",10257,143,143.0,0.0,seen
+ntwc_11-15-06,ntwc,3016,2006-11-15,"ARENA COVE, CA","Arena Cove, California",10267,496,496.0,0.0,seen
+ntwc_11-15-06,ntwc,3016,2006-11-15,"CRESCENT CITY, CA","Crescent City, California",10266,511,511.0,0.0,seen
+ntwc_11-15-06,ntwc,3016,2006-11-15,HACHINOHE,"Hachinohe, Japan",10288,117,117.0,0.0,seen
+ntwc_11-15-06,ntwc,3016,2006-11-15,HAKODATE,"Hakodate, Japan",10287,122,122.0,0.0,seen
+ntwc_11-15-06,ntwc,3016,2006-11-15,HANASAKI,"Hanasaki, Japan",10272,75,75.0,0.0,seen
+ntwc_11-15-06,ntwc,3016,2006-11-15,JACKSON BAY,"Jackson Bay, NZ",10371,846,846.0,0.0,seen
+ntwc_11-15-06,ntwc,3016,2006-11-15,KUSHIRO,"Kushiro, Japan",10273,89,89.0,0.0,seen
+ntwc_11-15-06,ntwc,3016,2006-11-15,"LA JOLLA, CA","La Jolla, California",10366,581,581.0,0.0,seen
+ntwc_11-15-06,ntwc,3016,2006-11-15,OFUNATO,"Ofunato, Japan",10368,112,111.0,1.0,seen
+ntwc_11-15-06,ntwc,3016,2006-11-15,OMAEZAKI,"Omaezaki, Japan",10369,116,116.0,0.0,seen
+ntwc_11-15-06,ntwc,3016,2006-11-15,"PAGO PAGO, AMERICAN SAMOA","Pago Pago, Amer. Samoa",10306,586,586.0,0.0,seen
+ntwc_11-15-06,ntwc,3016,2006-11-15,"POINT REYES, CA","Point Reyes, California",10269,516,516.0,0.0,seen
+ntwc_11-15-06,ntwc,3016,2006-11-15,"SAN FRANCISCO, CA","San Francisco, California",10367,546,546.0,0.0,seen
+ntwc_11-15-06,ntwc,3016,2006-11-15,"SANTA MONICA, CA","Santa Monica, California",10311,608,608.0,0.0,seen
+ntwc_11-15-06,ntwc,3016,2006-11-15,TOKACHIKO,"Tokachiko, Japan",10286,95,95.0,0.0,seen
+ntwc_11-15-06,ntwc,3016,2006-11-15,"YAKUTAT, AK","Yakutat, Alaska",10364,386,386.0,0.0,seen
+ntwc_12-26-04,ntwc,2439,2004-12-26,ARICA,"Arica, Chile",6899,1634,1626.1,7.9,practice
+ntwc_12-26-04,ntwc,2439,2004-12-26,COQUIMBO,"Coquimbo, Chile",6902,1503,1501.1,1.9,practice
+ntwc_12-26-04,ntwc,2439,2004-12-26,CORRAL,"Corral, Chile",6906,1435,1491.1,-56.1,practice
+ntwc_12-26-04,ntwc,2439,2004-12-26,IQUIQUE,"Iquique, Chile",6841,1605,1661.1,-56.1,practice
+ntwc_12-26-04,ntwc,2439,2004-12-26,JACKSON BAY,"Jackson Bay, NZ",7122,851,851.1,-0.1,practice
+ntwc_12-26-04,ntwc,2439,2004-12-26,TALCAHUANO,"Talcahuano, Chile",6905,1479,1476.1,2.9,practice

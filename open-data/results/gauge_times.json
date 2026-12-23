@@ -1,0 +1,23 @@
+{
+ "practice": {
+  "gauges": 558,
+  "median_abs_gap_min": 12.6,
+  "median_gap_min": 0.0,
+  "within_15_min": 316,
+  "over_60_min": 68
+ },
+ "seen": {
+  "gauges": 669,
+  "median_abs_gap_min": 14.2,
+  "median_gap_min": -0.2,
+  "within_15_min": 341,
+  "over_60_min": 86
+ },
+ "fresh": {
+  "gauges": 160,
+  "median_abs_gap_min": 10.4,
+  "median_gap_min": 2.3,
+  "within_15_min": 102,
+  "over_60_min": 17
+ }
+}

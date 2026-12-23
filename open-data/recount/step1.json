@@ -1,0 +1,30 @@
+{
+ "groups_mine": {
+  "practice": 59,
+  "seen": 66,
+  "fresh": 38
+ },
+ "group_differences": {},
+ "rows_mine": 3170,
+ "rows_theirs": 3170,
+ "only_mine": [],
+ "only_theirs": [],
+ "time_differs": [
+  [
+   2411,
+   302.0,
+   300.0
+  ],
+  [
+   16313,
+   361.0,
+   360.0
+  ],
+  [
+   19132,
+   661.0,
+   660.0
+  ]
+ ],
+ "picks_differ": []
+}

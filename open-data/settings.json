@@ -1,0 +1,10 @@
+{
+ "rule": "weighted",
+ "a": 0.1,
+ "b": 0.1,
+ "delta": 0.16666666666666666,
+ "min_gauges": 4,
+ "max_patch_km": 750,
+ "max_disagree_min": 60,
+ "flat_kmh": 550
+}

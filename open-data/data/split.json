@@ -1,0 +1,2693 @@
+{
+"1526": {
+"group": "practice",
+"listed_gauges": 17,
+"kept_gauges": 17,
+"scorable": true,
+"used": [
+1961,
+11330,
+2029,
+2021,
+1951,
+2030,
+16399,
+1948,
+1986,
+2007,
+2001,
+2035
+]
+},
+"5413": {
+"group": "seen",
+"listed_gauges": 273,
+"kept_gauges": 269,
+"scorable": true,
+"used": [
+19235,
+19207,
+19118,
+19204,
+19192,
+19152,
+19042,
+19163,
+19114,
+19352,
+19250,
+19177
+]
+},
+"2158": {
+"group": "practice",
+"listed_gauges": 43,
+"kept_gauges": 42,
+"scorable": true,
+"used": [
+7572,
+32492,
+5840,
+7578,
+14985,
+7568,
+14977,
+32490,
+14994,
+7571,
+14981,
+7566
+]
+},
+"1914": {
+"group": "practice",
+"listed_gauges": 17,
+"kept_gauges": 17,
+"scorable": true,
+"used": [
+13362,
+4153,
+13371,
+13355,
+13370,
+13353,
+13354,
+4156,
+4141,
+13359,
+13356,
+4145
+]
+},
+"4682": {
+"group": "practice",
+"listed_gauges": 138,
+"kept_gauges": 137,
+"scorable": true,
+"used": [
+16991,
+17062,
+17021,
+17089,
+17011,
+17027,
+16995,
+17124,
+16980,
+17038,
+17098,
+17072
+]
+},
+"3293": {
+"group": "practice",
+"listed_gauges": 6,
+"kept_gauges": 6,
+"scorable": true,
+"used": [
+11256,
+11270,
+11268,
+11269,
+11267,
+11266
+]
+},
+"5476": {
+"group": "seen",
+"listed_gauges": 50,
+"kept_gauges": 50,
+"scorable": true,
+"used": [
+25688,
+25733,
+25731,
+25726,
+25725,
+25717,
+25721,
+25710,
+25702,
+25703,
+25735,
+25707
+]
+},
+"2122": {
+"group": "practice",
+"listed_gauges": 6,
+"kept_gauges": 6,
+"scorable": true,
+"used": [
+9752,
+5690,
+41240,
+36702,
+9743,
+5689
+]
+},
+"5557": {
+"group": "practice",
+"listed_gauges": 113,
+"kept_gauges": 111,
+"scorable": true,
+"used": [
+29794,
+29837,
+29812,
+29850,
+29826,
+32447,
+29884,
+29844,
+29808,
+29859,
+29831,
+29828
+]
+},
+"2403": {
+"group": "seen",
+"listed_gauges": 15,
+"kept_gauges": 15,
+"scorable": true,
+"used": [
+32938,
+7744,
+32942,
+32947,
+32943,
+32941,
+32946,
+32944,
+7742,
+32951,
+32940,
+7743
+]
+},
+"1446": {
+"group": "fresh",
+"listed_gauges": 4,
+"kept_gauges": 4,
+"scorable": true,
+"used": [
+27842,
+11323,
+1749,
+1755
+]
+},
+"1756": {
+"group": "seen",
+"listed_gauges": 7,
+"kept_gauges": 7,
+"scorable": true,
+"used": [
+12219,
+2527,
+2524,
+2531,
+11337,
+2523,
+12205
+]
+},
+"2298": {
+"group": "practice",
+"listed_gauges": 6,
+"kept_gauges": 6,
+"scorable": true,
+"used": [
+40102,
+40109,
+40105,
+40107,
+40100,
+40103
+]
+},
+"3016": {
+"group": "seen",
+"listed_gauges": 50,
+"kept_gauges": 50,
+"scorable": true,
+"used": [
+10347,
+10356,
+10371,
+10355,
+10367,
+10289,
+10361,
+10306,
+10364,
+10272,
+10362,
+10357
+]
+},
+"5430": {
+"group": "practice",
+"listed_gauges": 10,
+"kept_gauges": 10,
+"scorable": true,
+"used": [
+19633,
+19634,
+19638,
+19637,
+19636,
+19635,
+19652,
+19651,
+19653,
+19650
+]
+},
+"2299": {
+"group": "practice",
+"listed_gauges": 10,
+"kept_gauges": 10,
+"scorable": true,
+"used": [
+40056,
+40059,
+40064,
+40060,
+40058,
+40063,
+40057,
+40061,
+40062,
+40055
+]
+},
+"5590": {
+"group": "practice",
+"listed_gauges": 119,
+"kept_gauges": 118,
+"scorable": true,
+"used": [
+31535,
+31605,
+31486,
+31541,
+31496,
+31501,
+31614,
+31642,
+31521,
+31506,
+31626,
+31587
+]
+},
+"2402": {
+"group": "practice",
+"listed_gauges": 6,
+"kept_gauges": 4,
+"scorable": true,
+"used": [
+10477,
+32182,
+10479,
+10478
+]
+},
+"1741": {
+"group": "seen",
+"listed_gauges": 8,
+"kept_gauges": 8,
+"scorable": true,
+"used": [
+12126,
+2463,
+12143,
+2484,
+12146,
+12144,
+12125,
+12135
+]
+},
+"5907": {
+"group": "practice",
+"listed_gauges": 37,
+"kept_gauges": 23,
+"scorable": true,
+"used": [
+41604,
+39118,
+41597,
+37800,
+39113,
+41602,
+38799,
+37740,
+37745,
+37757,
+37761,
+41605
+]
+},
+"1711": {
+"group": "seen",
+"listed_gauges": 6,
+"kept_gauges": 6,
+"scorable": true,
+"used": [
+12044,
+12041,
+12040,
+12042,
+12046,
+12045
+]
+},
+"1957": {
+"group": "seen",
+"listed_gauges": 16,
+"kept_gauges": 16,
+"scorable": true,
+"used": [
+13518,
+4578,
+4593,
+4587,
+13524,
+13520,
+13525,
+4572,
+13531,
+13523,
+4585,
+13515
+]
+},
+"1959": {
+"group": "seen",
+"listed_gauges": 29,
+"kept_gauges": 29,
+"scorable": true,
+"used": [
+16489,
+4625,
+4655,
+4663,
+13565,
+4626,
+13564,
+13556,
+4604,
+13545,
+13628,
+16481
+]
+},
+"4440": {
+"group": "seen",
+"listed_gauges": 79,
+"kept_gauges": 77,
+"scorable": true,
+"used": [
+16594,
+16690,
+16675,
+16698,
+16624,
+16667,
+16611,
+16605,
+16615,
+16633,
+16601,
+16635
+]
+},
+"1339": {
+"group": "seen",
+"listed_gauges": 7,
+"kept_gauges": 5,
+"scorable": true,
+"used": [
+1656,
+1669,
+1642,
+1660,
+1643
+]
+},
+"5467": {
+"group": "practice",
+"listed_gauges": 94,
+"kept_gauges": 95,
+"scorable": true,
+"used": [
+25645,
+25640,
+25617,
+25644,
+25590,
+25614,
+25591,
+25587,
+25550,
+25611,
+25615,
+25634
+]
+},
+"2439": {
+"group": "practice",
+"listed_gauges": 211,
+"kept_gauges": 204,
+"scorable": true,
+"used": [
+26458,
+6840,
+6878,
+9509,
+9393,
+6885,
+9394,
+6851,
+26453,
+9383,
+6908,
+9336
+]
+},
+"2406": {
+"group": "seen",
+"listed_gauges": 22,
+"kept_gauges": 22,
+"scorable": true,
+"used": [
+15604,
+11230,
+11218,
+11223,
+11232,
+11224,
+11222,
+15609,
+11220,
+15603,
+11227,
+15606
+]
+},
+"3647": {
+"group": "seen",
+"listed_gauges": 20,
+"kept_gauges": 19,
+"scorable": true,
+"used": [
+16167,
+16171,
+16175,
+25664,
+16181,
+16158,
+16177,
+16157,
+16162,
+16159,
+16155,
+16168
+]
+},
+"1998": {
+"group": "seen",
+"listed_gauges": 23,
+"kept_gauges": 23,
+"scorable": true,
+"used": [
+13739,
+4893,
+4864,
+13758,
+13722,
+4888,
+13736,
+13716,
+13755,
+13738,
+13735,
+13724
+]
+},
+"2061": {
+"group": "fresh",
+"listed_gauges": 5,
+"kept_gauges": 5,
+"scorable": true,
+"used": [
+5397,
+5391,
+5395,
+5398,
+5399
+]
+},
+"2164": {
+"group": "practice",
+"listed_gauges": 12,
+"kept_gauges": 12,
+"scorable": true,
+"used": [
+5871,
+15010,
+5889,
+15002,
+7583,
+5872,
+14997,
+15000,
+5873,
+14996,
+15007,
+5893
+]
+},
+"1734": {
+"group": "fresh",
+"listed_gauges": 4,
+"kept_gauges": 4,
+"scorable": true,
+"used": [
+12117,
+12118,
+12119,
+12116
+]
+},
+"1841": {
+"group": "seen",
+"listed_gauges": 10,
+"kept_gauges": 9,
+"scorable": true,
+"used": [
+12689,
+3426,
+3424,
+12685,
+12682,
+12679,
+12694,
+12687,
+12684
+]
+},
+"2000": {
+"group": "seen",
+"listed_gauges": 40,
+"kept_gauges": 40,
+"scorable": true,
+"used": [
+13841,
+5038,
+4921,
+11342,
+4919,
+27803,
+13798,
+4916,
+13930,
+4999,
+27800,
+13824
+]
+},
+"2436": {
+"group": "practice",
+"listed_gauges": 12,
+"kept_gauges": 12,
+"scorable": true,
+"used": [
+10586,
+10581,
+10578,
+10589,
+10588,
+6806,
+10584,
+10583,
+10587,
+10580,
+10585,
+10579
+]
+},
+"1695": {
+"group": "seen",
+"listed_gauges": 8,
+"kept_gauges": 8,
+"scorable": true,
+"used": [
+2334,
+12033,
+12034,
+2339,
+12037,
+12039,
+2343,
+12036
+]
+},
+"1930": {
+"group": "seen",
+"listed_gauges": 6,
+"kept_gauges": 6,
+"scorable": true,
+"used": [
+4200,
+4201,
+13403,
+13402,
+13404,
+13407
+]
+},
+"2437": {
+"group": "seen",
+"listed_gauges": 24,
+"kept_gauges": 24,
+"scorable": true,
+"used": [
+10605,
+10596,
+10590,
+10592,
+10611,
+10600,
+10609,
+10591,
+6807,
+10602,
+10610,
+10598
+]
+},
+"2012": {
+"group": "seen",
+"listed_gauges": 21,
+"kept_gauges": 19,
+"scorable": true,
+"used": [
+34231,
+40760,
+35760,
+40759,
+11414,
+35757,
+35756,
+35761,
+35863,
+11413,
+40758,
+14467
+]
+},
+"5873": {
+"group": "practice",
+"listed_gauges": 6,
+"kept_gauges": 4,
+"scorable": true,
+"used": [
+37001,
+36979,
+37004,
+37548
+]
+},
+"1664": {
+"group": "practice",
+"listed_gauges": 8,
+"kept_gauges": 8,
+"scorable": true,
+"used": [
+12021,
+2300,
+27755,
+12020,
+12024,
+27756,
+12022,
+12023
+]
+},
+"1898": {
+"group": "seen",
+"listed_gauges": 11,
+"kept_gauges": 11,
+"scorable": true,
+"used": [
+12782,
+12776,
+12774,
+12779,
+12789,
+12780,
+12773,
+12777,
+12775,
+12781,
+12790
+]
+},
+"2001": {
+"group": "practice",
+"listed_gauges": 14,
+"kept_gauges": 14,
+"scorable": true,
+"used": [
+13992,
+5059,
+5056,
+13987,
+13989,
+5062,
+13991,
+5055,
+13999,
+13986,
+13996,
+13994
+]
+},
+"5472": {
+"group": "fresh",
+"listed_gauges": 4,
+"kept_gauges": 4,
+"scorable": true,
+"used": [
+25668,
+25805,
+25670,
+25669
+]
+},
+"1727": {
+"group": "fresh",
+"listed_gauges": 4,
+"kept_gauges": 4,
+"scorable": true,
+"used": [
+12104,
+12101,
+12102,
+12103
+]
+},
+"2466": {
+"group": "practice",
+"listed_gauges": 10,
+"kept_gauges": 10,
+"scorable": true,
+"used": [
+16069,
+16076,
+16070,
+16071,
+16074,
+16073,
+16067,
+16068,
+16075,
+16072
+]
+},
+"5412": {
+"group": "practice",
+"listed_gauges": 11,
+"kept_gauges": 9,
+"scorable": true,
+"used": [
+19016,
+19018,
+19025,
+19022,
+19024,
+19020,
+19019,
+19023,
+19021
+]
+},
+"2080": {
+"group": "seen",
+"listed_gauges": 6,
+"kept_gauges": 6,
+"scorable": true,
+"used": [
+5487,
+5510,
+11346,
+5528,
+5502,
+5489
+]
+},
+"1954": {
+"group": "seen",
+"listed_gauges": 109,
+"kept_gauges": 107,
+"scorable": true,
+"used": [
+7700,
+4332,
+4333,
+4404,
+13490,
+4498,
+9954,
+4491,
+4501,
+4399,
+4485,
+4427
+]
+},
+"1719": {
+"group": "seen",
+"listed_gauges": 10,
+"kept_gauges": 10,
+"scorable": true,
+"used": [
+12086,
+12084,
+12093,
+12085,
+12088,
+12090,
+12087,
+12089,
+12091,
+2403
+]
+},
+"1602": {
+"group": "seen",
+"listed_gauges": 8,
+"kept_gauges": 8,
+"scorable": true,
+"used": [
+27752,
+11745,
+11747,
+11746,
+11744,
+11749,
+27753,
+11748
+]
+},
+"5533": {
+"group": "practice",
+"listed_gauges": 8,
+"kept_gauges": 8,
+"scorable": true,
+"used": [
+28739,
+28740,
+28738,
+28729,
+28728,
+28730,
+28731,
+28732
+]
+},
+"1718": {
+"group": "seen",
+"listed_gauges": 12,
+"kept_gauges": 12,
+"scorable": true,
+"used": [
+12072,
+2389,
+12070,
+12083,
+12073,
+12071,
+12076,
+12082,
+12080,
+12077,
+12079,
+12081
+]
+},
+"2208": {
+"group": "fresh",
+"listed_gauges": 5,
+"kept_gauges": 5,
+"scorable": true,
+"used": [
+5998,
+6001,
+6000,
+5993,
+5995
+]
+},
+"2235": {
+"group": "seen",
+"listed_gauges": 7,
+"kept_gauges": 7,
+"scorable": true,
+"used": [
+15296,
+15293,
+15295,
+15298,
+6242,
+15294,
+15297
+]
+},
+"1684": {
+"group": "practice",
+"listed_gauges": 8,
+"kept_gauges": 8,
+"scorable": true,
+"used": [
+27757,
+12027,
+27758,
+12026,
+12029,
+12031,
+12028,
+12030
+]
+},
+"1725": {
+"group": "practice",
+"listed_gauges": 7,
+"kept_gauges": 7,
+"scorable": true,
+"used": [
+12095,
+12097,
+12094,
+12099,
+12098,
+12096,
+12100
+]
+},
+"5506": {
+"group": "seen",
+"listed_gauges": 11,
+"kept_gauges": 11,
+"scorable": true,
+"used": [
+28669,
+39256,
+28667,
+34304,
+28666,
+39255,
+28668,
+39257,
+34305,
+34302,
+34303
+]
+},
+"1241": {
+"group": "practice",
+"listed_gauges": 7,
+"kept_gauges": 7,
+"scorable": true,
+"used": [
+1508,
+1516,
+1527,
+1518,
+1517,
+1507,
+1505
+]
+},
+"1920": {
+"group": "practice",
+"listed_gauges": 6,
+"kept_gauges": 6,
+"scorable": true,
+"used": [
+4166,
+13374,
+13372,
+4165,
+13375,
+13373
+]
+},
+"1899": {
+"group": "practice",
+"listed_gauges": 8,
+"kept_gauges": 8,
+"scorable": true,
+"used": [
+12799,
+12795,
+12793,
+12797,
+12801,
+12798,
+12803,
+12802
+]
+},
+"1927": {
+"group": "fresh",
+"listed_gauges": 4,
+"kept_gauges": 4,
+"scorable": true,
+"used": [
+13386,
+13389,
+13385,
+4183
+]
+},
+"4376": {
+"group": "practice",
+"listed_gauges": 6,
+"kept_gauges": 6,
+"scorable": true,
+"used": [
+16548,
+16550,
+16555,
+16549,
+16553,
+16546
+]
+},
+"2438": {
+"group": "seen",
+"listed_gauges": 8,
+"kept_gauges": 8,
+"scorable": true,
+"used": [
+19464,
+27809,
+19466,
+19465,
+19467,
+19468,
+19463,
+19469
+]
+},
+"1929": {
+"group": "practice",
+"listed_gauges": 9,
+"kept_gauges": 9,
+"scorable": true,
+"used": [
+13396,
+13392,
+4195,
+13393,
+13401,
+4196,
+13397,
+13398,
+13399
+]
+},
+"2280": {
+"group": "seen",
+"listed_gauges": 11,
+"kept_gauges": 11,
+"scorable": true,
+"used": [
+35843,
+10631,
+15503,
+15508,
+15505,
+6538,
+15506,
+11665,
+15507,
+15500,
+15502
+]
+},
+"1646": {
+"group": "fresh",
+"listed_gauges": 5,
+"kept_gauges": 5,
+"scorable": true,
+"used": [
+2211,
+11762,
+11758,
+11757,
+2212
+]
+},
+"1910": {
+"group": "fresh",
+"listed_gauges": 4,
+"kept_gauges": 4,
+"scorable": true,
+"used": [
+4130,
+13342,
+13340,
+13339
+]
+},
+"1716": {
+"group": "practice",
+"listed_gauges": 13,
+"kept_gauges": 13,
+"scorable": true,
+"used": [
+12050,
+27761,
+12055,
+27760,
+12057,
+12051,
+12049,
+12059,
+2370,
+12056,
+12061,
+12058
+]
+},
+"1717": {
+"group": "practice",
+"listed_gauges": 10,
+"kept_gauges": 11,
+"scorable": true,
+"used": [
+12063,
+27762,
+12067,
+12062,
+12064,
+27763,
+12065,
+27764,
+12069,
+12066,
+27765
+]
+},
+"1728": {
+"group": "practice",
+"listed_gauges": 8,
+"kept_gauges": 6,
+"scorable": true,
+"used": [
+12106,
+12105,
+12109,
+2425,
+12108,
+12110
+]
+},
+"1912": {
+"group": "fresh",
+"listed_gauges": 4,
+"kept_gauges": 4,
+"scorable": true,
+"used": [
+13345,
+13346,
+13344,
+27780
+]
+},
+"1924": {
+"group": "fresh",
+"listed_gauges": 4,
+"kept_gauges": 4,
+"scorable": true,
+"used": [
+13378,
+4177,
+4176,
+13379
+]
+},
+"1578": {
+"group": "fresh",
+"listed_gauges": 4,
+"kept_gauges": 3,
+"scorable": true,
+"used": [
+27750,
+11741,
+11740
+]
+},
+"2015": {
+"group": "practice",
+"listed_gauges": 8,
+"kept_gauges": 8,
+"scorable": true,
+"used": [
+33646,
+11343,
+33644,
+33648,
+33650,
+33645,
+33647,
+33649
+]
+},
+"2084": {
+"group": "fresh",
+"listed_gauges": 4,
+"kept_gauges": 4,
+"scorable": true,
+"used": [
+5547,
+14486,
+5548,
+5549
+]
+},
+"2263": {
+"group": "seen",
+"listed_gauges": 15,
+"kept_gauges": 15,
+"scorable": true,
+"used": [
+6492,
+6498,
+6500,
+10564,
+6493,
+10560,
+6495,
+6496,
+6506,
+6494,
+10559,
+6503
+]
+},
+"3168": {
+"group": "practice",
+"listed_gauges": 44,
+"kept_gauges": 44,
+"scorable": true,
+"used": [
+39192,
+11070,
+11052,
+11059,
+11031,
+11064,
+11061,
+11065,
+11036,
+11030,
+11038,
+11032
+]
+},
+"2103": {
+"group": "seen",
+"listed_gauges": 18,
+"kept_gauges": 18,
+"scorable": true,
+"used": [
+7501,
+5632,
+14514,
+5642,
+14522,
+7506,
+7500,
+5638,
+7505,
+14513,
+14516,
+14515
+]
+},
+"1886": {
+"group": "practice",
+"listed_gauges": 8,
+"kept_gauges": 8,
+"scorable": true,
+"used": [
+12764,
+3764,
+12762,
+3762,
+12759,
+12761,
+12765,
+12763
+]
+},
+"1893": {
+"group": "fresh",
+"listed_gauges": 4,
+"kept_gauges": 4,
+"scorable": true,
+"used": [
+12772,
+12767,
+12770,
+12771
+]
+},
+"2749": {
+"group": "seen",
+"listed_gauges": 29,
+"kept_gauges": 29,
+"scorable": true,
+"used": [
+9425,
+10649,
+9441,
+9440,
+9431,
+9447,
+9433,
+9429,
+9450,
+9427,
+9122,
+9428
+]
+},
+"4312": {
+"group": "seen",
+"listed_gauges": 21,
+"kept_gauges": 21,
+"scorable": true,
+"used": [
+16321,
+16336,
+16333,
+16329,
+16803,
+16327,
+16326,
+16338,
+16323,
+16335,
+16804,
+16328
+]
+},
+"2075": {
+"group": "seen",
+"listed_gauges": 7,
+"kept_gauges": 7,
+"scorable": true,
+"used": [
+33659,
+33657,
+33662,
+33660,
+5434,
+33658,
+33661
+]
+},
+"1766": {
+"group": "fresh",
+"listed_gauges": 4,
+"kept_gauges": 4,
+"scorable": true,
+"used": [
+2808,
+2810,
+2809,
+2811
+]
+},
+"2373": {
+"group": "seen",
+"listed_gauges": 23,
+"kept_gauges": 23,
+"scorable": true,
+"used": [
+6615,
+6666,
+6640,
+6626,
+6622,
+6659,
+6617,
+6613,
+6664,
+6621,
+6614,
+6624
+]
+},
+"1817": {
+"group": "seen",
+"listed_gauges": 18,
+"kept_gauges": 18,
+"scorable": true,
+"used": [
+12472,
+11339,
+3125,
+12444,
+12512,
+3124,
+12478,
+12446,
+12436,
+12545,
+12443,
+3159
+]
+},
+"6044": {
+"group": "seen",
+"listed_gauges": 9,
+"kept_gauges": 8,
+"scorable": true,
+"used": [
+39400,
+39561,
+39874,
+41640,
+39398,
+41641,
+39401,
+39399
+]
+},
+"1765": {
+"group": "fresh",
+"listed_gauges": 4,
+"kept_gauges": 4,
+"scorable": true,
+"used": [
+2804,
+6735,
+6734,
+6733
+]
+},
+"1964": {
+"group": "seen",
+"listed_gauges": 30,
+"kept_gauges": 27,
+"scorable": true,
+"used": [
+4678,
+27749,
+11273,
+11641,
+4714,
+4676,
+13682,
+13675,
+4722,
+13685,
+4731,
+13661
+]
+},
+"1884": {
+"group": "seen",
+"listed_gauges": 20,
+"kept_gauges": 17,
+"scorable": true,
+"used": [
+12736,
+3714,
+3712,
+3722,
+3746,
+3711,
+3721,
+11340,
+12756,
+3710,
+12724,
+3718
+]
+},
+"5463": {
+"group": "seen",
+"listed_gauges": 17,
+"kept_gauges": 17,
+"scorable": true,
+"used": [
+25487,
+25502,
+25501,
+25503,
+25495,
+25497,
+25488,
+25493,
+25494,
+25490,
+25489,
+25498
+]
+},
+"1639": {
+"group": "practice",
+"listed_gauges": 7,
+"kept_gauges": 7,
+"scorable": true,
+"used": [
+27754,
+11752,
+2194,
+11751,
+11754,
+11755,
+11753
+]
+},
+"2428": {
+"group": "fresh",
+"listed_gauges": 4,
+"kept_gauges": 4,
+"scorable": true,
+"used": [
+6793,
+10483,
+10481,
+10482
+]
+},
+"2101": {
+"group": "practice",
+"listed_gauges": 11,
+"kept_gauges": 11,
+"scorable": true,
+"used": [
+7487,
+14507,
+7498,
+7492,
+7491,
+7494,
+7496,
+7489,
+14508,
+7490,
+7488
+]
+},
+"5342": {
+"group": "seen",
+"listed_gauges": 16,
+"kept_gauges": 16,
+"scorable": true,
+"used": [
+17563,
+17578,
+17574,
+17581,
+17571,
+17576,
+17575,
+17564,
+17573,
+17579,
+17572,
+17577
+]
+},
+"2099": {
+"group": "fresh",
+"listed_gauges": 4,
+"kept_gauges": 4,
+"scorable": true,
+"used": [
+7483,
+7486,
+7484,
+7485
+]
+},
+"4763": {
+"group": "fresh",
+"listed_gauges": 4,
+"kept_gauges": 4,
+"scorable": true,
+"used": [
+17183,
+17181,
+17184,
+17182
+]
+},
+"5449": {
+"group": "seen",
+"listed_gauges": 19,
+"kept_gauges": 19,
+"scorable": true,
+"used": [
+25272,
+25303,
+25304,
+25268,
+25261,
+25305,
+25300,
+25263,
+25264,
+25266,
+25301,
+25262
+]
+},
+"5690": {
+"group": "fresh",
+"listed_gauges": 5,
+"kept_gauges": 6,
+"scorable": true,
+"used": [
+33114,
+38848,
+33111,
+38847,
+35773,
+33112
+]
+},
+"3691": {
+"group": "seen",
+"listed_gauges": 9,
+"kept_gauges": 8,
+"scorable": true,
+"used": [
+16308,
+16301,
+16303,
+16304,
+16306,
+16309,
+16307,
+16305
+]
+},
+"3037": {
+"group": "seen",
+"listed_gauges": 16,
+"kept_gauges": 16,
+"scorable": true,
+"used": [
+10689,
+10731,
+10773,
+10693,
+10694,
+10692,
+10691,
+10730,
+10690,
+10771,
+10769,
+10774
+]
+},
+"5609": {
+"group": "fresh",
+"listed_gauges": 4,
+"kept_gauges": 4,
+"scorable": true,
+"used": [
+32178,
+32180,
+32179,
+32177
+]
+},
+"2916": {
+"group": "fresh",
+"listed_gauges": 4,
+"kept_gauges": 4,
+"scorable": true,
+"used": [
+10017,
+10018,
+10019,
+10015
+]
+},
+"5462": {
+"group": "practice",
+"listed_gauges": 10,
+"kept_gauges": 9,
+"scorable": true,
+"used": [
+25462,
+25818,
+25816,
+25466,
+25464,
+25815,
+25463,
+25817,
+25465
+]
+},
+"2429": {
+"group": "practice",
+"listed_gauges": 17,
+"kept_gauges": 17,
+"scorable": true,
+"used": [
+6794,
+7812,
+7807,
+7806,
+7798,
+7808,
+7796,
+7813,
+7802,
+7810,
+7809,
+7794
+]
+},
+"5763": {
+"group": "practice",
+"listed_gauges": 35,
+"kept_gauges": 35,
+"scorable": true,
+"used": [
+34745,
+36993,
+36986,
+34755,
+34758,
+34750,
+34748,
+36987,
+34756,
+36996,
+36995,
+34749
+]
+},
+"1996": {
+"group": "fresh",
+"listed_gauges": 4,
+"kept_gauges": 5,
+"scorable": true,
+"used": [
+25860,
+25862,
+25859,
+4850,
+4849
+]
+},
+"1661": {
+"group": "seen",
+"listed_gauges": 11,
+"kept_gauges": 8,
+"scorable": true,
+"used": [
+11801,
+2244,
+2249,
+11335,
+12015,
+2246,
+11798,
+2247
+]
+},
+"3394": {
+"group": "fresh",
+"listed_gauges": 4,
+"kept_gauges": 4,
+"scorable": true,
+"used": [
+16085,
+16088,
+16086,
+16087
+]
+},
+"1982": {
+"group": "practice",
+"listed_gauges": 24,
+"kept_gauges": 24,
+"scorable": true,
+"used": [
+4812,
+4793,
+4771,
+4768,
+4790,
+4806,
+4784,
+13701,
+4779,
+4777,
+4798,
+4778
+]
+},
+"2301": {
+"group": "practice",
+"listed_gauges": 6,
+"kept_gauges": 6,
+"scorable": true,
+"used": [
+10852,
+10850,
+10851,
+10848,
+10855,
+10849
+]
+},
+"4523": {
+"group": "fresh",
+"listed_gauges": 4,
+"kept_gauges": 4,
+"scorable": true,
+"used": [
+16860,
+16863,
+16861,
+16862
+]
+},
+"1472": {
+"group": "practice",
+"listed_gauges": 6,
+"kept_gauges": 6,
+"scorable": true,
+"used": [
+1831,
+11326,
+1829,
+1826,
+1827,
+1830
+]
+},
+"1902": {
+"group": "seen",
+"listed_gauges": 110,
+"kept_gauges": 109,
+"scorable": true,
+"used": [
+3901,
+3906,
+4062,
+4053,
+4080,
+3909,
+4033,
+3816,
+3823,
+12846,
+4028,
+4081
+]
+},
+"4442": {
+"group": "practice",
+"listed_gauges": 8,
+"kept_gauges": 8,
+"scorable": true,
+"used": [
+16710,
+16705,
+16701,
+16703,
+16646,
+16699,
+16702,
+16704
+]
+},
+"2089": {
+"group": "fresh",
+"listed_gauges": 5,
+"kept_gauges": 5,
+"scorable": true,
+"used": [
+5569,
+5568,
+5564,
+5565,
+5566
+]
+},
+"5432": {
+"group": "practice",
+"listed_gauges": 7,
+"kept_gauges": 7,
+"scorable": true,
+"used": [
+19660,
+19664,
+19666,
+19663,
+19665,
+19661,
+19662
+]
+},
+"5468": {
+"group": "fresh",
+"listed_gauges": 4,
+"kept_gauges": 4,
+"scorable": true,
+"used": [
+25658,
+25659,
+34493,
+25657
+]
+},
+"2091": {
+"group": "seen",
+"listed_gauges": 13,
+"kept_gauges": 13,
+"scorable": true,
+"used": [
+5575,
+5583,
+5589,
+5586,
+5590,
+5592,
+5591,
+5585,
+5582,
+5584,
+5581,
+5588
+]
+},
+"5771": {
+"group": "practice",
+"listed_gauges": 121,
+"kept_gauges": 114,
+"scorable": true,
+"used": [
+34820,
+37286,
+37315,
+37331,
+37297,
+37324,
+37471,
+37289,
+34856,
+37309,
+34854,
+37261
+]
+},
+"1457": {
+"group": "practice",
+"listed_gauges": 6,
+"kept_gauges": 6,
+"scorable": true,
+"used": [
+1770,
+1764,
+1767,
+1775,
+11324,
+1778
+]
+},
+"2194": {
+"group": "fresh",
+"listed_gauges": 5,
+"kept_gauges": 5,
+"scorable": true,
+"used": [
+5975,
+5961,
+11627,
+5962,
+5976
+]
+},
+"1867": {
+"group": "practice",
+"listed_gauges": 50,
+"kept_gauges": 49,
+"scorable": true,
+"used": [
+3545,
+3580,
+3556,
+3652,
+3667,
+3595,
+3672,
+3563,
+3683,
+3675,
+3677,
+3665
+]
+},
+"2567": {
+"group": "seen",
+"listed_gauges": 6,
+"kept_gauges": 6,
+"scorable": true,
+"used": [
+39263,
+16313,
+35769,
+39264,
+39259,
+16314
+]
+},
+"2832": {
+"group": "seen",
+"listed_gauges": 8,
+"kept_gauges": 8,
+"scorable": true,
+"used": [
+9864,
+9938,
+9937,
+9936,
+9933,
+9866,
+9934,
+9935
+]
+},
+"1722": {
+"group": "seen",
+"listed_gauges": 8,
+"kept_gauges": 8,
+"scorable": true,
+"used": [
+2406,
+2411,
+2408,
+11336,
+2405,
+2407,
+2412,
+2409
+]
+},
+"5824": {
+"group": "seen",
+"listed_gauges": 9,
+"kept_gauges": 9,
+"scorable": true,
+"used": [
+36815,
+37518,
+37507,
+37503,
+37505,
+37519,
+37504,
+36271,
+37506
+]
+},
+"2398": {
+"group": "fresh",
+"listed_gauges": 4,
+"kept_gauges": 4,
+"scorable": true,
+"used": [
+11287,
+10626,
+11445,
+10629
+]
+},
+"1890": {
+"group": "fresh",
+"listed_gauges": 5,
+"kept_gauges": 5,
+"scorable": true,
+"used": [
+3771,
+3773,
+3778,
+3776,
+3775
+]
+},
+"3019": {
+"group": "seen",
+"listed_gauges": 22,
+"kept_gauges": 22,
+"scorable": true,
+"used": [
+10385,
+10400,
+10390,
+10387,
+10391,
+37589,
+10388,
+10406,
+37596,
+10402,
+10386,
+10389
+]
+},
+"1829": {
+"group": "practice",
+"listed_gauges": 46,
+"kept_gauges": 44,
+"scorable": true,
+"used": [
+30446,
+3315,
+3296,
+3359,
+3379,
+7875,
+3291,
+3319,
+3364,
+12671,
+3312,
+3287
+]
+},
+"1508": {
+"group": "seen",
+"listed_gauges": 10,
+"kept_gauges": 8,
+"scorable": true,
+"used": [
+1907,
+1892,
+1926,
+11328,
+1905,
+1893,
+1900,
+1908
+]
+},
+"2487": {
+"group": "seen",
+"listed_gauges": 12,
+"kept_gauges": 12,
+"scorable": true,
+"used": [
+11706,
+38928,
+9517,
+9520,
+38927,
+9523,
+9522,
+9519,
+9516,
+9521,
+9524,
+9518
+]
+},
+"5673": {
+"group": "practice",
+"listed_gauges": 26,
+"kept_gauges": 23,
+"scorable": true,
+"used": [
+34541,
+34545,
+34527,
+34542,
+34544,
+34547,
+34534,
+34532,
+34529,
+34533,
+34538,
+34530
+]
+},
+"2166": {
+"group": "seen",
+"listed_gauges": 7,
+"kept_gauges": 7,
+"scorable": true,
+"used": [
+5910,
+5914,
+5917,
+5913,
+5912,
+5911,
+5916
+]
+},
+"5755": {
+"group": "seen",
+"listed_gauges": 16,
+"kept_gauges": 14,
+"scorable": true,
+"used": [
+34631,
+37470,
+37455,
+37461,
+37459,
+37465,
+37457,
+37463,
+37467,
+37469,
+37456,
+37460
+]
+},
+"2003": {
+"group": "seen",
+"listed_gauges": 15,
+"kept_gauges": 14,
+"scorable": true,
+"used": [
+14011,
+27814,
+14010,
+14014,
+14008,
+14012,
+14023,
+14019,
+14013,
+14007,
+14018,
+14015
+]
+},
+"5799": {
+"group": "seen",
+"listed_gauges": 25,
+"kept_gauges": 25,
+"scorable": true,
+"used": [
+35834,
+37494,
+37480,
+37487,
+37496,
+37484,
+37483,
+37501,
+37491,
+37489,
+37482,
+37499
+]
+},
+"5402": {
+"group": "fresh",
+"listed_gauges": 4,
+"kept_gauges": 3,
+"scorable": true,
+"used": [
+18924,
+18925,
+18922
+]
+},
+"1622": {
+"group": "practice",
+"listed_gauges": 6,
+"kept_gauges": 6,
+"scorable": true,
+"used": [
+2153,
+8313,
+8314,
+8300,
+2171,
+8312
+]
+},
+"1762": {
+"group": "practice",
+"listed_gauges": 21,
+"kept_gauges": 21,
+"scorable": true,
+"used": [
+7676,
+2695,
+12247,
+2709,
+2796,
+2681,
+2795,
+29742,
+2692,
+2665,
+12242,
+2685
+]
+},
+"1517": {
+"group": "practice",
+"listed_gauges": 7,
+"kept_gauges": 7,
+"scorable": true,
+"used": [
+1935,
+1929,
+1933,
+11329,
+1930,
+1934,
+1932
+]
+},
+"1947": {
+"group": "practice",
+"listed_gauges": 12,
+"kept_gauges": 12,
+"scorable": true,
+"used": [
+4261,
+11341,
+4211,
+4220,
+4258,
+4225,
+4222,
+4259,
+4260,
+4219,
+4224,
+4221
+]
+},
+"1613": {
+"group": "fresh",
+"listed_gauges": 4,
+"kept_gauges": 4,
+"scorable": true,
+"used": [
+2146,
+11333,
+2148,
+2145
+]
+},
+"2006": {
+"group": "practice",
+"listed_gauges": 8,
+"kept_gauges": 8,
+"scorable": true,
+"used": [
+14031,
+5109,
+14029,
+14027,
+14034,
+5100,
+14028,
+5107
+]
+},
+"1948": {
+"group": "fresh",
+"listed_gauges": 5,
+"kept_gauges": 5,
+"scorable": true,
+"used": [
+4274,
+4268,
+4279,
+4272,
+4277
+]
+},
+"5571": {
+"group": "seen",
+"listed_gauges": 7,
+"kept_gauges": 7,
+"scorable": true,
+"used": [
+33012,
+33006,
+33008,
+33010,
+33007,
+33009,
+33011
+]
+},
+"2281": {
+"group": "seen",
+"listed_gauges": 18,
+"kept_gauges": 18,
+"scorable": true,
+"used": [
+10647,
+10642,
+15512,
+10644,
+15528,
+6545,
+15525,
+15530,
+6541,
+15519,
+15513,
+15510
+]
+},
+"5802": {
+"group": "practice",
+"listed_gauges": 34,
+"kept_gauges": 33,
+"scorable": true,
+"used": [
+38800,
+38817,
+38804,
+35831,
+38803,
+38802,
+38809,
+38806,
+38801,
+39094,
+38810,
+38818
+]
+},
+"1444": {
+"group": "fresh",
+"listed_gauges": 4,
+"kept_gauges": 4,
+"scorable": true,
+"used": [
+1744,
+1742,
+11322,
+1743
+]
+},
+"2125": {
+"group": "seen",
+"listed_gauges": 17,
+"kept_gauges": 16,
+"scorable": true,
+"used": [
+14636,
+14619,
+10720,
+14626,
+14630,
+10713,
+14614,
+10710,
+14631,
+14617,
+14637,
+14634
+]
+},
+"1605": {
+"group": "fresh",
+"listed_gauges": 4,
+"kept_gauges": 3,
+"scorable": true,
+"used": [
+2135,
+2139,
+11332
+]
+},
+"2230": {
+"group": "fresh",
+"listed_gauges": 5,
+"kept_gauges": 5,
+"scorable": true,
+"used": [
+32150,
+32146,
+32148,
+32149,
+32147
+]
+},
+"2257": {
+"group": "fresh",
+"listed_gauges": 5,
+"kept_gauges": 5,
+"scorable": true,
+"used": [
+32159,
+32161,
+32157,
+32160,
+32158
+]
+},
+"1770": {
+"group": "fresh",
+"listed_gauges": 4,
+"kept_gauges": 3,
+"scorable": true,
+"used": [
+2817,
+2998,
+2816
+]
+},
+"1331": {
+"group": "seen",
+"listed_gauges": 8,
+"kept_gauges": 8,
+"scorable": true,
+"used": [
+1627,
+7420,
+17281,
+1630,
+1632,
+1629,
+1626,
+1631
+]
+},
+"1907": {
+"group": "seen",
+"listed_gauges": 6,
+"kept_gauges": 5,
+"scorable": true,
+"used": [
+4113,
+4116,
+4111,
+4110,
+4112
+]
+},
+"2249": {
+"group": "practice",
+"listed_gauges": 12,
+"kept_gauges": 12,
+"scorable": true,
+"used": [
+6314,
+6265,
+6326,
+32152,
+6313,
+11436,
+6315,
+11615,
+11616,
+11614,
+32154,
+6293
+]
+},
+"1505": {
+"group": "seen",
+"listed_gauges": 12,
+"kept_gauges": 12,
+"scorable": true,
+"used": [
+1853,
+1874,
+1862,
+1867,
+11327,
+1868,
+1864,
+1854,
+1870,
+1865,
+1861,
+1883
+]
+},
+"2260": {
+"group": "practice",
+"listed_gauges": 33,
+"kept_gauges": 33,
+"scorable": true,
+"used": [
+15416,
+32164,
+15399,
+15392,
+6409,
+15393,
+15402,
+15401,
+15417,
+32168,
+15425,
+6416
+]
+},
+"2021": {
+"group": "seen",
+"listed_gauges": 7,
+"kept_gauges": 7,
+"scorable": true,
+"used": [
+11078,
+11082,
+14092,
+11079,
+5184,
+11081,
+11080
+]
+}
+}

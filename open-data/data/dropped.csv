@@ -1,0 +1,999 @@
+row_id,event_id,year,place,lat,lon,travel_hours,travel_mins,reason
+329,424,1746,CALLAO,-12.05,-77.15,0,30,not a tide gauge or deep-ocean gauge reading
+365,456,1755,"HAYLE, ENGLAND",50.167,-5.417,5,15,not a tide gauge or deep-ocean gauge reading
+366,456,1755,"MOUNT'S BAY, ENGLAND",50.033,-5.417,4,15,not a tide gauge or deep-ocean gauge reading
+367,456,1755,"NEWLYN, CORNWALL, ENGLAND",50.1,-5.5536,3,54,not a tide gauge or deep-ocean gauge reading
+368,456,1755,"PENZANCE, ENGLAND",50.117,-5.55,5,15,not a tide gauge or deep-ocean gauge reading
+370,456,1755,"FUNCHAL, MADEIRA ISLAND",32.64,-16.94,1,30,not a tide gauge or deep-ocean gauge reading
+372,456,1755,CADIZ,36.533,-6.3,1,18,not a tide gauge or deep-ocean gauge reading
+374,456,1755,ANTIGUA ISLAND,17.12,-61.78,9,58,not a tide gauge or deep-ocean gauge reading
+375,456,1755,"CARLISLE BAY, BARBADOS",13.083,-59.617,7,53,not a tide gauge or deep-ocean gauge reading
+391,468,1761,BARBADOS,13.167,-59.533,8,30,not a tide gauge or deep-ocean gauge reading
+599,689,1835,TALCAHUANO,-36.7167,-73.1167,0,30,not a tide gauge or deep-ocean gauge reading
+617,708,1837,"HILO, HAWAII, HI",19.733,-155.067,16,20,not a tide gauge or deep-ocean gauge reading
+618,708,1837,"HONOLULU, OAHU, HI",21.3,-157.867,15,30,not a tide gauge or deep-ocean gauge reading
+631,723,1841,"HONOLULU, OAHU, HI",21.3,-157.867,6,24,not a tide gauge or deep-ocean gauge reading
+634,724,1841,"BANDANAIRA (BANDA-NEIRA), BANDA IS.",-4.529,129.9,,15,not a tide gauge or deep-ocean gauge reading
+668,742,1845,ACAPULCO,16.833,-99.917,0,30,not a tide gauge or deep-ocean gauge reading
+679,772,1849,COQUIMBO,-29.95,-71.3353,0,30,not a tide gauge or deep-ocean gauge reading
+723,835,1854,"SAN DIEGO, CA",32.715,-117.174,13,48,arrival clock and travel time disagree by more than 5 minutes
+724,835,1854,"SAN FRANCISCO, CA",37.807,-122.465,12,12,arrival clock and travel time disagree by more than 5 minutes
+772,837,1854,"SAN FRANCISCO, CA",37.807,-122.465,13,55,event has fewer than 4 timed gauges
+811,864,1856,"SAN DIEGO, CA",32.715,-117.174,11,41,event has fewer than 4 timed gauges
+815,864,1856,HAKODATE,41.783,140.733,1,0,not a tide gauge or deep-ocean gauge reading
+869,904,1861,"FORT LAUDI, NIAS I., SUMATRA",0.55,97.75,4,,not a tide gauge or deep-ocean gauge reading
+872,904,1861,"PALAU TELO, SUMATRA",-0.05,98.2667,1,0,not a tide gauge or deep-ocean gauge reading
+942,966,1867,ST. CROIX: FREDERIKSTED,17.711667,-64.881944,0,12,not a tide gauge or deep-ocean gauge reading
+960,971,1868,"SAN DIEGO, CA",32.715,-117.174,6,12,event has fewer than 4 timed gauges
+981,971,1868,"KEAUHOU LANDING, HAWAII, HI",19.27,-155.23,0,6,not a tide gauge or deep-ocean gauge reading
+996,983,1868,RAPA ISLAND,-27.583,-144.333,11,,not a tide gauge or deep-ocean gauge reading
+998,983,1868,SYDNEY,-33.85,151.233,23,42,not a tide gauge or deep-ocean gauge reading
+1000,983,1868,"SAN DIEGO, CA",32.715,-117.174,11,54,event has fewer than 4 timed gauges
+1001,983,1868,"SAN FRANCISCO, CA",37.807,-122.465,12,,arrival clock and travel time disagree by more than 5 minutes
+1004,983,1868,"TUPUNGA, CHATHAM IS.",-43.8,-176,15,,not a tide gauge or deep-ocean gauge reading
+1006,983,1868,ARICA,-18.467,-70.333,0,9,not a tide gauge or deep-ocean gauge reading
+1007,983,1868,CALDERA,-27.067,-70.833,3,42,not a tide gauge or deep-ocean gauge reading
+1014,983,1868,CONSTITUCION,-35.333,-72.417,4,,not a tide gauge or deep-ocean gauge reading
+1015,983,1868,COQUIMBO,-29.95,-71.3353,3,12,not a tide gauge or deep-ocean gauge reading
+1017,983,1868,CORRAL,-39.867,-73.431,5,,not a tide gauge or deep-ocean gauge reading
+1019,983,1868,IQUIQUE,-20.217,-70.156,0,30,not a tide gauge or deep-ocean gauge reading
+1024,983,1868,TALCAHUANO,-36.683,-73.1,3,30,not a tide gauge or deep-ocean gauge reading
+1026,983,1868,TOME,-36.617,-72.95,4,30,not a tide gauge or deep-ocean gauge reading
+1031,983,1868,"HILO, HAWAII, HI",19.733,-155.067,14,12,not a tide gauge or deep-ocean gauge reading
+1032,983,1868,"HONOLULU, OAHU, HI",21.3,-157.867,14,36,not a tide gauge or deep-ocean gauge reading
+1042,983,1868,HAKODATE,41.783,140.733,25,,not a tide gauge or deep-ocean gauge reading
+1044,983,1868,"FORT DENISON, SYDNEY HARBOR",-33.85,151.233,23,42,event has fewer than 4 timed gauges
+1046,983,1868,"NAHA, RYUKYU ISLANDS",26.212222,127.679167,27,,not a tide gauge or deep-ocean gauge reading
+1053,983,1868,CAPE RUNAWAY,-37.53,177.98,18,30,not a tide gauge or deep-ocean gauge reading
+1056,983,1868,KAIAPOI,-43.4,172.67,17,,not a tide gauge or deep-ocean gauge reading
+1059,983,1868,LYTTELTON,-43.606,172.722,17,30,not a tide gauge or deep-ocean gauge reading
+1068,983,1868,PIGEON BAY,-41.25,175.25,18,,not a tide gauge or deep-ocean gauge reading
+1075,983,1868,TIMARU,-44.392,171.254,18,42,not a tide gauge or deep-ocean gauge reading
+1084,983,1868,CALLAO,-12.05,-77.15,4,,not a tide gauge or deep-ocean gauge reading
+1092,983,1868,"APIA, UPOLU ISLAND",-13.83,-171.767,16,,not a tide gauge or deep-ocean gauge reading
+1136,1040,1872,"HANALEI BAY, KAUAI, HI",22.2125,-159.4982,3,58,not a tide gauge or deep-ocean gauge reading
+1137,1040,1872,"HILO, HAWAII, HI",19.733,-155.067,5,24,not a tide gauge or deep-ocean gauge reading
+1138,1040,1872,"HONOLULU, OAHU, HI",21.3067,-157.867,4,34,event has fewer than 4 timed gauges
+1154,1062,1875,"ANEITYUM, VANUATU ISLANDS",-20.2,169.82,0,15,not a tide gauge or deep-ocean gauge reading
+1169,1075,1877,"SAN FRANCISCO, CA",37.807,-122.465,13,5,event has fewer than 4 timed gauges
+1171,1075,1877,"ANCUD, ISLA DE CHILOE",-41.867,-73.8278,2,30,not a tide gauge or deep-ocean gauge reading
+1172,1075,1877,ANTOFAGASTA,-23.65,-70.404,0,6,not a tide gauge or deep-ocean gauge reading
+1173,1075,1877,ARICA,-18.467,-70.333,0,42,not a tide gauge or deep-ocean gauge reading
+1174,1075,1877,CALDERA,-27.067,-70.833,0,42,not a tide gauge or deep-ocean gauge reading
+1175,1075,1877,CALETA PABELLON DE PICA,-20.905,-70.136,0,24,not a tide gauge or deep-ocean gauge reading
+1176,1075,1877,CARRIZAL BAJO,-28.083,-71.146,2,,not a tide gauge or deep-ocean gauge reading
+1177,1075,1877,CHANABAYA,-20.89,-70.15,0,6,not a tide gauge or deep-ocean gauge reading
+1178,1075,1877,CHANARAL,-26.38,-70.67,0,54,not a tide gauge or deep-ocean gauge reading
+1179,1075,1877,COBIJA,-22.55,-70.27,0,6,not a tide gauge or deep-ocean gauge reading
+1180,1075,1877,CONSTITUCION,-35.333,-72.417,1,30,not a tide gauge or deep-ocean gauge reading
+1181,1075,1877,COQUIMBO,-29.95,-71.3353,2,,not a tide gauge or deep-ocean gauge reading
+1183,1075,1877,CORRAL BAY,-39.867,-73.431,7,30,not a tide gauge or deep-ocean gauge reading
+1186,1075,1877,HUANILLOS,-21.2003,-70.0949,0,15,not a tide gauge or deep-ocean gauge reading
+1187,1075,1877,IQUIQUE,-20.217,-70.156,0,18,not a tide gauge or deep-ocean gauge reading
+1188,1075,1877,LOTA,-37.08,-73.17,4,,not a tide gauge or deep-ocean gauge reading
+1189,1075,1877,MEJILLONES,-23.1,-70.45,0,30,not a tide gauge or deep-ocean gauge reading
+1190,1075,1877,PISAGUA,-19.6,-70.2167,2,30,not a tide gauge or deep-ocean gauge reading
+1191,1075,1877,PUNTA LOBOS,-21.02,-70.17,0,6,not a tide gauge or deep-ocean gauge reading
+1192,1075,1877,TALCAHUANO,-36.683,-73.1,3,,not a tide gauge or deep-ocean gauge reading
+1193,1075,1877,TOCOPILLA,-22.081,-70.196,0,6,not a tide gauge or deep-ocean gauge reading
+1195,1075,1877,TOME,-36.617,-72.95,3,30,not a tide gauge or deep-ocean gauge reading
+1196,1075,1877,VALPARAISO,-33.033,-71.633,2,30,not a tide gauge or deep-ocean gauge reading
+1200,1075,1877,"HILO, HAWAII, HI",19.733,-155.067,14,,not a tide gauge or deep-ocean gauge reading
+1201,1075,1877,"HONOLULU, OAHU, HI",21.3,-157.867,14,24,not a tide gauge or deep-ocean gauge reading
+1210,1075,1877,HAKODATE,41.783,140.733,25,,not a tide gauge or deep-ocean gauge reading
+1211,1075,1877,KAMAISHI,39.267,141.883,23,,not a tide gauge or deep-ocean gauge reading
+1241,1075,1877,WELLINGTON,-41.283,174.783,13,30,not a tide gauge or deep-ocean gauge reading
+1245,1075,1877,CALLAO,-12.05,-77.15,3,30,not a tide gauge or deep-ocean gauge reading
+1246,1075,1877,CASMA,-9.5,-78.3,5,,not a tide gauge or deep-ocean gauge reading
+1248,1075,1877,CHILCA,-12.53,-76.75,1,18,not a tide gauge or deep-ocean gauge reading
+1251,1075,1877,ILO,-17.639,-71.338,0,18,not a tide gauge or deep-ocean gauge reading
+1253,1075,1877,MOLLENDO,-17.017,-72,3,,not a tide gauge or deep-ocean gauge reading
+1254,1075,1877,PISCO,-13.71,-76.22,1,0,not a tide gauge or deep-ocean gauge reading
+1255,1075,1877,SALAVERRY,-8.23,-78.92,3,,not a tide gauge or deep-ocean gauge reading
+1261,1075,1877,"APIA, UPOLU ISLAND",-13.83,-171.767,15,,not a tide gauge or deep-ocean gauge reading
+1312,1142,1883,"KODIAK ISLAND, AK",57.733,-152.517,23,,catalogue marks it doubtful
+1313,1142,1883,ADEN,12.78,45.05,12,,catalogue marks it doubtful
+1314,1142,1883,COSSACK,-20.7,117.2,5,15,not a tide gauge or deep-ocean gauge reading
+1315,1142,1883,GERALDTON,-28.77,114.63,9,15,not a tide gauge or deep-ocean gauge reading
+1317,1142,1883,"SAN FRANCISCO, CA",37.807,-122.465,16,,catalogue marks it doubtful
+1320,1142,1883,"GALLE, SIR LANKDA",6.054,80.212,5,,not a tide gauge or deep-ocean gauge reading
+1324,1142,1883,"HONOLULU, OAHU, HI",21.3,-157.867,10,,catalogue marks it doubtful
+1346,1142,1883,PORT LOUIS,-20.167,57.5,6,30,not a tide gauge or deep-ocean gauge reading
+1347,1142,1883,AUCKLAND,-36.92,174.78,37,,not a tide gauge or deep-ocean gauge reading
+1363,1142,1883,MATHURIN BAY (PORT MATHURIN),-19.683,63.417,6,30,not a tide gauge or deep-ocean gauge reading
+1366,1142,1883,PORT ELIZABETH,-33.96666,25.63333,13,30,catalogue marks it doubtful
+1379,1143,1883,"KODIAK ISLAND, AK",57.733,-152.517,1,54,arrival clock and travel time disagree by more than 5 minutes
+1380,1143,1883,"PORT GRAHAM, ENGLISH HARBOR, AK",59.34,-151.9,1,3,not a tide gauge or deep-ocean gauge reading
+1385,1153,1885,"DIJIKOMURAZA, BURU I",-3.2,127.05,0,30,not a tide gauge or deep-ocean gauge reading
+1419,1202,1893,"ALEXANDROUPOLIS, SAMOTHRACE",40.8445,25.88,0,15,not a tide gauge or deep-ocean gauge reading
+1426,1208,1894,HANASAKI,43.283,145.567,,26,not a tide gauge or deep-ocean gauge reading
+1431,1208,1894,MIYAKO,39.65,141.983,,42,not a tide gauge or deep-ocean gauge reading
+1454,1234,1896,"SAN FRANCISCO, CA",37.807,-122.465,10,36,not a tide gauge or deep-ocean gauge reading
+1457,1234,1896,"HILO, HAWAII, HI",19.733,-155.067,7,54,not a tide gauge or deep-ocean gauge reading
+1458,1234,1896,"HONOLULU, OAHU, HI",21.3067,-157.867,7,36,event has fewer than 4 timed gauges
+1464,1234,1896,"KAILUA, HAWAII, HI",19.64,-156,10,,not a tide gauge or deep-ocean gauge reading
+1466,1234,1896,"KAPAA, KAUAI, HI",22.08,-159.32,7,30,not a tide gauge or deep-ocean gauge reading
+1469,1234,1896,"KILAUEA LANDING, KAUAI, HI",22.216,-159.412,7,27,not a tide gauge or deep-ocean gauge reading
+1476,1234,1896,AYUKAWA,38.3,141.5,,40,event has fewer than 4 timed gauges
+1486,1234,1896,MIYAKO,39.65,141.983,0,18,not a tide gauge or deep-ocean gauge reading
+1504,1237,1897,AYUKAWA,38.3,141.5,,15,event has fewer than 4 timed gauges
+1509,1241,1897,HIROTA,38.955,141.693,0,20,not a tide gauge or deep-ocean gauge reading
+1511,1241,1897,KAMAISHI,39.267,141.883,0,30,not a tide gauge or deep-ocean gauge reading
+1512,1241,1897,KATSUGIDA,38.48,139.52,0,40,not a tide gauge or deep-ocean gauge reading
+1513,1241,1897,KESENNUMA,38.9,141.57,0,15,not a tide gauge or deep-ocean gauge reading
+1514,1241,1897,KOJIRAHAMA,39.22,141.87,1,0,not a tide gauge or deep-ocean gauge reading
+1515,1241,1897,KUKI,40.16,141.78,0,15,not a tide gauge or deep-ocean gauge reading
+1519,1241,1897,NATSUI,,,0,5,not a tide gauge or deep-ocean gauge reading
+1520,1241,1897,NODA,40.117,141.833,0,15,not a tide gauge or deep-ocean gauge reading
+1521,1241,1897,OFUNATO,39.017,141.75,0,30,not a tide gauge or deep-ocean gauge reading
+1522,1241,1897,OHARAHAMA,38.333,141.483,0,30,not a tide gauge or deep-ocean gauge reading
+1523,1241,1897,OKACHI,38.517,141.467,0,30,not a tide gauge or deep-ocean gauge reading
+1524,1241,1897,OKKIRAI,39.13,141.82,0,30,not a tide gauge or deep-ocean gauge reading
+1525,1241,1897,OMOTO,39.89,141.96,0,40,not a tide gauge or deep-ocean gauge reading
+1526,1241,1897,ONAGAWA,38.45,141.47,0,33,not a tide gauge or deep-ocean gauge reading
+1530,1241,1897,OZUCHI,39.37,141.9,0,5,not a tide gauge or deep-ocean gauge reading
+1532,1241,1897,RYORI,39.03,141.87,0,30,not a tide gauge or deep-ocean gauge reading
+1534,1241,1897,SHIZUKAWA,38.72,141.45,0,15,not a tide gauge or deep-ocean gauge reading
+1535,1241,1897,TAKADA,37.12,138.24,0,30,not a tide gauge or deep-ocean gauge reading
+1536,1241,1897,TANEICHI,40.4,141.733,0,6,not a tide gauge or deep-ocean gauge reading
+1538,1241,1897,UNOSUMAI (KAMAISHI),39.267,141.883,0,30,not a tide gauge or deep-ocean gauge reading
+1539,1241,1897,YOSHIHAMA,39.15,141.833,0,10,not a tide gauge or deep-ocean gauge reading
+1546,1249,1898,AYUKAWA,38.3,141.5,0,50,event has fewer than 4 timed gauges
+1560,1266,1899,AMAHAI,-3.333,128.917,0,10,not a tide gauge or deep-ocean gauge reading
+1566,1266,1899,MAKARIKI,-3.2833,128.9333,0,10,not a tide gauge or deep-ocean gauge reading
+1582,1280,1901,"HONOLULU, OAHU, HI",21.3067,-157.867,9,,event has fewer than 4 timed gauges
+1588,1280,1901,"KAILUA-KONA, HAWAII, HI",19.63,-155.99,8,30,not a tide gauge or deep-ocean gauge reading
+1593,1281,1901,AYUKAWA,38.3,141.5,0,27,event has fewer than 4 timed gauges
+1624,1331,1906,GUAPI,2.56667,-77.88333,0,42,not a tide gauge or deep-ocean gauge reading
+1625,1331,1906,TUMACO,1.833,-78.733,0,30,not a tide gauge or deep-ocean gauge reading
+1635,1333,1906,"SAN FRANCISCO, CA",37.807,-122.465,0,9,event has fewer than 4 timed gauges
+1652,1339,1906,PENCO,-36.733,-72.983,0,15,not a tide gauge or deep-ocean gauge reading
+1659,1339,1906,"HILO, HAWAII, HI",19.733,-155.067,16,42,not a tide gauge or deep-ocean gauge reading
+1667,1339,1906,AYUKAWA,38.3,141.5,24,,"minutes blank, only the hour is known"
+1670,1339,1906,MISAKI,35.66,139.55,24,,"minutes blank, only the hour is known"
+1675,1340,1906,FINSCHHAFEN,-6.598,147.857,0,15,not a tide gauge or deep-ocean gauge reading
+1681,1344,1906,BUNA BAY,-8.667,148.4,1,25,not a tide gauge or deep-ocean gauge reading
+1682,1344,1906,FINSCHHAFEN,-6.598,147.857,2,,not a tide gauge or deep-ocean gauge reading
+1724,1412,1914,KAGOSHIMA,31.583,130.567,1,30,not a tide gauge or deep-ocean gauge reading
+1759,1456,1918,HOSOSHIMA,32.433,131.667,4,6,event has fewer than 4 timed gauges
+1760,1456,1918,KUSHIMOTO,33.467,135.783,4,12,event has fewer than 4 timed gauges
+1763,1456,1918,"PALELEH, SULAWESI ISLAND",1.0481,121.9514,8,52,not a tide gauge or deep-ocean gauge reading
+1768,1457,1918,ABURATSUBO,35.167,139.617,1,24,not a tide gauge or deep-ocean gauge reading
+1782,1457,1918,"APIA, UPOLU ISLAND",-13.83,-171.767,9,42,not a tide gauge or deep-ocean gauge reading
+1785,1457,1918,"MAERO, ITURUP I, KURILSKIYE",,,0,30,not a tide gauge or deep-ocean gauge reading
+1787,1457,1918,"OPASNAIA BAY, URUP I,  KURILSKIYE",45.91486,150.135,0,30,not a tide gauge or deep-ocean gauge reading
+1794,1458,1918,BAHIA DE BOQUERON,18.463,-66.084,1,0,not a tide gauge or deep-ocean gauge reading
+1799,1458,1918,MAYAGUEZ,18.201066,-67.153,0,24,not a tide gauge or deep-ocean gauge reading
+1811,1460,1918,"SAN FRANCISCO, CA",37.807,-122.465,9,37,event has fewer than 4 timed gauges
+1819,1461,1918,"SAN FRANCISCO, CA",37.807,-122.465,13,12,event has fewer than 4 timed gauges
+1832,1472,1919,HA'APAI,-19.78,-174.34,0,36,not a tide gauge or deep-ocean gauge reading
+1856,1505,1922,CALDERA,-27.067,-70.833,0,30,not a tide gauge or deep-ocean gauge reading
+1857,1505,1922,CHANARAL,-26.38,-70.67,1,0,not a tide gauge or deep-ocean gauge reading
+1858,1505,1922,COQUIMBO,-29.95,-71.3353,0,30,not a tide gauge or deep-ocean gauge reading
+1878,1505,1922,"APIA, UPOLU ISLAND",-13.83,-171.767,14,6,not a tide gauge or deep-ocean gauge reading
+1890,1507,1923,"SAN FRANCISCO, CA",37.807,-122.465,0,26,not a tide gauge or deep-ocean gauge reading
+1895,1508,1923,"HALEIWA, OAHU, HI",21.593,-158.1055,6,,"minutes blank, only the hour is known"
+1896,1508,1923,"HILO, HAWAII, HI",19.733,-155.067,6,30,not a tide gauge or deep-ocean gauge reading
+1897,1508,1923,"HONOLULU, OAHU, HI",21.3067,-157.867,6,,"minutes blank, only the hour is known"
+1938,1521,1923,AYUKAWA,38.3,141.5,1,6,event has fewer than 4 timed gauges
+1949,1526,1923,CHIBA PREFECTURE,35.71,140.16,0,27,not a tide gauge or deep-ocean gauge reading
+1965,1526,1923,ISHINOMAKI,38.417,141.267,1,30,not a tide gauge or deep-ocean gauge reading
+1983,1526,1923,KOKE,,,3,48,not a tide gauge or deep-ocean gauge reading
+1995,1526,1923,MITAKA,35.66,139.55,1,30,not a tide gauge or deep-ocean gauge reading
+2008,1526,1923,SHIMIZU,35.02,138.48,0,18,not a tide gauge or deep-ocean gauge reading
+2082,1576,1927,MIZU,,,3,30,not a tide gauge or deep-ocean gauge reading
+2096,1578,1927,MIYAKO,39.65,141.983,0,40,arrival clock and travel time disagree by more than 5 minutes
+2105,1585,1927,"LA JOLLA, CA",32.867,-117.257,1,19,event has fewer than 4 timed gauges
+2108,1585,1927,"SAN FRANCISCO, CA",37.807,-122.465,1,9,event has fewer than 4 timed gauges
+2110,1585,1927,"HILO, HAWAII, HI",19.7303,-155.0553,5,6,event has fewer than 4 timed gauges
+2116,1589,1927,"HILO, HAWAII, HI",19.7303,-155.0553,7,48,event has fewer than 4 timed gauges
+2117,1589,1927,"HONOLULU, OAHU, HI",21.3067,-157.867,7,42,event has fewer than 4 timed gauges
+2134,1605,1928,"HILO, HAWAII, HI",19.7303,-155.0553,8,24,arrival clock and travel time disagree by more than 5 minutes
+2154,1622,1929,"BURIN, NEWFOUNDLAND",47.05,-55.183,2,33,not a tide gauge or deep-ocean gauge reading
+2206,1645,1931,"HILO, HAWAII, HI",19.7303,-155.0553,8,18,event has fewer than 4 timed gauges
+2207,1645,1931,"HONOLULU, OAHU, HI",21.3067,-157.867,7,30,event has fewer than 4 timed gauges
+2222,1649,1932,"LONG BEACH, CA",33.75,-118.22,3,36,event has fewer than 4 timed gauges
+2227,1649,1932,"HILO, HAWAII, HI",19.7303,-155.0553,6,54,event has fewer than 4 timed gauges
+2228,1649,1932,"HONOLULU, OAHU, HI",21.3067,-157.867,7,42,event has fewer than 4 timed gauges
+2237,1652,1932,CUYUTLAN,18.917,-104.067,0,5,not a tide gauge or deep-ocean gauge reading
+2241,1661,1933,SYDNEY,-33.85,151.233,54,,"minutes blank, only the hour is known"
+2248,1661,1933,IQUIQUE,-20.217,-70.156,22,,"minutes blank, only the hour is known"
+2256,1661,1933,MIDWAY ISLANDS,28.215,-177.361,4,30,not a tide gauge or deep-ocean gauge reading
+2262,1661,1933,HACHINOHE,40.533,141.533,0,36,not a tide gauge or deep-ocean gauge reading
+2268,1661,1933,HOSOSHIMA,32.433,131.667,2,24,not a tide gauge or deep-ocean gauge reading
+2333,1694,1936,"LITUYA BAY, AK",58.64,-137.57,0,20,not a tide gauge or deep-ocean gauge reading
+2337,1695,1936,IWAIMACHI,,,1,3,no gauge position
+2427,1728,1938,HAKODATE,41.7187,140.7247,3,,"minutes blank, only the hour is known"
+2476,1741,1940,SHOSAMBETSU,44.5336,141.7697,1,10,not a tide gauge or deep-ocean gauge reading
+2488,1741,1940,TETYUKHE,44.364,135.818,0,34,not a tide gauge or deep-ocean gauge reading
+2491,1744,1941,"RABAUL, NEW BRITAIN",-4.22,152.18,0,2,event has fewer than 4 timed gauges
+2503,1748,1941,PUNTARENAS,9.967,-84.833,0,58,arrival clock and travel time disagree by more than 5 minutes
+2505,1751,1942,CALLAO LA PUNTA,-12.069,-77.1668,1,39,arrival clock and travel time disagree by more than 5 minutes
+2507,1751,1942,MATARANI,-17.0009,-72.1088,0,39,arrival clock and travel time disagree by more than 5 minutes
+2515,1752,1943,VALPARAISO,-33.02767128,-71.62787275,0,22,event has fewer than 4 timed gauges
+2516,1752,1943,"HONOLULU, OAHU, HI",21.3067,-157.867,15,30,event has fewer than 4 timed gauges
+2576,1756,1944,MATSUZAKI CITY,34.733,138.75,0,10,not a tide gauge or deep-ocean gauge reading
+2612,1756,1944,SHIMIZU,35.02,138.483,0,20,not a tide gauge or deep-ocean gauge reading
+2653,1762,1946,"UNALASKA, DUTCH HARBOR, AK",53.898,-166.515,3,1,not a tide gauge or deep-ocean gauge reading
+2655,1762,1946,"UNIMAK ISLAND, AK",54.77,-164.18,0,48,not a tide gauge or deep-ocean gauge reading
+2661,1762,1946,"BOLINAS, CA",37.9,-122.68,6,21,not a tide gauge or deep-ocean gauge reading
+2666,1762,1946,"DRAKES BAY, CA",38,-122.92,6,31,not a tide gauge or deep-ocean gauge reading
+2668,1762,1946,"HALF MOON BAY, CA",37.5017,-122.4866,6,16,not a tide gauge or deep-ocean gauge reading
+2670,1762,1946,"LONG BEACH, CA",33.75,-118.22,6,12,not a tide gauge or deep-ocean gauge reading
+2671,1762,1946,"LOS ANGELES, CA",33.717,-118.267,6,41,not a tide gauge or deep-ocean gauge reading
+2672,1762,1946,"MONTEREY, CA",36.605,-121.888,6,42,not a tide gauge or deep-ocean gauge reading
+2673,1762,1946,"MORRO BAY, CA",35.3377523,-120.8512,8,1,not a tide gauge or deep-ocean gauge reading
+2674,1762,1946,"MUIR BEACH, CA",37.86,-122.58,7,16,not a tide gauge or deep-ocean gauge reading
+2677,1762,1946,"NOYO, CA",39.43,-123.8,5,31,not a tide gauge or deep-ocean gauge reading
+2689,1762,1946,"SANTA CRUZ, CA",36.97,-122.02,5,46,not a tide gauge or deep-ocean gauge reading
+2706,1762,1946,"HILO, HAWAII, HI",19.733,-155.067,4,55,not a tide gauge or deep-ocean gauge reading
+2773,1762,1946,"WAIMEA BAY, KAUAI, HI",21.63,-158.07,3,56,not a tide gauge or deep-ocean gauge reading
+2786,1762,1946,"CHARLESTON (COOS BAY), OR",43.352,-124.192,5,51,not a tide gauge or deep-ocean gauge reading
+2788,1762,1946,"NEWPORT, OR",44.65,-124.06,5,31,not a tide gauge or deep-ocean gauge reading
+2813,1770,1946,"CRESCENT CITY, CA",41.7456,-124.184,13,,"minutes blank, only the hour is known"
+3034,1784,1948,"HONOLULU, OAHU, HI",21.3067,-157.867,6,36,event has fewer than 4 timed gauges
+3044,1795,1949,"HILO, HAWAII, HI",19.7303,-155.0553,5,18,event has fewer than 4 timed gauges
+3051,1799,1949,"RABAUL, NEW BRITAIN",-4.22,152.18,0,36,event has fewer than 4 timed gauges
+3092,1810,1950,SAN JOSE,13.917,-90.833,2,12,event has fewer than 4 timed gauges
+3093,1810,1950,"HILO, HAWAII, HI",19.7303,-155.0553,9,18,event has fewer than 4 timed gauges
+3098,1813,1950,ACAPULCO,16.8379333,-99.903,0,18,event has fewer than 4 timed gauges
+3138,1817,1952,CAPE ERIMO,41.95,143.25,0,12,not a tide gauge or deep-ocean gauge reading
+3140,1817,1952,CHIKAURA,43.05,145.08,0,37,not a tide gauge or deep-ocean gauge reading
+3149,1817,1952,HAMANAKA,43.14,145.1,0,47,not a tide gauge or deep-ocean gauge reading
+3150,1817,1952,HANABUCHI,38.3,141.1,1,42,not a tide gauge or deep-ocean gauge reading
+3156,1817,1952,HIGASHIUTABETSU,41.983,143.167,0,37,not a tide gauge or deep-ocean gauge reading
+3163,1817,1952,HOSHITORI,,,0,37,not a tide gauge or deep-ocean gauge reading
+3164,1817,1952,IKANDAI,,,1,7,not a tide gauge or deep-ocean gauge reading
+3166,1817,1952,ISATOMAE,38.72,141.52,0,47,not a tide gauge or deep-ocean gauge reading
+3167,1817,1952,ISHIHAMA,38.33,141.1,0,52,not a tide gauge or deep-ocean gauge reading
+3170,1817,1952,JYUSANHAMA,,,0,22,no gauge position
+3171,1817,1952,KAMAISHI,39.267,141.883,0,47,not a tide gauge or deep-ocean gauge reading
+3172,1817,1952,KANAHAMA,38.72,141.52,1,7,not a tide gauge or deep-ocean gauge reading
+3176,1817,1952,KIRIKIRI,,,0,47,not a tide gauge or deep-ocean gauge reading
+3179,1817,1952,KOFUNATO,40.45,141.683,0,47,not a tide gauge or deep-ocean gauge reading
+3184,1817,1952,KURAUCHI,38.75,141.52,0,30,not a tide gauge or deep-ocean gauge reading
+3187,1817,1952,KUZI,38.48,140.62,0,57,not a tide gauge or deep-ocean gauge reading
+3200,1817,1952,NAGAFUSA,,,1,7,not a tide gauge or deep-ocean gauge reading
+3204,1817,1952,OFUNATO,39.017,141.75,0,52,not a tide gauge or deep-ocean gauge reading
+3211,1817,1952,OSAWA,35.25,139.87,1,7,not a tide gauge or deep-ocean gauge reading
+3216,1817,1952,OZUCHI,39.37,141.9,0,42,not a tide gauge or deep-ocean gauge reading
+3218,1817,1952,RIKUCHU (S.),39.3,141.88,1,48,not a tide gauge or deep-ocean gauge reading
+3220,1817,1952,RYORI,39.03,141.87,0,57,not a tide gauge or deep-ocean gauge reading
+3222,1817,1952,SAKKOTSU,,,1,15,not a tide gauge or deep-ocean gauge reading
+3224,1817,1952,SAME,36.9,140.82,0,57,not a tide gauge or deep-ocean gauge reading
+3226,1817,1952,SANBONIWA,,,0,30,not a tide gauge or deep-ocean gauge reading
+3229,1817,1952,SENHOSHI,45.12,141.22,0,25,not a tide gauge or deep-ocean gauge reading
+3232,1817,1952,SHIOGAMA,38.32,141,1,47,not a tide gauge or deep-ocean gauge reading
+3235,1817,1952,SHIZUKAWA,38.72,141.45,1,2,not a tide gauge or deep-ocean gauge reading
+3236,1817,1952,SHIZUNAI,42.333,142.367,2,27,not a tide gauge or deep-ocean gauge reading
+3243,1817,1952,TARO,39.76,141.97,0,37,not a tide gauge or deep-ocean gauge reading
+3248,1817,1952,TOMATA,,,0,30,not a tide gauge or deep-ocean gauge reading
+3252,1817,1952,URAKAWA,42.167,142.767,0,37,not a tide gauge or deep-ocean gauge reading
+3254,1817,1952,UTATSUYU,38.72,142.52,0,30,not a tide gauge or deep-ocean gauge reading
+3260,1817,1952,YANKEBETSU,41.95,143.22,0,20,not a tide gauge or deep-ocean gauge reading
+3274,1820,1952,ANGAUR ISLAND,6.9,134.13,1,6,event has fewer than 4 timed gauges
+3277,1820,1952,"YAP ISLAND, CAROLINE ISLANDS",9.517,138.133,1,48,event has fewer than 4 timed gauges
+3280,1822,1952,PUNTARENAS,9.967,-84.833,0,12,event has fewer than 4 timed gauges
+3299,1829,1952,"CRESCENT CITY, CA",41.7456,-124.184,7,54,arrival clock and travel time disagree by more than 5 minutes
+3308,1829,1952,"SANTA MONICA, CA",34.008,-118.5,9,26,arrival clock and travel time disagree by more than 5 minutes
+3329,1829,1952,"KAHULUI, MAUI, HI",20.898,-156.472,6,24,not a tide gauge or deep-ocean gauge reading
+3334,1829,1952,"PEARL HARBOR, OAHU, HI",21.383,-157.965,6,24,not a tide gauge or deep-ocean gauge reading
+3349,1829,1952,"AVACHINSKAIA BAY, KAMCHATKA",52.97,158.5,0,30,not a tide gauge or deep-ocean gauge reading
+3356,1829,1952,"SHIPUNSKY, KAMCHATKA",53.1,160.03,,15,not a tide gauge or deep-ocean gauge reading
+3376,1829,1952,"KANTON ISLAND, PHOENIX ISLANDS",-2.817,-171.717,8,,"minutes blank, only the hour is known"
+3381,1829,1952,CALLAO,-12.05,-77.15,18,48,not a tide gauge or deep-ocean gauge reading
+3399,1829,1952,"BAIKOVO, SHUMSHU ISLAND, KURILSKIYE",50.72,156.195,0,30,not a tide gauge or deep-ocean gauge reading
+3414,1840,1953,"RUKUA, MBENGGA ISLAND (BEQA ISLAND)",-18.39,178.1,,15,not a tide gauge or deep-ocean gauge reading
+3417,1840,1953,"HONOLULU, OAHU, HI",21.3067,-157.867,7,18,event has fewer than 4 timed gauges
+3428,1841,1953,CHOSHI,35.75,140.867,0,38,not a tide gauge or deep-ocean gauge reading
+3430,1841,1953,HAMAMATSU,34.710833,137.726111,0,44,arrival clock and travel time disagree by more than 5 minutes
+3437,1841,1953,MERA,34.92,139.826,0,22,not a tide gauge or deep-ocean gauge reading
+3448,1842,1953,LA LIBERTAD,-2.2177,-80.9064,0,6,event has fewer than 4 timed gauges
+3475,1856,1956,"ATTU, MASSACRE BAY, AK",52.83,173.2,1,48,not a tide gauge or deep-ocean gauge reading
+3476,1856,1956,"ADAK, SWEEPER COVE, AK",51.863,-176.632,2,6,not a tide gauge or deep-ocean gauge reading
+3478,1856,1956,"HILO, HAWAII, HI",19.733,-155.067,6,12,not a tide gauge or deep-ocean gauge reading
+3479,1856,1956,"HONOLULU, OAHU, HI",21.3,-157.867,6,1,not a tide gauge or deep-ocean gauge reading
+3480,1856,1956,JOHNSTON ISLAND,16.75,-169.517,7,12,not a tide gauge or deep-ocean gauge reading
+3482,1856,1956,MIDWAY ISLANDS,28.215,-177.361,2,6,not a tide gauge or deep-ocean gauge reading
+3485,1856,1956,WAKE ISLAND,19.29,166.6183,4,18,not a tide gauge or deep-ocean gauge reading
+3582,1867,1957,PUNTARENAS,9.967,-84.833,14,30,arrival clock and travel time disagree by more than 5 minutes
+3619,1867,1957,"N OAHU ISLAND, HI",21.59,-158.11,4,30,not a tide gauge or deep-ocean gauge reading
+3687,1870,1957,ACAPULCO,16.8379333,-99.903,0,13,event has fewer than 4 timed gauges
+3688,1870,1957,SALINA CRUZ,16.1684,-95.1968,2,7,event has fewer than 4 timed gauges
+3702,1880,1958,"SITKA, AK",57.052,-135.342,1,6,event has fewer than 4 timed gauges
+3705,1880,1958,"HILO, HAWAII, HI",19.7303,-155.0553,6,42,event has fewer than 4 timed gauges
+3709,1883,1958,MIDWAY ISLANDS,28.215,-177.361,15,36,event unsure or has no recorded source
+3716,1884,1958,"MOKUOLOE-COCONUT IS, OAHU",21.433,-157.79,7,,"minutes blank, only the hour is known"
+3745,1884,1958,"KWAJALEIN, MARSHALL ISLANDS",8.733,167.733,6,,"minutes blank, only the hour is known"
+3747,1884,1958,TALARA,-4.583,-81.283,19,24,not a tide gauge or deep-ocean gauge reading
+3752,1885,1958,"ATTU, MASSACRE BAY, AK",52.83,173.2,2,36,event unsure or has no recorded source
+3855,1902,1960,"NOYO HARBOR, CA",39.43,-123.8,20,0,not a tide gauge or deep-ocean gauge reading
+3897,1902,1960,PUNTA ARENAS,-53.17,-70.93,4,4,more than 60 km from open sea on the depth grid
+3922,1902,1960,"HILO, HAWAII, HI",19.733,-155.067,14,47,not a tide gauge or deep-ocean gauge reading
+4043,1902,1960,LYTTELTON,-43.6,172.72,13,1,not a tide gauge or deep-ocean gauge reading
+4065,1902,1960,"NEWPORT, OR",44.65,-124.06,17,14,not a tide gauge or deep-ocean gauge reading
+4067,1902,1960,"SEASIDE, OR",45.98,-123.92,20,0,not a tide gauge or deep-ocean gauge reading
+4070,1902,1960,"APIA, UPOLU ISLAND",-13.83,-171.767,12,18,not a tide gauge or deep-ocean gauge reading
+4107,1905,1960,KUJI,40.1878,141.7689,0,22,event has fewer than 4 timed gauges
+4109,1907,1960,"HILO, HAWAII, HI",19.7303,-155.0553,12,,"minutes blank, only the hour is known"
+4139,1914,1961,HEBIZAKI,,,0,49,no gauge position
+4140,1914,1961,HOSOGI,,,0,47,no gauge position
+4146,1914,1961,MISYO,,,0,57,no gauge position
+4148,1914,1961,NAMIMI,,,0,19,no gauge position
+4152,1914,1961,SUZUREISHI,,,0,19,no gauge position
+4170,1921,1961,FORARI,-17.667,168.517,0,10,event has fewer than 4 timed gauges
+4171,1921,1961,"PORT VILA, EFATE ISLAND",-17.7553,168.3077,0,10,event has fewer than 4 timed gauges
+4189,1928,1962,SAN CRISTOBAL ISLAND,-0.9,-89.616,2,42,event has fewer than 4 timed gauges
+4190,1928,1962,PUERTO ARMUELLES,8.267,-82.867,2,42,event has fewer than 4 timed gauges
+4205,1931,1962,ACAPULCO,16.8379333,-99.903,0,9,event has fewer than 4 timed gauges
+4257,1947,1963,"CHRISTMAS ISLAND, LINE ISLANDS",1.984,-157.473,8,54,not a tide gauge or deep-ocean gauge reading
+4278,1948,1963,TAHITI,-17.67,-149.5,12,,not a tide gauge or deep-ocean gauge reading
+4287,1954,1964,"CAPE ST. ELIAS, AK",59.8,-144.6,0,42,not a tide gauge or deep-ocean gauge reading
+4288,1954,1964,"CAPE YAKATAGA, AK",60.07,-142.43,0,42,not a tide gauge or deep-ocean gauge reading
+4289,1954,1964,"CHENEGA, AK",60.13,-148.15,0,1,not a tide gauge or deep-ocean gauge reading
+4291,1954,1964,"CORDOVA, AK",60.48,-145.87,0,5,not a tide gauge or deep-ocean gauge reading
+4295,1954,1964,"HOMER, AK",59.63,-151.53,0,3,not a tide gauge or deep-ocean gauge reading
+4298,1954,1964,"KAGUYAK, AK",56.83,-153.83,0,20,not a tide gauge or deep-ocean gauge reading
+4303,1954,1964,"KODIAK, AK",57.75,-152.483,0,48,not a tide gauge or deep-ocean gauge reading
+4307,1954,1964,"OLD HARBOR, KODIAK, AK",57.201,-153.305,0,48,not a tide gauge or deep-ocean gauge reading
+4318,1954,1964,"SHELIKOF STRAIT, AK",58,-154,1,30,not a tide gauge or deep-ocean gauge reading
+4329,1954,1964,"KODIAK ISLAND, WOMENS BAY, AK",57.717,-152.517,0,48,not a tide gauge or deep-ocean gauge reading
+4345,1954,1964,"CRESCENT CITY, CA",41.7456,-124.184,4,3,not a tide gauge or deep-ocean gauge reading
+4354,1954,1964,"SANTA CRUZ, CA",36.97,-122.02,5,48,not a tide gauge or deep-ocean gauge reading
+4393,1954,1964,"PORT ALBERNI, BRITISH COLUMBIA",49.233,-124.817,4,34,not a tide gauge or deep-ocean gauge reading
+4484,1954,1964,YOKOSUKA,35.3,139.65,8,0,arrival clock and travel time disagree by more than 5 minutes
+4511,1954,1964,"BANDON, OR",43.119,-124.408,4,4,not a tide gauge or deep-ocean gauge reading
+4512,1954,1964,"BROOKINGS (CHETCO RIVER), OR",42.05,-124.28,4,16,not a tide gauge or deep-ocean gauge reading
+4514,1954,1964,"COOS BAY, OR",43.39,-124.29,4,4,not a tide gauge or deep-ocean gauge reading
+4518,1954,1964,"POINT ADAMS, OR",46.212,-123.971,4,19,not a tide gauge or deep-ocean gauge reading
+4521,1954,1964,"TILLAMOOK BAY, OR",45.46,-123.84,4,9,not a tide gauge or deep-ocean gauge reading
+4523,1954,1964,"UMPQUA RIVER, OR",43.69,-124.21,4,9,not a tide gauge or deep-ocean gauge reading
+4537,1954,1964,"CANNON BEACH, OR",45.892,-123.964,3,58,not a tide gauge or deep-ocean gauge reading
+4538,1954,1964,"COPALIS, WA",47.1,-124,3,54,not a tide gauge or deep-ocean gauge reading
+4549,1954,1964,"ROGUE RIVER, OR",42.423,-124.429,4,7,not a tide gauge or deep-ocean gauge reading
+4561,1954,1964,"ILWACO, WA",46.3,-124.03,3,59,not a tide gauge or deep-ocean gauge reading
+4564,1954,1964,"LA PUSH, WA",47.909,-124.637,3,49,not a tide gauge or deep-ocean gauge reading
+4616,1959,1964,NAKANAI,,,3,12,not a tide gauge or deep-ocean gauge reading
+4619,1959,1964,NEYA,,,0,11,no gauge position
+4621,1959,1964,NIIGATA,37.917,139.05,0,17,not a tide gauge or deep-ocean gauge reading
+4627,1959,1964,POS'ET,,,2,9,no gauge position
+4634,1959,1964,SHIIDOMARI,,,0,30,no gauge position
+4636,1959,1964,SHIOYA,38.15,139.417,0,15,not a tide gauge or deep-ocean gauge reading
+4638,1959,1964,"SHONAMI, IWAFUNE",38.183,139.433,0,15,not a tide gauge or deep-ocean gauge reading
+4648,1959,1964,USETSU,,,0,48,no gauge position
+4651,1959,1964,WAKI,,,0,0,no gauge position
+4654,1959,1964,ULSAN,35.58,129.37,3,,not a tide gauge or deep-ocean gauge reading
+4674,1964,1965,"UNALASKA, DUTCH HARBOR, AK",53.883,-166.533,2,0,not a tide gauge or deep-ocean gauge reading
+4742,1967,1965,"HILO, HAWAII, HI",19.7303,-155.0553,5,24,event has fewer than 4 timed gauges
+4856,1998,1968,HOSOSHIMA,32.433,131.667,0,17,not a tide gauge or deep-ocean gauge reading
+4944,2000,1968,HIROO,42.284,143.319,0,42,not a tide gauge or deep-ocean gauge reading
+4974,2000,1968,MORI,42.11,140.59,0,56,not a tide gauge or deep-ocean gauge reading
+4978,2000,1968,"NAGASAKI, OFUNATO BAY",39.0167,141.75,0,36,not a tide gauge or deep-ocean gauge reading
+5028,2000,1968,YAMASEDOMARI,42.2,139.54,0,26,not a tide gauge or deep-ocean gauge reading
+5237,2034,1971,"RABAUL, NEW BRITAIN",-4.22,152.18,0,30,not a tide gauge or deep-ocean gauge reading
+5265,2035,1971,"RABAUL, NEW BRITAIN",-4.2,152.165,0,28,not a tide gauge or deep-ocean gauge reading
+5294,2042,1971,"CONSTANTINE HARBOR, AMCHITKA, AK",51.403,179.297,0,12,event unsure or has no recorded source
+5295,2042,1971,"SQUARE BAY, AMCHITKA ISLAND, AK",51.452,179.198,0,10,event unsure or has no recorded source
+5354,2058,1973,ACAPULCO,16.8379333,-99.903,0,45,event has fewer than 4 timed gauges
+5356,2058,1973,MANZANILLO,19.05,-104.333,0,19,event has fewer than 4 timed gauges
+5418,2068,1974,HIROO,42.284,143.319,21,4,event has fewer than 4 timed gauges
+5468,2079,1975,LEGASPI,13.15,123.75,,35,event has fewer than 4 timed gauges
+5560,2086,1976,PAGADIAN CITY,7.83,123.5,0,18,not a tide gauge or deep-ocean gauge reading
+5562,2088,1977,"PAGO PAGO, AMERICAN SAMOA",-14.2766,-170.689,0,30,event has fewer than 4 timed gauges
+5563,2088,1977,"APIA, UPOLU ISLAND",-13.8268,-171.7613,0,39,event has fewer than 4 timed gauges
+5571,2090,1977,BRISBANE,-27.36666,153.16666,8,26,event has fewer than 4 timed gauges
+5572,2090,1977,CAIRNS,-16.91666,145.78333,6,25,event has fewer than 4 timed gauges
+5573,2090,1977,"TOWNSVILLE, QUEENSLAND",-19.25,146.83333,6,21,event has fewer than 4 timed gauges
+5594,2092,1977,BROOME,-18,122.2166,3,31,event has fewer than 4 timed gauges
+5597,2092,1977,DAMPIER TUG JETTY,-20.663888,116.684166,3,22,event has fewer than 4 timed gauges
+5598,2092,1977,LEGENDRE ISLAND,-20.353227,116.8346166,2,51,event has fewer than 4 timed gauges
+5603,2095,1977,"PAGO PAGO, AMERICAN SAMOA",-14.2766,-170.689,0,54,event unsure or has no recorded source
+5604,2095,1977,"SUVA, KING'S WHARF",-18.1342,178.4236,2,13,event unsure or has no recorded source
+5653,2105,1978,MATSUKAWAURA,37.82,140.98,0,40,not a tide gauge or deep-ocean gauge reading
+5659,2105,1978,OOARAI-MERA,34.93,139.83,1,0,event has fewer than 4 timed gauges
+5680,2112,1979,ACAPULCO,16.8379333,-99.903,0,16,event has fewer than 4 timed gauges
+5681,2112,1979,MANZANILLO,19.05,-104.333,0,41,event has fewer than 4 timed gauges
+5765,2135,1982,HIROO,42.284,143.319,1,2,event has fewer than 4 timed gauges
+5832,2158,1985,GUAYAQUIL,-2.1833,-79.8833,1,58,more than 60 km from open sea on the depth grid
+5843,2158,1985,NEMUROKO,43.35,145.583,22,59,not a tide gauge or deep-ocean gauge reading
+5856,2162,1985,ACAPULCO,16.8379333,-99.903,0,23,event has fewer than 4 timed gauges
+5870,2163,1985,ACAPULCO,16.8379333,-99.903,0,19,event has fewer than 4 timed gauges
+5923,2169,1987,CALDERA,-27.067,-70.833,0,25,event has fewer than 4 timed gauges
+5927,2174,1987,"PAGO PAGO, AMERICAN SAMOA",-14.2766,-170.689,0,51,event has fewer than 4 timed gauges
+5933,2179,1987,"SITKA, AK",57.052,-135.342,0,59,event has fewer than 4 timed gauges
+5934,2179,1987,"YAKUTAT, AK",59.55,-139.733,0,53,event has fewer than 4 timed gauges
+5935,2179,1987,"SAN FRANCISCO, CA",37.807,-122.465,4,50,event has fewer than 4 timed gauges
+5939,2180,1988,CALDERA,-27.0644,-70.8247,0,59,event has fewer than 4 timed gauges
+5941,2181,1988,"SITKA, AK",57.052,-135.342,1,10,event has fewer than 4 timed gauges
+5942,2181,1988,"YAKUTAT, AK",59.55,-139.733,1,10,event has fewer than 4 timed gauges
+5956,2188,1989,"MONTEREY, CA",36.605,-121.888,0,21,event has fewer than 4 timed gauges
+5984,2202,1991,ISLA DE CARENERO,9.34,-82.23,,15,not a tide gauge or deep-ocean gauge reading
+5988,2202,1991,BOCAS DEL TORO,9.34,-82.25,,10,not a tide gauge or deep-ocean gauge reading
+6015,2213,1992,"HILO, HAWAII, HI",19.7303,-155.0553,10,0,event has fewer than 4 timed gauges
+6063,2218,1993,MIDWAY ISLANDS,28.215,-177.361,4,34,event has fewer than 4 timed gauges
+6422,2260,1996,NEMUROKO,43.35,145.583,16,5,not a tide gauge or deep-ocean gauge reading
+6548,2281,1998,KATSURA,37,141,15,4,not a tide gauge or deep-ocean gauge reading
+6575,2339,1999,"SUVA, KING'S WHARF",-18.1342,178.4236,2,,event has fewer than 4 timed gauges
+6576,2339,1999,"BAIE MARTELLI, PENTECOST ISLAND",-16,168.23,0,10,not a tide gauge or deep-ocean gauge reading
+6593,2339,1999,"PORT VILA, EFATE ISLAND",-17.7553,168.3077,0,25,event has fewer than 4 timed gauges
+6769,2397,2002,"PORT VILA, EFATE ISLAND",-17.7553,168.3077,0,15,event has fewer than 4 timed gauges
+6782,2953,2003,JACKSON BAY,-43.9733,168.6161,2,0,event has fewer than 4 timed gauges
+6811,1761,1945,"VICTORIA, MAHE ISLAND",-4.62,55.45,7,48,event has fewer than 4 timed gauges
+6884,2439,2004,"ADAK, SWEEPER COVE, AK",51.863,-176.632,35,25,arrival clock and travel time disagree by more than 5 minutes
+6892,2439,2004,"PORT SAN LUIS, CA",35.17666,-120.755,26,17,arrival clock and travel time disagree by more than 5 minutes
+6923,2439,2004,"VICTORIA, BRITISH COLUMBIA",48.425,-123.372,35,15,arrival clock and travel time disagree by more than 5 minutes
+6983,1458,1918,"ATLANTIC CITY, NJ",39.355,-74.4183,4,46,event has fewer than 4 timed gauges
+7121,2439,2004,GISBORNE,-38.6754,178.023,18,2,arrival clock and travel time disagree by more than 5 minutes
+7125,2439,2004,WHANGAREI,-35.973,174.46,24,46,arrival clock and travel time disagree by more than 5 minutes
+7131,2439,2004,TARANAKI,-38.97,174.46,20,53,arrival clock and travel time disagree by more than 5 minutes
+7133,2439,2004,KAIPARA,-36.362,174.182,22,31,second reading at the same spot
+7426,1954,1964,"CRAB BAY, EVANS IS, AK",60.063,-148.008,0,2,not a tide gauge or deep-ocean gauge reading
+7428,2547,2005,"CRESCENT CITY, CA",41.7456,-124.184,0,45,event has fewer than 4 timed gauges
+7431,2547,2005,"TOFINO (CLAYOQUOT),BRITISH COLUMBIA",49.153,-125.913,2,0,event has fewer than 4 timed gauges
+7432,2547,2005,"BAMFIELD, BRITISH COLUMBIA",48.837,-125.137,2,5,event has fewer than 4 timed gauges
+7480,2097,1978,"MALOKURIL'SKAYA BAY, SHIKOTAN",43.867,146.817,0,37,event has fewer than 4 timed gauges
+7481,2569,1978,"BUREVESTNIK, ITURUP I., KURILSKIYE",44.93,147.625,0,44,event has fewer than 4 timed gauges
+7482,2569,1978,"YUZHNO-KURIL'SK, KUNASHIR ISLAND",44.03,145.86,1,27,event has fewer than 4 timed gauges
+7557,2147,1983,"UST'KAMCHATSK, KAMCHATKA",56.37,162.45,0,29,event has fewer than 4 timed gauges
+7563,2157,1984,"UST'KAMCHATSK, KAMCHATKA",56.37,162.45,0,18,event has fewer than 4 timed gauges
+7564,2157,1984,"NIKOLSKOE, BERING I, COMMANDER I",55.2,166,0,33,not a tide gauge or deep-ocean gauge reading
+7613,2214,1992,"PALOPO, SULAWESI",-2.99,120.2,1,44,event has fewer than 4 timed gauges
+7632,1756,1944,SHINJO,34.483,135.717,0,20,not a tide gauge or deep-ocean gauge reading
+7644,983,1868,"KODIAK ISLAND, AK",57.75,-152.48,22,,not a tide gauge or deep-ocean gauge reading
+7649,2016,1969,OL'KHOVAYA RIVER,57.62,163.23,0,15,not a tide gauge or deep-ocean gauge reading
+7678,1788,1949,"ADAK, SWEEPER COVE, AK",51.863,-176.632,4,50,event has fewer than 4 timed gauges
+7699,1954,1964,"ANNETTE, AK",55.06,-131.54,9,4,not a tide gauge or deep-ocean gauge reading
+7701,1954,1964,"CAPE CHINIAK, AK",57.621,-152.157,0,30,not a tide gauge or deep-ocean gauge reading
+7702,1954,1964,"CHIGNIK, AK",56.295,-158.402,2,0,not a tide gauge or deep-ocean gauge reading
+7703,1954,1964,"DISENCHANTMENT BAY, AK",60,-139.58,4,54,not a tide gauge or deep-ocean gauge reading
+7704,1954,1964,"ELFIN COVE, AK",58.2,-136.36,4,24,not a tide gauge or deep-ocean gauge reading
+7706,1954,1964,"HOONAH, AK",58.11,-135.444,0,20,not a tide gauge or deep-ocean gauge reading
+7709,1954,1964,"KARLUK, KODIAK, AK",57.572,-154.456,1,30,not a tide gauge or deep-ocean gauge reading
+7716,1954,1964,"PERRYVILLE, AK",55.91,-159.14,4,30,not a tide gauge or deep-ocean gauge reading
+7721,1954,1964,"PUGET BAY, AK",60.02,-148.53,0,20,not a tide gauge or deep-ocean gauge reading
+7722,1954,1964,"ROCKY BAY, KENAI, AK",59.25,-151.42,0,30,not a tide gauge or deep-ocean gauge reading
+7728,1954,1964,"WHIDBEY BAY, AK",59.97,-148.95,0,19,not a tide gauge or deep-ocean gauge reading
+7786,2181,1988,"KODIAK, AK",57.75,-152.483,1,50,not a tide gauge or deep-ocean gauge reading
+7854,1901,1960,"HILO, HAWAII, HI",19.7303,-155.0553,14,42,event has fewer than 4 timed gauges
+7923,1282,1901,AYUKAWA,38.3,141.5,0,25,event has fewer than 4 timed gauges
+7929,1784,1948,"HILO, HAWAII, HI",19.7303,-155.0553,7,6,event has fewer than 4 timed gauges
+7933,1040,1872,"SAINT PAUL ISLAND, AK",57.125,-170.275,2,8,event has fewer than 4 timed gauges
+7959,5484,1868,"ASTORIA, OR",46.208,-123.767,14,48,event has fewer than 4 timed gauges
+8008,1142,1883,WILLIAMSTOWN (MELBOURNE),-37.867,144.9,15,36,catalogue marks it doubtful
+8009,1142,1883,LE HAVRE,49.4819,0.10599,31,30,catalogue marks it doubtful
+8010,1142,1883,"PORT MOLTKE, SOUTH GEORGIA ISLANDS",-54.533,-36.587,13,30,catalogue marks it doubtful
+8011,1142,1883,TALCAHUANO,-36.683,-73.1,34,,catalogue marks it doubtful
+8012,1142,1883,"PORT BLAIR, ANDAMAN ISLANDS",11.675,92.761,4,,catalogue marks it doubtful
+8013,1142,1883,NEGOMBO,7.209,79.836,7,,not a tide gauge or deep-ocean gauge reading
+8014,1142,1883,RODRIGUES ISLANDS,-19.7,63.417,6,30,not a tide gauge or deep-ocean gauge reading
+8015,1142,1883,COLON,9.359,-79.901,17,30,catalogue marks it doubtful
+8309,1622,1929,"THE FLATTS, BERMUDA",32.317,-64.733,2,0,not a tide gauge or deep-ocean gauge reading
+9221,1954,1964,"FREEPORT, TX",28.95,-95.35,0,14,not a tide gauge or deep-ocean gauge reading
+9240,456,1755,"KINSALE, IRELAND",51.7,-8.533,4,20,not a tide gauge or deep-ocean gauge reading
+9369,1707,1938,"SANTA MONICA, CA",34.008,-118.5,3,0,catalogue marks it doubtful
+9392,2439,2004,"MILFORD HAVEN, WALES",51.707,-5.052,32,40,catalogue marks it doubtful
+9458,2749,2006,"TOFINO (CLAYOQUOT),BRITISH COLUMBIA",49.153,-125.913,12,22,arrival clock and travel time disagree by more than 5 minutes
+9645,2792,1917,"DARTMOUTH, NOVA SCOTIA",44.667,-63.583,0,2,not a tide gauge or deep-ocean gauge reading
+9646,2792,1917,"BEDFORD, NOVA SCOTIA",44.729,-63.664,0,8,not a tide gauge or deep-ocean gauge reading
+9647,2792,1917,"TUFTS COVE, NOVA SCOTIA",44.68,-63.6,0,2,not a tide gauge or deep-ocean gauge reading
+9745,2122,1979,SAN JUAN DE LA COSTA,2.333,-78.6,0,3,not a tide gauge or deep-ocean gauge reading
+9946,2792,1917,"TURTLE GROVE, NOVA SCOTIA",44.68,-63.6,0,2,not a tide gauge or deep-ocean gauge reading
+10020,2916,1980,"ALICANTE, INNER PIER",38.35,-0.483,0,55,second reading at the same spot
+10027,1244,1897,"ISABELA, BASILAN ISLAND",6.71,121.973,0,30,not a tide gauge or deep-ocean gauge reading
+10029,1244,1897,JOLO ISLAND,6.05,121.02,0,15,not a tide gauge or deep-ocean gauge reading
+10030,1244,1897,SIAU ISLAND,2.81,125.41,1,30,not a tide gauge or deep-ocean gauge reading
+10035,2921,2004,HANASAKI,43.2781,145.5678,0,22,event has fewer than 4 timed gauges
+10048,2922,2000,"HERAKLION (IRAKLION), CRETE",35.339,25.18,1,30,not a tide gauge or deep-ocean gauge reading
+10087,2221,1993,"APRA HARBOR, GUAM",13.433,144.65,0,5,event has fewer than 4 timed gauges
+10204,2972,2006,"PAGO PAGO, AMERICAN SAMOA",-14.2766,-170.689,0,39,event has fewer than 4 timed gauges
+10206,456,1755,LAGOS,37.1,-8.667,0,23,not a tide gauge or deep-ocean gauge reading
+10249,2038,1971,"KHOLMSK, SAKHALIN I",47.050556,142.043889,0,34,event has fewer than 4 timed gauges
+10250,2038,1971,"NEVELSK, SAKHALIN",46.67,141.855,0,24,event has fewer than 4 timed gauges
+10253,2044,1971,"UST'KAMCHATSK, KAMCHATKA",56.37,162.45,0,20,event has fewer than 4 timed gauges
+10451,3014,2004,JACKSON BAY,-43.9733,168.6161,1,31,event has fewer than 4 timed gauges
+10455,3012,2004,"TOFINO (CLAYOQUOT),BRITISH COLUMBIA",49.153,-125.913,0,35,event has fewer than 4 timed gauges
+10456,3012,2004,"BAMFIELD, BRITISH COLUMBIA",48.837,-125.137,1,57,event has fewer than 4 timed gauges
+10457,2953,2003,PORT KEMBLA,-34.4738,150.9119,3,26,event has fewer than 4 timed gauges
+10484,3015,2003,"PORT VILA, EFATE ISLAND",-17.7553,168.3077,0,51,event has fewer than 4 timed gauges
+10490,1747,1941,ABURATSU,31.583,131.417,0,30,not a tide gauge or deep-ocean gauge reading
+10500,2059,1973,"SEVERO-KURILSK, PARAMUSHIR ISLAND",50.68333,156.13,0,22,event has fewer than 4 timed gauges
+10501,2059,1973,"MATUA, KURILSKIYE",48.07,153.28,0,42,event has fewer than 4 timed gauges
+10502,2059,1973,"SHUMSHU ISLAND, KURILSKIYE",50.75,156.53,0,7,event has fewer than 4 timed gauges
+10503,2059,1973,"CAPE VASILEVA, PARAMUSHIR I, KURILS",50.01,155.4,0,48,not a tide gauge or deep-ocean gauge reading
+10565,2263,1996,"WC69 BPR, OFF OREGON COAST",45.93,-129.98,5,0,second reading at the same spot
+10674,3035,2007,KANAZAWA,36.617,136.6,0,40,event has fewer than 4 timed gauges
+10675,3035,2007,NOTO (SUZUSHI NAGAHASHI),37.5,137.15,0,34,event has fewer than 4 timed gauges
+10700,3038,2007,"PORT VILA, EFATE ISLAND",-17.7553,168.3077,0,44,event has fewer than 4 timed gauges
+10701,3038,2007,"HONIARA, GUADALCANAL",-9.429,159.955,2,47,event has fewer than 4 timed gauges
+10715,2125,1980,OWASE,34.083,136.2,9,,"minutes blank, only the hour is known"
+10847,2301,1939,BATUMI,41.639,41.637,0,0,travel time zero or negative
+10992,3155,2007,RUMOI,43.96,141.68,1,25,event has fewer than 4 timed gauges
+10993,3155,2007,WAKKANAI,45.41,141.69,1,53,event has fewer than 4 timed gauges
+10996,3156,2007,"AMCHITKA, AK",51.367001,179.301895,0,7,arrival clock and travel time disagree by more than 5 minutes
+11043,3168,2007,MIDWAY ISLANDS,28.215,-177.361,16,3,second reading at the same spot
+11119,1840,1953,"LAUCALA, VITI LEVU ISLAND",-18.15,178.45,,15,not a tide gauge or deep-ocean gauge reading
+11120,1840,1953,"NAVUA, VITI LEVU ISLAND",-18.23,178.17,,15,not a tide gauge or deep-ocean gauge reading
+11176,3248,2007,"SPRING BAY, TASMANIA",-42.5465,147.9307,0,33,event has fewer than 4 timed gauges
+11235,2401,2003,"HONIARA, GUADALCANAL",-9.429,159.955,1,0,event has fewer than 4 timed gauges
+11237,2921,2004,KUSHIRO,42.9756,144.3714,0,24,event has fewer than 4 timed gauges
+11285,2398,2002,WEWAK,-3.57,143.63,2,1,not a tide gauge or deep-ocean gauge reading
+11288,2398,2002,AITAPE RIVER,-3.153,142.383,0,30,not a tide gauge or deep-ocean gauge reading
+11289,2398,2002,"KAIRIRU ISLAND, VICTORIA BAY",-3.333,143.517,0,15,not a tide gauge or deep-ocean gauge reading
+11320,1867,1957,"PAGO PAGO, AMERICAN SAMOA",-14.274,-170.703,9,6,not a tide gauge or deep-ocean gauge reading
+11321,1429,1915,"TOFINO (CLAYOQUOT),BRITISH COLUMBIA",49.153,-125.913,9,32,event has fewer than 4 timed gauges
+11325,1460,1918,"TOFINO (CLAYOQUOT),BRITISH COLUMBIA",49.153,-125.913,9,9,event has fewer than 4 timed gauges
+11331,1527,1923,"TOFINO (CLAYOQUOT),BRITISH COLUMBIA",49.153,-125.913,13,0,event has fewer than 4 timed gauges
+11334,1645,1931,"TOFINO (CLAYOQUOT),BRITISH COLUMBIA",49.153,-125.913,14,39,event has fewer than 4 timed gauges
+11344,2035,1971,"TOFINO (CLAYOQUOT),BRITISH COLUMBIA",49.153,-125.913,14,5,event has fewer than 4 timed gauges
+11345,2060,1973,"TOFINO (CLAYOQUOT),BRITISH COLUMBIA",49.153,-125.913,9,50,event has fewer than 4 timed gauges
+11353,1454,1918,"TOFINO (CLAYOQUOT),BRITISH COLUMBIA",49.153,-125.913,8,5,catalogue marks it doubtful
+11365,3014,2004,DOG ISLAND,-46.652,168.412,3,24,event has fewer than 4 timed gauges
+11412,2012,1969,CASABLANCA,33.593,-7.616,0,40,arrival clock and travel time disagree by more than 5 minutes
+11417,1902,1960,"PAGO PAGO, AMERICAN SAMOA",-14.274,-170.703,12,22,not a tide gauge or deep-ocean gauge reading
+11447,1954,1964,"TASU SOUND, BRITISH COLUMBIA",52.75,-132.02,2,5,arrival clock and travel time disagree by more than 5 minutes
+11538,2181,1988,"SEWARD, AK",60.119,-149.427,1,32,event has fewer than 4 timed gauges
+11677,918,1861,"SKALA (ERATEINI), BAY OF VITRINITSA",38.36,22.23,0,15,not a tide gauge or deep-ocean gauge reading
+11738,1576,1927,TSUIYAMA,35.65,134.833,0,10,event has fewer than 4 timed gauges
+11742,1579,1927,CHOSHI,35.75,140.867,0,34,event has fewer than 4 timed gauges
+11743,1579,1927,MERA,34.9189,139.825,0,34,event has fewer than 4 timed gauges
+11925,1661,1933,ISHINOMAKI (ISHINOMAKI CITY),38.417,141.317,1,12,not a tide gauge or deep-ocean gauge reading
+11935,1661,1933,KESENNUMA,38.9,141.583,1,6,not a tide gauge or deep-ocean gauge reading
+12025,1678,1935,ONAHAMA,36.933,140.9,0,18,event has fewer than 4 timed gauges
+12038,1695,1936,ONAGAWA,38.433,141.45,,0,travel time zero or negative
+12111,1728,1938,TSUKIHAMA,38.567,141.45,2,,"minutes blank, only the hour is known"
+12136,1741,1940,OTARU,43.95,141.633,0,42,not a tide gauge or deep-ocean gauge reading
+12150,1747,1941,TOSA-SHIMIZU,32.7792,132.9589,0,21,event has fewer than 4 timed gauges
+12156,1747,1941,KUSHIMOTO,33.467,135.783,0,50,event has fewer than 4 timed gauges
+12159,1752,1943,KUSHIMOTO,33.467,135.783,23,25,event has fewer than 4 timed gauges
+12215,1756,1944,SHIMODASHISUZAKI,34.667,138.95,0,30,not a tide gauge or deep-ocean gauge reading
+12437,1817,1952,HACHINOHE,40.533,141.533,0,47,not a tide gauge or deep-ocean gauge reading
+12442,1817,1952,TANESASHI,40.5,141.617,0,22,not a tide gauge or deep-ocean gauge reading
+12447,1817,1952,ABURAKOMA,41.95,143.217,0,15,not a tide gauge or deep-ocean gauge reading
+12448,1817,1952,AIBOSHIMA,42.467,143.433,0,22,not a tide gauge or deep-ocean gauge reading
+12449,1817,1952,ASAHI,42.067,143.067,0,37,not a tide gauge or deep-ocean gauge reading
+12450,1817,1952,ATSUNAI,42.8,143.817,0,30,not a tide gauge or deep-ocean gauge reading
+12451,1817,1952,BIWASE,43.05,145.083,1,40,not a tide gauge or deep-ocean gauge reading
+12452,1817,1952,CHIBIRA,42.017,143.283,0,27,not a tide gauge or deep-ocean gauge reading
+12457,1817,1952,FUEMAI,42.05,143.1,1,7,not a tide gauge or deep-ocean gauge reading
+12461,1817,1952,HARUTACHI,42.267,142.5,1,37,not a tide gauge or deep-ocean gauge reading
+12462,1817,1952,HIGASHI-FUYUSHIMA,42.1,142.983,0,32,not a tide gauge or deep-ocean gauge reading
+12463,1817,1952,HIGASHISHIZUNAI,42.3,142.45,2,7,not a tide gauge or deep-ocean gauge reading
+12464,1817,1952,HIRAU,42.117,142.967,0,40,not a tide gauge or deep-ocean gauge reading
+12465,1817,1952,HIROO,42.45,143.383,0,5,not a tide gauge or deep-ocean gauge reading
+12467,1817,1952,HOROIZUMI,42.017,143.15,1,7,not a tide gauge or deep-ocean gauge reading
+12468,1817,1952,HOROMAN,42.067,143.033,0,37,not a tide gauge or deep-ocean gauge reading
+12469,1817,1952,KIRITAPPU,43.083,145.133,0,32,not a tide gauge or deep-ocean gauge reading
+12470,1817,1952,KOMONBETSU,42.417,143.4,0,5,not a tide gauge or deep-ocean gauge reading
+12474,1817,1952,MEGURO,42.117,143.317,0,27,not a tide gauge or deep-ocean gauge reading
+12475,1817,1952,MITSUISHI,42.25,142.567,1,37,not a tide gauge or deep-ocean gauge reading
+12476,1817,1952,MOMBETSU (MOMBETSUCHO),42.467,142.083,2,7,not a tide gauge or deep-ocean gauge reading
+12479,1817,1952,NAKANOBANYA,42.6,143.533,0,57,not a tide gauge or deep-ocean gauge reading
+12481,1817,1952,OSHIYOROSUKE,41.95,143.217,0,40,not a tide gauge or deep-ocean gauge reading
+12484,1817,1952,SAKIUME,42.067,143.317,0,15,not a tide gauge or deep-ocean gauge reading
+12485,1817,1952,SAMANI,42.117,142.933,0,40,not a tide gauge or deep-ocean gauge reading
+12489,1817,1952,SHIMOCHIKAURA,42.05,143.083,0,40,not a tide gauge or deep-ocean gauge reading
+12490,1817,1952,SHIRANUKA,42.95,144.083,0,23,not a tide gauge or deep-ocean gauge reading
+12491,1817,1952,SHOYA,42.033,143.3,0,20,not a tide gauge or deep-ocean gauge reading
+12493,1817,1952,TOKOTAN,43,144.867,0,35,not a tide gauge or deep-ocean gauge reading
+12495,1817,1952,UTABETSU,42,143.167,0,40,not a tide gauge or deep-ocean gauge reading
+12497,1817,1952,UTOMA,42.133,142.883,1,7,not a tide gauge or deep-ocean gauge reading
+12503,1817,1952,HIRAIGA,39.933,141.95,0,55,not a tide gauge or deep-ocean gauge reading
+12508,1817,1952,KOJIRAHAMA,39.2,141.867,0,27,not a tide gauge or deep-ocean gauge reading
+12520,1817,1952,ORIKASA,39.45,141.967,0,50,not a tide gauge or deep-ocean gauge reading
+12525,1817,1952,RYOISHI,39.3,141.9,0,47,not a tide gauge or deep-ocean gauge reading
+12530,1817,1952,SHIRAHAMA,39.6,141.983,0,37,not a tide gauge or deep-ocean gauge reading
+12531,1817,1952,TAKAHAMA,39.6,141.967,1,7,not a tide gauge or deep-ocean gauge reading
+12533,1817,1952,TANEICHI,40.4,141.733,1,2,not a tide gauge or deep-ocean gauge reading
+12534,1817,1952,TANOHAMA (YAMADACHO),39.417,141.983,0,47,not a tide gauge or deep-ocean gauge reading
+12536,1817,1952,TSUGARUISHI,39.583,141.95,0,52,not a tide gauge or deep-ocean gauge reading
+12537,1817,1952,URAHAMA,39.117,141.817,0,50,not a tide gauge or deep-ocean gauge reading
+12539,1817,1952,YAGI,40.35,141.767,0,57,not a tide gauge or deep-ocean gauge reading
+12540,1817,1952,YAMADA,39.467,141.95,0,42,not a tide gauge or deep-ocean gauge reading
+12549,1817,1952,KESAISO,38.75,141.533,0,35,not a tide gauge or deep-ocean gauge reading
+12555,1817,1952,OKACHI,38.517,141.467,1,30,not a tide gauge or deep-ocean gauge reading
+12557,1817,1952,ONAGAWA (ONAGAWACHO),38.45,141.45,1,15,not a tide gauge or deep-ocean gauge reading
+12565,1818,1952,HACHINOHE,40.533,141.533,,50,event has fewer than 4 timed gauges
+12566,1824,1952,"YAENE, HACHIJO ISLAND",33.1,139.767,0,28,event has fewer than 4 timed gauges
+12569,1827,1952,"YAENE, HACHIJO ISLAND",33.1,139.767,0,28,event has fewer than 4 timed gauges
+12611,1829,1952,KUJI,40.183,141.8,1,42,not a tide gauge or deep-ocean gauge reading
+12752,1884,1958,ABURATSU,31.583,131.417,2,24,not a tide gauge or deep-ocean gauge reading
+12791,1898,1960,ONAGAWA,38.433,141.45,0,46,not a tide gauge or deep-ocean gauge reading
+13334,1905,1960,HAKODATE,41.7187,140.7247,1,2,event has fewer than 4 timed gauges
+13336,1905,1960,MIYAKO,39.65,141.983,0,22,event has fewer than 4 timed gauges
+13364,1914,1961,HOSOSHIMA,32.433,131.667,0,11,second reading at the same spot
+13563,1959,1964,WAJIMA,37.4,136.9,1,16,not a tide gauge or deep-ocean gauge reading
+13577,1959,1964,IWAFUNEKO,38.183,139.433,0,15,not a tide gauge or deep-ocean gauge reading
+13591,1959,1964,MATSUGASAKI,37.95,139.15,0,18,not a tide gauge or deep-ocean gauge reading
+13592,1959,1964,MATSUGASAKI (NIGATAHATANO),37.917,138.5,0,18,not a tide gauge or deep-ocean gauge reading
+13601,1959,1964,OGIKO,37.817,138.283,0,39,not a tide gauge or deep-ocean gauge reading
+13607,1959,1964,SAWANE,38,138.283,0,19,not a tide gauge or deep-ocean gauge reading
+13619,1959,1964,TERADOMARI,37.633,138.767,0,30,not a tide gauge or deep-ocean gauge reading
+13645,1959,1964,KAMOKO,38.767,139.733,0,14,not a tide gauge or deep-ocean gauge reading
+13648,1959,1964,SAKATA,38.917,139.817,0,26,not a tide gauge or deep-ocean gauge reading
+13658,1964,1965,HACHINOHE,40.533,141.533,4,,"minutes blank, only the hour is known"
+13669,1964,1965,MOMBETSU,44.35,143.367,3,,"minutes blank, only the hour is known"
+13676,1964,1965,OFUNATO,39.017,141.75,4,,"minutes blank, only the hour is known"
+13829,2000,1968,MITSUISHI,42.25,142.567,0,20,not a tide gauge or deep-ocean gauge reading
+13836,2000,1968,SEPPU,42.383,142.283,0,16,not a tide gauge or deep-ocean gauge reading
+13837,2000,1968,SHOYA,42.033,143.3,0,36,not a tide gauge or deep-ocean gauge reading
+13846,2000,1968,HITACHIKO,36.5,140.633,1,14,not a tide gauge or deep-ocean gauge reading
+13876,2000,1968,MIYAKO,39.65,141.983,0,28,not a tide gauge or deep-ocean gauge reading
+13903,2000,1968,SHIMANOKOSHI,39.917,141.95,0,27,not a tide gauge or deep-ocean gauge reading
+13912,2000,1968,TARO (TAROCHO) ,39.733,141.983,0,28,not a tide gauge or deep-ocean gauge reading
+13937,2000,1968,KESENNUMA,38.9,141.583,0,44,not a tide gauge or deep-ocean gauge reading
+13949,2000,1968,ONAGAWA (ONAGAWACHO),38.45,141.45,0,50,not a tide gauge or deep-ocean gauge reading
+14024,2003,1968,SHIRAHAMA,33.683,135.383,3,,"minutes blank, only the hour is known"
+14526,2105,1978,ONAHAMA,36.933,140.9,1,7,event has fewer than 4 timed gauges
+15071,2211,1992,HACHINOHE,40.533,141.533,0,58,event has fewer than 4 timed gauges
+15072,2211,1992,MIYAKO,39.65,141.983,0,30,event has fewer than 4 timed gauges
+15595,2395,2002,IRIOMOTE ISLAND,24.35,123.75,0,41,event has fewer than 4 timed gauges
+15597,2395,2002,YONAGUNI,24.45,122.95,0,24,event has fewer than 4 timed gauges
+15598,2396,2002,IRIOMOTE ISLAND,24.35,123.75,0,22,event has fewer than 4 timed gauges
+15599,2396,2002,ISHIGAKIKO,24.333,124.167,0,49,event has fewer than 4 timed gauges
+15600,2396,2002,YONAGUNI,24.45,122.95,0,12,event has fewer than 4 timed gauges
+15645,3248,2007,DOG ISLAND,-46.652,168.412,3,4,event has fewer than 4 timed gauges
+15646,3248,2007,GREEN ISLAND,-45.9523,170.3867,4,19,event has fewer than 4 timed gauges
+15749,3505,2008,"PORT VILA, EFATE ISLAND",-17.7553,168.3077,0,24,event has fewer than 4 timed gauges
+16046,3598,2007,"PORT VILA, EFATE ISLAND",-17.7553,168.3077,2,2,event has fewer than 4 timed gauges
+16047,3598,2007,"HONIARA, GUADALCANAL",-9.429,159.955,1,53,event has fewer than 4 timed gauges
+16048,3599,2007,"SUVA, KING'S WHARF",-18.1342,178.4236,1,28,event has fewer than 4 timed gauges
+16066,3601,2008,"PORT VILA, EFATE ISLAND",-17.7553,168.3077,2,,event unsure or has no recorded source
+16174,3647,2009,"KWAJALEIN, MARSHALL ISLANDS",8.733,167.733,5,4,arrival clock and travel time disagree by more than 5 minutes
+16310,3692,2009,DAVAO,7.1537,125.6629,0,39,event has fewer than 4 timed gauges
+16311,2085,1976,PUERTO CORTES,15.833,-87.917,0,10,event has fewer than 4 timed gauges
+16396,1526,1923,MINATOMACHI,,,0,52,no gauge position
+16397,1526,1923,YOSOHAMA,,,0,52,no gauge position
+16400,1526,1923,MIKITA,,,1,30,no gauge position
+16404,983,1868,FERROCARRIL,-23.1,-70.45,2,30,not a tide gauge or deep-ocean gauge reading
+16416,983,1868,OKAINS BAY,-43.695,173.06,17,30,not a tide gauge or deep-ocean gauge reading
+16423,1075,1877,CALETA,,,0,20,not a tide gauge or deep-ocean gauge reading
+16479,1959,1964,SAIGO,36.2,133.33,1,48,not a tide gauge or deep-ocean gauge reading
+16505,1661,1933,"NEVELSK, SAKHALIN",46.67,141.855,4,,"minutes blank, only the hour is known"
+16545,4418,2009,OMAEZAKI,34.6083,138.2222,0,11,event has fewer than 4 timed gauges
+16557,4419,2009,"D23401 BPR, 600 NM W-NW OF PHUKET",8.905,88.54,1,11,event has fewer than 4 timed gauges
+16590,4440,2009,NUKUALOFA (NUKU'ALOFA),-21.138,-175.1815,1,26,arrival clock and travel time disagree by more than 5 minutes
+16597,4440,2009,"PORT VILA, EFATE ISLAND",-17.7553,168.3077,4,51,arrival clock and travel time disagree by more than 5 minutes
+16603,4440,2009,LOTTIN POINT,-37.5503,178.159,4,55,second reading at the same spot
+16627,4441,2009,"PADANG, SUMATRA",-1.003,100.379,0,30,event has fewer than 4 timed gauges
+16739,4440,2009,CHATHAM ISLAND,-44.024,-176.368,5,6,second reading at the same spot
+16780,4482,2009,"PADANG, SUMATRA",-1.003,100.379,0,37,event has fewer than 4 timed gauges
+16850,4522,2010,"HONIARA, GUADALCANAL",-9.429,159.955,0,57,arrival clock and travel time disagree by more than 5 minutes
+16940,4622,2010,SANTO DOMINGO,18.466,-69.9,0,47,event has fewer than 4 timed gauges
+16941,4622,2010,MONA ISLAND,18.0899,-67.9385,1,7,event has fewer than 4 timed gauges
+16942,4622,2010,ST. CROIX: CHRISTIANSTED,17.7477,-64.6984,1,32,event has fewer than 4 timed gauges
+17007,4682,2010,LOTTIN POINT,-37.5503,178.159,12,32,second reading at the same spot
+17014,4682,2010,MANZANILLO,19.05,-104.333,10,31,arrival clock and travel time disagree by more than 5 minutes
+17252,4822,2010,"SAIPAN, NORTHERN MARIANA ISLANDS",15.2266,145.742,0,22,event has fewer than 4 timed gauges
+17321,4902,2010,TRINCOMALEE,8.567,81.233,1,54,arrival clock and travel time disagree by more than 5 minutes
+17451,1829,1952,"YLIG BAY, GUAM",13.39,144.75,6,47,not a tide gauge or deep-ocean gauge reading
+17482,4259,1980,"ANGRA DO HEROISMO, TERCEIRA",38.66,-27.2333,0,7,event has fewer than 4 timed gauges
+17565,5343,2010,"SAIPAN, NORTHERN MARIANA ISLANDS",15.2266,145.742,0,56,event has fewer than 4 timed gauges
+17592,5342,2010,"DETUMONGA, NORTH PAGAI ISLAND",-2.7,100,0,10,not a tide gauge or deep-ocean gauge reading
+18923,5402,2010,TOSA-SHIMIZU,32.7792,132.9589,2,58,arrival clock and travel time disagree by more than 5 minutes
+18926,5403,2010,"PORT VILA, EFATE ISLAND",-17.7553,168.3077,,17,event has fewer than 4 timed gauges
+18927,5403,2010,LAUTOKA,-17.6049,177.4383,2,10,event has fewer than 4 timed gauges
+18928,5403,2010,"SUVA, KING'S WHARF",-18.1342,178.4236,2,5,event has fewer than 4 timed gauges
+18929,5403,2010,"SPRING BAY, TASMANIA",-42.5465,147.9307,7,28,event has fewer than 4 timed gauges
+18965,2034,1971,"ANEWA BAY, BOUGAINVILLE",-6.183,155.55,0,35,event has fewer than 4 timed gauges
+18994,3228,2007,"VEREM, GOA",15.5,73.8,8,5,event has fewer than 4 timed gauges
+18995,3228,2007,"KAVARATTI, LAKSHADWEEP",10.5667,72.6167,5,20,event has fewer than 4 timed gauges
+19017,5412,2011,HACHINOHE,40.533,141.533,1,1,arrival clock and travel time disagree by more than 5 minutes
+19026,5412,2011,SOMA,37.833,140.967,1,6,arrival clock and travel time disagree by more than 5 minutes
+19070,5413,2011,OFUNATO,39.017,141.75,0,0,travel time zero or negative
+19181,5413,2011,"SPRING BAY, TASMANIA",-42.5465,147.9307,14,59,arrival clock and travel time disagree by more than 5 minutes
+19187,5413,2011,PORT KEMBLA,-34.4738,150.9119,14,1,arrival clock and travel time disagree by more than 5 minutes
+19222,5413,2011,OSHIMA MORI-KO,42.116666,140.6,0,10,arrival clock and travel time disagree by more than 5 minutes
+19287,5413,2011,KUJI,40.1878,141.7689,0,10,not a tide gauge or deep-ocean gauge reading
+19299,5413,2011,KESENNUMA,38.9,141.57,0,8,not a tide gauge or deep-ocean gauge reading
+19319,5413,2011,OARAI TOWN,36.333,140.583,0,29,not a tide gauge or deep-ocean gauge reading
+19320,5413,2011,SHIMODA,34.667,138.95,0,55,not a tide gauge or deep-ocean gauge reading
+19333,5413,2011,FUKUSHIMA I POWER PLANT DAIICHI,37.421389,141.0325,0,55,not a tide gauge or deep-ocean gauge reading
+19354,5413,2011,ARRAIAL DO CABO,-22.973,-42.012,30,19,arrival clock and travel time disagree by more than 5 minutes
+19593,5429,2011,OFUNATO,39.017,141.75,0,20,event has fewer than 4 timed gauges
+19657,5431,2011,OFUNATO,39.017,141.75,0,38,event has fewer than 4 timed gauges
+25055,5436,2011,"PORT VILA, EFATE ISLAND",-17.7553,168.3077,,20,event has fewer than 4 timed gauges
+25056,5437,2011,"PORT VILA, EFATE ISLAND",-17.7553,168.3077,,13,event has fewer than 4 timed gauges
+25057,5437,2011,LUGANVILLE,-15.5156,167.1886,0,45,event has fewer than 4 timed gauges
+25058,5437,2011,HIENGHENE,-20.6929,164.9422,0,54,event has fewer than 4 timed gauges
+25059,5437,2011,OUINNE,-21.9829,166.6833,0,51,event has fewer than 4 timed gauges
+25070,5438,2011,"ATKA ISLAND, AK",52.2316,-174.172,0,26,arrival clock and travel time disagree by more than 5 minutes
+25212,5439,2011,"RAOUL ISLAND, BOAT COVE",-29.28,-177.8944,0,19,arrival clock and travel time disagree by more than 5 minutes
+25213,5439,2011,"RAOUL ISLAND, FISHING ROCK",-29.251144,-177.903842,0,29,arrival clock and travel time disagree by more than 5 minutes
+25218,5442,2012,"PORT VILA, EFATE ISLAND",-17.7553,168.3077,0,15,event has fewer than 4 timed gauges
+25307,5450,2012,ENGGANO ISLAND,-5.4271,102.377289,1,58,event has fewer than 4 timed gauges
+25308,5450,2012,"HANIMAADHOO, HAA DHAALU",6.767,73.167,3,32,event has fewer than 4 timed gauges
+25309,5450,2012,"D23401 BPR, 600 NM W-NW OF PHUKET",8.905,88.54,1,27,event has fewer than 4 timed gauges
+25310,5450,2012,"D23327 BPR, BAY OF BENGAL",6.255,88.792,,48,event has fewer than 4 timed gauges
+25359,1881,1958,"YUZHNO-KURIL'SK, KUNASHIR ISLAND",44.03,145.86,2,2,event unsure or has no recorded source
+25417,1456,1918,"MANADO, SULAWESI ISLAND",1.495,124.84,9,7,not a tide gauge or deep-ocean gauge reading
+25418,1456,1918,"BUOL, SULAWESI ISLAND",1.1667,121.4333,9,7,not a tide gauge or deep-ocean gauge reading
+25461,2209,1992,ZARAGOZA,7.1772,126.5239,0,1,not a tide gauge or deep-ocean gauge reading
+25467,5462,2012,LA LIBERTAD,-2.2177,-80.9064,3,44,arrival clock and travel time disagree by more than 5 minutes
+25504,5464,2012,SANTA CRUZ ISLAND,-0.7533,-90.3117,1,48,event has fewer than 4 timed gauges
+25505,5464,2012,BALTRA ISLAND,-0.433,-90.283,2,4,event has fewer than 4 timed gauges
+25607,5467,2012,"MAKAPUU POINT, OAHU, HI",21.3199,-157.6688,5,25,second reading at the same spot
+25633,5467,2012,WAKE ISLAND,19.29,166.6183,8,4,arrival clock and travel time disagree by more than 5 minutes
+25666,3691,2009,"CAPE VAN DER LINDE, URUP, KURILS",45.6,149.3,1,0,arrival clock and travel time disagree by more than 5 minutes
+25749,5477,2013,"LATA WHARF, NENDO IS, SANTA CRUZ IS",-10.7208,165.8019,0,5,event has fewer than 4 timed gauges
+25842,1476,1919,"MESSINA, SICILY",38.198,15.56666,,15,event has fewer than 4 timed gauges
+25869,3395,1954,"GINOSTRA, STROMBOLI ISLAND",38.79,15.19,0,10,not a tide gauge or deep-ocean gauge reading
+25870,3395,1954,"PANAREA, ISLAND OF PANAREA",38.639,15.076,0,25,not a tide gauge or deep-ocean gauge reading
+25871,3395,1954,"LIPARI, LIPARI ISLAND",38.465,14.957,1,,not a tide gauge or deep-ocean gauge reading
+25872,3395,1954,ISLAND OF SICILY,38.22,15.23,1,30,not a tide gauge or deep-ocean gauge reading
+26737,2261,1996,CHIMBOTE,-9.083,-78.616,1,6,arrival clock and travel time disagree by more than 5 minutes
+27748,1964,1965,MIYAKO ISLAND,,,4,12,no gauge position
+27776,1817,1952,NAKANO,39.692,141.17,0,50,not a tide gauge or deep-ocean gauge reading
+27778,1817,1952,AYUKAWA,38.3,141.5,1,7,not a tide gauge or deep-ocean gauge reading
+27781,2000,1968,HANASAKI,43.283,145.567,0,52,not a tide gauge or deep-ocean gauge reading
+27782,2000,1968,KUSHIRO,42.967,144.367,0,38,not a tide gauge or deep-ocean gauge reading
+27784,2000,1968,URAKAWA,42.167,142.767,0,18,not a tide gauge or deep-ocean gauge reading
+27785,2000,1968,TOMAKOMAI,42.6,141.817,0,31,not a tide gauge or deep-ocean gauge reading
+27786,2000,1968,MURORAN,42.35,140.95,0,45,not a tide gauge or deep-ocean gauge reading
+27787,2000,1968,HAKODATE,41.783,140.733,0,50,not a tide gauge or deep-ocean gauge reading
+27792,2000,1968,HACHINOHE,40.517,141.517,0,33,not a tide gauge or deep-ocean gauge reading
+27794,2000,1968,OFUNATO,39.017,141.75,0,39,not a tide gauge or deep-ocean gauge reading
+27795,2000,1968,TSUKIHAMA,38.567,141.45,0,40,not a tide gauge or deep-ocean gauge reading
+27796,2000,1968,AYUKAWA,38.3,141.5,0,53,not a tide gauge or deep-ocean gauge reading
+27804,2000,1968,KESENNUMA (MINEGASAKI),38.9,141.6,0,44,second reading at the same spot
+28054,5491,2013,QUEEN'S WHARF,-41.2864,174.779,0,43,event has fewer than 4 timed gauges
+28055,5491,2013,KAIKOURA,-42.4129,173.7028,0,46,arrival clock and travel time disagree by more than 5 minutes
+28301,1208,1894,AYUKAWA,38.3,141.5,1,4,event has fewer than 4 timed gauges
+28302,1208,1894,HACHINOHE,40.526,141.533,,53,not a tide gauge or deep-ocean gauge reading
+28303,1208,1894,"TYATINO, KUNASHIR ISLAND",44.27,146.18,1,,not a tide gauge or deep-ocean gauge reading
+28307,1231,1896,AYUKAWA,38.3,141.5,1,3,not a tide gauge or deep-ocean gauge reading
+28308,1231,1896,ONAHAMA,36.95,140.9,,28,not a tide gauge or deep-ocean gauge reading
+28309,1231,1896,CHOSHI,35.73,140.85,,28,not a tide gauge or deep-ocean gauge reading
+28310,1231,1896,MERA,34.92,139.826,,40,not a tide gauge or deep-ocean gauge reading
+28316,1234,1896,HANASAKI,43.2781,145.5678,1,6,event has fewer than 4 timed gauges
+28424,1685,1935,MIYAKO,39.64,141.955,,32,event has fewer than 4 timed gauges
+28431,1818,1952,KUSHIRO,42.9756,144.3714,,35,event has fewer than 4 timed gauges
+28688,5519,2013,KAIKOURA,-42.4129,173.7028,1,3,event has fewer than 4 timed gauges
+28689,5519,2013,QUEEN'S WHARF,-41.2864,174.779,1,5,event has fewer than 4 timed gauges
+28743,5534,2013,"KING EDWARD IS, SOUTH GEORGIA IS",-54.28,-36.5,2,29,event has fewer than 4 timed gauges
+29550,5555,2014,ARICA,-18.4758,-70.3232,,47,event has fewer than 4 timed gauges
+29551,5555,2014,IQUIQUE,-20.20457778,-70.14783056,,17,event has fewer than 4 timed gauges
+29553,5555,2014,PATACHE,-20.8003,-70.1942,,26,event has fewer than 4 timed gauges
+29554,5555,2014,PISAGUA,-19.5969,-70.2138,,15,event has fewer than 4 timed gauges
+29762,1902,1960,"NIKOLSKOE, BERING I, COMMANDER I",55.2,166,22,48,not a tide gauge or deep-ocean gauge reading
+29763,1902,1960,"LAVROVA BAY, E KAMCHATKA",60.4,167.08,25,18,not a tide gauge or deep-ocean gauge reading
+29769,1902,1960,S KARAGINSKII IS,58.5,163.5,24,48,not a tide gauge or deep-ocean gauge reading
+29779,1902,1960,"RYBACHII, E KAMCHATKA",52.92,158.53,21,30,not a tide gauge or deep-ocean gauge reading
+29780,1902,1960,"TARYA INLET, AVACHA BAY,E KAMCHATKA",52.97,158.45,21,36,not a tide gauge or deep-ocean gauge reading
+29782,1902,1960,"RUSSKAYA INLET, E KAMCHATKA",52.41,158.4,21,30,not a tide gauge or deep-ocean gauge reading
+29803,5558,2014,IQUIQUE,-20.20457778,-70.14783056,,19,event has fewer than 4 timed gauges
+29860,5557,2014,"TAREKUKURE, TARO ISLAND",-6.6928,156.4086,21,1,arrival clock and travel time disagree by more than 5 minutes
+29861,5559,2014,"LATA WHARF, NENDO IS, SANTA CRUZ IS",-10.7208,165.8019,0,45,event has fewer than 4 timed gauges
+29865,5560,2014,"LATA WHARF, NENDO IS, SANTA CRUZ IS",-10.7208,165.8019,18,45,arrival clock and travel time disagree by more than 5 minutes
+29881,5557,2014,"SITKA, AK",57.052,-135.342,16,19,arrival clock and travel time disagree by more than 5 minutes
+29930,5558,2014,ARICA,-18.4758,-70.3232,0,45,event has fewer than 4 timed gauges
+29931,5558,2014,COQUIMBO,-29.95,-71.3353,1,45,event has fewer than 4 timed gauges
+29933,5559,2014,"HONIARA, GUADALCANAL",-9.429,159.955,1,42,event has fewer than 4 timed gauges
+29934,5559,2014,LUGANVILLE,-15.5156,167.1886,1,21,event has fewer than 4 timed gauges
+29940,5563,2014,ACAPULCO,16.8379333,-99.903,,26,event has fewer than 4 timed gauges
+29941,5563,2014,LAZARO CARDENAS,17.94,-102.17833,,13,event has fewer than 4 timed gauges
+29944,5564,2014,"TAREKUKURE, TARO ISLAND",-6.6928,156.4086,,32,event has fewer than 4 timed gauges
+30288,1859,1956,YAFO (JAFFA),32.05,34.75,2,48,event has fewer than 4 timed gauges
+30450,1829,1952,PIRATKOVA BAY,52.008137,158.274651,,30,not a tide gauge or deep-ocean gauge reading
+30468,1829,1952,OLGA BAY,43.744444,135.284722,,40,not a tide gauge or deep-ocean gauge reading
+30486,456,1755,HUELVA,37.25,-6.95,0,55,not a tide gauge or deep-ocean gauge reading
+30501,456,1755,"ANGRA DO HEROISMO, TERCEIRA",38.66,-27.2333,1,20,not a tide gauge or deep-ocean gauge reading
+30505,456,1755,PORTO SANTO,33.06,-16.31,1,0,not a tide gauge or deep-ocean gauge reading
+30506,456,1755,"PLYMOUTH, DEVON, ENGLAND",50.365,-4.15,6,30,not a tide gauge or deep-ocean gauge reading
+30634,5574,2014,OFUNATO,39.017,141.75,,50,event has fewer than 4 timed gauges
+30635,5574,2014,KAMAISHI,39.267,141.883,,53,event has fewer than 4 timed gauges
+30636,5574,2014,KUJIKO,40.2,141.817,1,14,event has fewer than 4 timed gauges
+30637,5574,2014,AYUKAWA,38.3,141.5,,47,event has fewer than 4 timed gauges
+30638,5574,2014,ONAHAMA,36.933,140.9,,41,event has fewer than 4 timed gauges
+30639,5574,2014,SOMA,37.833,140.967,1,7,event has fewer than 4 timed gauges
+30640,5575,2014,"ELFIN COVE, AK",58.2,-136.36,0,6,event has fewer than 4 timed gauges
+31054,5581,2015,"TAREKUKURE, TARO ISLAND",-6.6928,156.4086,1,11,arrival clock and travel time disagree by more than 5 minutes
+31412,5589,2015,"HONIARA, GUADALCANAL",-9.429,159.955,,32,event has fewer than 4 timed gauges
+31421,2076,1975,HIROO,42.284,143.319,7,51,event has fewer than 4 timed gauges
+31434,1889,1959,"YUZHNO-KURIL'SK, KUNASHIR ISLAND",44.03,145.86,1,36,event unsure or has no recorded source
+31516,5590,2015,"HONOLULU, OAHU, HI",21.3067,-157.867,14,4,arrival clock and travel time disagree by more than 5 minutes
+31608,5591,2015,"NIKOLSKI, AK",52.9406,-168.871,,48,event has fewer than 4 timed gauges
+31609,5591,2015,"ATKA ISLAND, AK",52.2316,-174.172,1,15,event has fewer than 4 timed gauges
+31932,5598,2016,COCOS ISLAND (KEELING),-12.1167,96.8919,1,30,event has fewer than 4 timed gauges
+31933,5598,2016,"TANABALAH, SUMATRA",-0.5326,98.4977,1,8,event has fewer than 4 timed gauges
+31934,5598,2016,CHRISTMAS ISLAND,-10.424286,105.67107801,2,12,event has fewer than 4 timed gauges
+31939,4258,1939,PONTA DELGADA,37.735,-25.672,0,38,arrival clock and travel time disagree by more than 5 minutes
+31957,5599,2016,SANTA CRUZ ISLAND,-0.7533,-90.3117,3,2,event has fewer than 4 timed gauges
+31959,5599,2016,"D32067 BPR, ECUADOR",0.641,-81.262,0,5,event has fewer than 4 timed gauges
+32121,5606,2016,LOTTIN POINT,-37.5503,178.159,,0,travel time zero or negative
+32183,2402,2003,"TOFINO (CLAYOQUOT),BRITISH COLUMBIA",49.153,-125.913,7,30,arrival clock and travel time disagree by more than 5 minutes
+32184,2402,2003,"BAMFIELD, BRITISH COLUMBIA",48.837,-125.137,7,0,arrival clock and travel time disagree by more than 5 minutes
+32211,5613,2016,KAIKOURA,-42.4129,173.7028,,10,event has fewer than 4 timed gauges
+32271,5618,2016,MIDWAY ISLANDS,28.215,-177.361,5,9,event has fewer than 4 timed gauges
+32273,5618,2016,BOSO,34.9,139.85,,39,event has fewer than 4 timed gauges
+32274,5606,2016,"KOROTITI BAY, GREAT BARRIER ISLAND",-36.189,175.489,,52,event has fewer than 4 timed gauges
+32275,5606,2016,GISBORNE,-38.6754,178.023,1,10,event has fewer than 4 timed gauges
+32276,5606,2016,TAURANGA,-37.6410885,176.1811791,,46,event has fewer than 4 timed gauges
+32402,2261,1996,"TAHAUKU BAY, HIVA OA",-9.8,-139.03,10,,not a tide gauge or deep-ocean gauge reading
+32449,1671,1934,PUERTO ARMUELLES,8.267,-82.867,,10,event has fewer than 4 timed gauges
+32480,5649,2017,"ELFIN COVE, AK",58.2,-136.36,0,5,event has fewer than 4 timed gauges
+32623,2123,1980,"MALOKURIL'SKAYA BAY, SHIKOTAN",43.867,146.817,1,15,event has fewer than 4 timed gauges
+32624,2123,1980,"YUZHNO-KURIL'SK, KUNASHIR ISLAND",44.03,145.86,1,5,event has fewer than 4 timed gauges
+32625,2123,1980,SHIKOTAN ISLAND,43.75,146.9,,10,event has fewer than 4 timed gauges
+32717,5658,2017,SALINA CRUZ,16.1684,-95.1968,0,40,arrival clock and travel time disagree by more than 5 minutes
+32972,1840,1953,"NASESE, VITI LEVU ISLAND",-18.158,178.425,,5,not a tide gauge or deep-ocean gauge reading
+33096,5689,2018,MAMUJU,-2.678,118.88,,19,event has fewer than 4 timed gauges
+33097,5689,2018,"PANTOLOAN PORT, PALU",-0.71,119.855,,5,event has fewer than 4 timed gauges
+33161,5698,2018,MARE ISLAND,-21.548,167.877,0,25,event has fewer than 4 timed gauges
+33187,5699,2018,CIWANDAN PORT,-6.018,105.953,,35,event has fewer than 4 timed gauges
+33188,5699,2018,KOTA AGUNG,-5.5,104.62,,41,event has fewer than 4 timed gauges
+33189,5699,2018,PANJANG PORT,-5.47,105.32,,57,event has fewer than 4 timed gauges
+33191,5699,2018,MARINA JAMBU,-6.19,105.84,,33,event has fewer than 4 timed gauges
+33820,5734,2009,"PAMEUNGPEUK (PAMENGPEUK), JAVA",-7.66,107.68,,11,event has fewer than 4 timed gauges
+33838,5736,2020,ISLA DE MAGUEYES,17.96885,-67.04407,,18,event has fewer than 4 timed gauges
+33997,5740,2020,GEORGE TOWN,19.2951,-81.3835,0,11,event has fewer than 4 timed gauges
+34286,1142,1883,MUMBAI (BOMBAY),18.933,72.85,11,,catalogue marks it doubtful
+34293,5746,2020,"SEVERO-KURILSK, PARAMUSHIR ISLAND",50.68333,156.13,1,5,not a tide gauge or deep-ocean gauge reading
+34296,5746,2020,"D21416, KAMCHATKA",48.122,163.328,,30,event has fewer than 4 timed gauges
+34308,5747,2020,"IERAPETRA, CRETE",35,25.74,,17,event has fewer than 4 timed gauges
+34309,5464,2012,"D43413 BPR, 360 NM SW ACAPULCO",11.065,-99.8567,2,,event has fewer than 4 timed gauges
+34483,5751,2020,SALINA CRUZ,16.1684,-95.1968,,50,event has fewer than 4 timed gauges
+34485,5751,2020,"D43413 BPR, 360 NM SW ACAPULCO",11.012,-100.083,1,,event has fewer than 4 timed gauges
+34488,5672,2018,SIAN KAAN,19.312633,-87.446083,,42,event has fewer than 4 timed gauges
+34489,5658,2017,LA PAZ,24.2673167,-110.3328333,4,17,event has fewer than 4 timed gauges
+34490,5658,2017,MAZATLAN,23.18,-106.42,2,59,event has fewer than 4 timed gauges
+34491,5563,2014,ZIHUATANEJO,17.6361833,-101.5581833,,11,event has fewer than 4 timed gauges
+34492,5752,2013,LAZARO CARDENAS,17.94,-102.17833,,7,event has fewer than 4 timed gauges
+34515,1663,1933,PORT OF KOS,36.89592,27.28745,0,15,not a tide gauge or deep-ocean gauge reading
+34537,5673,2018,"PORT ALBERNI, BRITISH COLUMBIA",49.233,-124.814,3,43,arrival clock and travel time disagree by more than 5 minutes
+34540,5673,2018,"STEWART, BRITISH COLUMBIA",55.9167,-130.0167,3,40,more than 60 km from open sea on the depth grid
+34543,5673,2018,"D46404 BPR, WEST OF ASTORIA, OR",45.857,-128.736,2,30,arrival clock and travel time disagree by more than 5 minutes
+34594,2439,2004,CAPE ROBERTS (NEW ZEALAND),-77.03392,163.19123,16,56,arrival clock and travel time disagree by more than 5 minutes
+34763,5753,2020,"D46402 BPR, S OF DUTCH HARBOR, AK",51.068,-164.02,,45,event has fewer than 4 timed gauges
+34766,5757,2020,"EVDILOS PORT, IKARIA",37.6310116,26.1768815,,13,not a tide gauge or deep-ocean gauge reading
+34767,5757,2020,"AYIOS KIRYKOS, IKARIA",37.6124802,26.2935023,,14,not a tide gauge or deep-ocean gauge reading
+34775,5757,2020,"GAGOU BEACH, SAMOS",37.765419,26.964838,,10,not a tide gauge or deep-ocean gauge reading
+34777,5757,2020,"KEDROS BEACH, SAMOS",37.771112,26.926588,,25,not a tide gauge or deep-ocean gauge reading
+34778,5757,2020,"PORT AUTHORITY, N SAMOS",37.7942081,26.6805076,,8,not a tide gauge or deep-ocean gauge reading
+34780,5757,2020,"NIMPORIO BAY, ANDROS",37.8447,24.93581,1,0,not a tide gauge or deep-ocean gauge reading
+34782,5757,2020,"AYIOS NIKOLAOS, SAMOS",37.8127922,26.7414823,,4,not a tide gauge or deep-ocean gauge reading
+34786,5757,2020,"KOMI, CHIOS",38.2036935,26.0453001,1,,not a tide gauge or deep-ocean gauge reading
+34809,1901,1960,TALCAHUANO,-36.6953,-73.1063,1,7,event has fewer than 4 timed gauges
+34821,5771,2021,"SUVA, KING'S WHARF",-18.1342,178.4236,2,10,arrival clock and travel time disagree by more than 5 minutes
+34841,5771,2021,"NUKU HIVA ISLAND, MARQUESAS ISLANDS",-8.9148,-140.0958,5,45,arrival clock and travel time disagree by more than 5 minutes
+34850,5771,2021,"NAWILIWILI, KAUAI, HI",21.9544,-159.3561,7,35,arrival clock and travel time disagree by more than 5 minutes
+34851,5771,2021,"HONOLULU, OAHU, HI",21.3067,-157.867,8,2,arrival clock and travel time disagree by more than 5 minutes
+34853,5771,2021,"KAHULUI, MAUI, HI",20.895,-156.477,8,33,arrival clock and travel time disagree by more than 5 minutes
+34875,5771,2021,PUERTO VALLARTA,20.65793,-105.24287,11,35,arrival clock and travel time disagree by more than 5 minutes
+34878,5771,2021,SALINA CRUZ,16.1684,-95.1968,15,35,arrival clock and travel time disagree by more than 5 minutes
+34921,5776,2021,"PALMA DE MALLORCA, MAJORCA ISLAND",39.55,2.633,1,10,event has fewer than 4 timed gauges
+35700,2923,2002,USTICA,38.69,13.23,,20,not a tide gauge or deep-ocean gauge reading
+35752,3724,1941,CASABLANCA,33.593,-7.616,2,0,event has fewer than 4 timed gauges
+35781,2202,1991,DOCE MILLAS DE MOIN,10.0345,-83.1343,,2,not a tide gauge or deep-ocean gauge reading
+35790,5788,2021,TEHORU,-3.37652778,129.5416333,0,2,event has fewer than 4 timed gauges
+35791,5788,2021,BANDA,-4.525,129.897,,18,event has fewer than 4 timed gauges
+35794,5790,2014,GOKCEADA,40.23139191,25.89361,,5,event has fewer than 4 timed gauges
+35835,5799,2021,"KAHULUI, MAUI, HI",20.895,-156.477,5,32,arrival clock and travel time disagree by more than 5 minutes
+35847,5746,2020,"VODOPADNAYA, KAMCHATKA",51.726762,157.988892,0,45,event has fewer than 4 timed gauges
+35848,5806,2021,ACAPULCO,16.83793,-99.903,,10,event has fewer than 4 timed gauges
+35865,4259,1980,"HORTA, ILHA DE FAYAL, AZORES",38.53,-28.63,0,17,event has fewer than 4 timed gauges
+36053,1761,1945,"WADSAR, PASNI",25.26487222,63.47613056,0,30,not a tide gauge or deep-ocean gauge reading
+36147,5824,2022,"WINTER HARBOR, BRITISH COLUMBIA",50.513,-128.028,10,29,catalogue marks it doubtful
+36148,5824,2022,"HENSLUNG COVE, BRITISH COLUMBIA",54.192,-133.003,10,17,catalogue marks it doubtful
+36153,5824,2022,ACAPULCO,16.83793,-99.903,8,48,catalogue marks it doubtful
+36180,5824,2022,MANZANILLO,19.05,-104.333,8,52,catalogue marks it doubtful
+36272,5824,2022,"QUEEN CHARLOTTE, BRITISH COLUMBIA",53.25,-132.08,12,27,catalogue marks it doubtful
+36274,5824,2022,"PORT HARDY, BRITISH COLUMBIA",50.722,-127.488,11,27,catalogue marks it doubtful
+36275,5824,2022,"PORT ALBERNI, BRITISH COLUMBIA",49.233,-124.814,13,22,catalogue marks it doubtful
+36276,5824,2022,"TOFINO (CLAYOQUOT),BRITISH COLUMBIA",49.153,-125.913,12,52,catalogue marks it doubtful
+36277,5824,2022,"BAMFIELD, BRITISH COLUMBIA",48.837,-125.137,12,32,catalogue marks it doubtful
+36278,5824,2022,"PORT RENFREW, BRITISH COLUMBIA",48.55,-124.4167,11,59,catalogue marks it doubtful
+36279,5824,2022,"VICTORIA, BRITISH COLUMBIA",48.425,-123.372,13,3,catalogue marks it doubtful
+36334,5824,2022,"MAVANA, VANUABALAVU ISL",-17.213361,-178.932424,,5,not a tide gauge or deep-ocean gauge reading
+36335,5824,2022,"DALICONI, VANUABALAVU ISL",-17.221254,-178.96381,,10,not a tide gauge or deep-ocean gauge reading
+36336,5824,2022,"MUAMUA, VANUABALAVU ISL",-17.249038,-178.978787,,10,not a tide gauge or deep-ocean gauge reading
+36337,5824,2022,"MALAKA, VANUABALAVU ISL",-17.238724,-178.964264,,10,not a tide gauge or deep-ocean gauge reading
+36338,5824,2022,"NAROCIVO, VANUABALAVU ISL",-17.310499,-178.990843,,5,not a tide gauge or deep-ocean gauge reading
+36339,5824,2022,"DLOMA2, VANUABALAVU ISL",-17.293922,-178.98756,,8,not a tide gauge or deep-ocean gauge reading
+36340,5824,2022,"NASAQALAU, LAKEBA ISL",-18.178107,-178.810463,,5,not a tide gauge or deep-ocean gauge reading
+36341,5824,2022,"VAKANO, LAKEBA ISL",-18.178495,-178.791847,,5,not a tide gauge or deep-ocean gauge reading
+36342,5824,2022,"WACIWACI, LAKEBA ISL",-18.240369,-178.78365,,10,not a tide gauge or deep-ocean gauge reading
+36343,5824,2022,"CAKOVA, MOALA ISL",-18.627703,179.871646,,20,not a tide gauge or deep-ocean gauge reading
+36344,5824,2022,"KETEIRA, MOALA ISL",-18.620527,179.892953,,15,not a tide gauge or deep-ocean gauge reading
+36345,5824,2022,"NUKUNI, ONO-I-LAU ISL",-20.663561,-178.720505,,30,not a tide gauge or deep-ocean gauge reading
+36346,5824,2022,"MOTUKANA, ONO-I-LAU ISL",-20.66439,-178.745708,,30,not a tide gauge or deep-ocean gauge reading
+36347,5824,2022,"DOI, ONO-I-LAU ISL",-20.636615,-178.722924,,30,not a tide gauge or deep-ocean gauge reading
+36348,5824,2022,"KOROTOLU, MOCE ISL",-18.668037,-178.49875,,30,not a tide gauge or deep-ocean gauge reading
+36349,5824,2022,"NASAU, MOCE ISL",-18.670627,-178.506758,,30,not a tide gauge or deep-ocean gauge reading
+36350,5824,2022,"LOVONI, ONO-I-LAU ISL",-20.664697,-178.721033,,30,not a tide gauge or deep-ocean gauge reading
+36351,5824,2022,"VATOA, VATOA ISL",-19.822362,-178.251526,,30,not a tide gauge or deep-ocean gauge reading
+36353,5824,2022,"NAROI, MOALA ISL",-18.559748,179.93774,,15,not a tide gauge or deep-ocean gauge reading
+36364,5824,2022,RAROTONGA,-21.25,-159.75,2,0,not a tide gauge or deep-ocean gauge reading
+36379,5824,2022,"VENTURA HARBOR, CA",34.27,-119.28,7,39,not a tide gauge or deep-ocean gauge reading
+36694,1902,1960,"LACUY (LACUI), ISLA DE CHILOE",-41.81,-73.89,0,50,not a tide gauge or deep-ocean gauge reading
+36711,5788,2021,AMAHAI,-3.33842,128.921,0,14,event has fewer than 4 timed gauges
+36747,5858,2014,EQIP SERMIA,69.7575,-50.25,0,2,event has fewer than 4 timed gauges
+36758,5859,2022,LAZARO CARDENAS,17.94,-102.17833,0,10,event has fewer than 4 timed gauges
+36793,5824,2022,ENSENADA,31.8484,-116.6181,11,0,catalogue marks it doubtful
+36963,5824,2022,CABO SAN LUCAS,22.883,-109.9,11,48,catalogue marks it doubtful
+36964,5824,2022,"D43412 BPR, 240 NM SW MANZANILLO",16.0015,-106.9863,7,30,catalogue marks it doubtful
+36976,5872,2022,PETROHUE,-41.1387,-72.401,0,1,not a tide gauge or deep-ocean gauge reading
+36977,5873,2023,GAZIMAGUSA,35.1232,33.9495,0,36,arrival clock and travel time disagree by more than 5 minutes
+36978,5873,2023,ISKENDERUN,36.59423,36.17677,0,25,arrival clock and travel time disagree by more than 5 minutes
+36998,3622,2006,HOUBIHU,21.95,120.75,0,16,event has fewer than 4 timed gauges
+36999,3622,2006,KAOHSIUNG,22.61,120.29,0,52,event has fewer than 4 timed gauges
+37000,3622,2006,DONGKUNG (DONGGANG),22.46,120.44,0,28,event has fewer than 4 timed gauges
+37028,2202,1991,MOIN (6),10.00444444,-83.09861111,0,5,not a tide gauge or deep-ocean gauge reading
+37032,2202,1991,PUERTO VIEJO (28),9.65805556,-82.75861111,0,3,not a tide gauge or deep-ocean gauge reading
+37034,2202,1991,PUNTA UVA (31),9.645,-82.68666667,0,10,not a tide gauge or deep-ocean gauge reading
+37035,2202,1991,MANZANILLO (WEST),9.635,-82.65916667,0,5,not a tide gauge or deep-ocean gauge reading
+37070,456,1755,ALGECIRAS,36.13,-5.45,0,45,not a tide gauge or deep-ocean gauge reading
+37072,456,1755,SANLUCAR DE BARRAMEDA,36.78,-6.36,1,0,not a tide gauge or deep-ocean gauge reading
+37073,456,1755,LA CARRACA,36.5,-6.18,1,15,not a tide gauge or deep-ocean gauge reading
+37074,456,1755,SANCTI-PETRI,36.38,-6.2,0,45,not a tide gauge or deep-ocean gauge reading
+37075,456,1755,CHIPIONA,36.74,-6.43,1,15,not a tide gauge or deep-ocean gauge reading
+37077,456,1755,CONIL,36.28,-6.09,1,0,not a tide gauge or deep-ocean gauge reading
+37078,456,1755,EL PUERTO DE SANTA MARIA,36.6,-6.233,1,5,not a tide gauge or deep-ocean gauge reading
+37081,456,1755,TARIFA,36.01,-5.61,1,15,not a tide gauge or deep-ocean gauge reading
+37082,456,1755,AYAMONTE,37.216,-7.4,0,30,not a tide gauge or deep-ocean gauge reading
+37083,456,1755,LEPE,37.21,-7.2,0,30,not a tide gauge or deep-ocean gauge reading
+37088,456,1755,CORCUBION,42.94,-9.19,2,15,not a tide gauge or deep-ocean gauge reading
+37091,456,1755,MARBELLA,36.51,-4.9,1,0,not a tide gauge or deep-ocean gauge reading
+37433,5824,2022,"SEOGWIPO, JEJU ISLAND",33.24,126.561667,13,0,catalogue marks it doubtful
+37434,5824,2022,MOSEULPO,33.214444,126.251111,13,0,catalogue marks it doubtful
+37462,5755,2020,"ROSE HARBOR, BRITISH COLUMBIA",52.1495,-131.0835,3,5,arrival clock and travel time disagree by more than 5 minutes
+37464,5755,2020,"WINTER HARBOR, BRITISH COLUMBIA",50.513,-128.028,3,37,arrival clock and travel time disagree by more than 5 minutes
+37508,5824,2022,"UCLUELET, BRITISH COLUMBIA",48.947,-125.552,12,51,catalogue marks it doubtful
+37509,5824,2022,"BERGH COVE, BRITISH COLUMBIA",50.537,-127.624,10,39,catalogue marks it doubtful
+37510,5824,2022,"PORT ALICE, BRITISH COLUMBIA",50.384,-127.455,10,50,catalogue marks it doubtful
+37511,5824,2022,"KWOKWESTA, BRITISH COLUMBIA",50.527,-127.569,10,44,catalogue marks it doubtful
+37512,5824,2022,"COAL HARBOUR, BRITISH COLUMBIA",50.599,-127.581,12,29,catalogue marks it doubtful
+37513,5824,2022,"PRUTH BAY, BRITISH COLUMBIA",51.655,-128.13,11,28,catalogue marks it doubtful
+37514,5824,2022,"BELLA BELLA, BRITISH COLUMBIA",52.163,-128.143,11,34,catalogue marks it doubtful
+37515,5824,2022,"ROSE HARBOR, BRITISH COLUMBIA",52.1495,-131.0835,11,7,catalogue marks it doubtful
+37516,5824,2022,"BONILLA ISLAND, BRITISH COLUMBIA",53.49381,-130.63697,13,21,catalogue marks it doubtful
+37517,5824,2022,"MASSET, BRITISH COLUMBIA",54.01,-132.149,11,1,catalogue marks it doubtful
+37520,5824,2022,"PRINCE RUPERT RORO, BC",54.234885,-130.335097,14,1,catalogue marks it doubtful
+37521,5824,2022,"PORPOISE CHANNEL, BRITISH COLUMBIA",54.21515,-130.28906,13,57,catalogue marks it doubtful
+37522,5824,2022,"PEMBINA TERMINAL, BRITISH COLUMBIA",54.236287,-130.303479,14,1,catalogue marks it doubtful
+37523,5824,2022,"KITIMAT, BRITISH COLUMBIA",53.989,-128.696,14,10,catalogue marks it doubtful
+37524,5824,2022,"HARTLEY BAY, BRITISH COLUMBIA",53.4242,-129.2527,13,44,catalogue marks it doubtful
+37725,5907,2024,OSHORO,43.2,140.867,1,45,arrival clock and travel time disagree by more than 5 minutes
+37732,5907,2024,SADO-SHI WASHIZAKI,38.32,138.52,0,15,arrival clock and travel time disagree by more than 5 minutes
+37742,5907,2024,HAMADA,34.9,132.067,2,14,arrival clock and travel time disagree by more than 5 minutes
+37743,5907,2024,SAIGO,36.2,133.333,1,6,arrival clock and travel time disagree by more than 5 minutes
+37758,5907,2024,PREOBRAZHENIYE,42.909229,133.922482,1,24,arrival clock and travel time disagree by more than 5 minutes
+37759,5907,2024,SOSUNOVO,46.53,138.33,2,3,arrival clock and travel time disagree by more than 5 minutes
+37760,5907,2024,MUKHO,37.55028,129.11639,1,45,arrival clock and travel time disagree by more than 5 minutes
+37801,5907,2024,POSIET (POSYET),42.651,130.808,2,13,arrival clock and travel time disagree by more than 5 minutes
+37802,5907,2024,VLADIVOSTOK (GOLDEN HORN BAY),43.11,131.9,2,24,arrival clock and travel time disagree by more than 5 minutes
+37909,5413,2011,NAHA,26.217,127.667,3,20,second reading at the same spot
+37983,2587,1998,DOG ISLAND,-46.652,168.412,5,30,arrival clock and travel time disagree by more than 5 minutes
+38471,5921,2024,CHALA,-15.86,-74.25,0,15,event has fewer than 4 timed gauges
+38755,5927,1994,"SIMPSON HARBOUR, NEW BRITAIN",-4.21,152.17,0,6,event has fewer than 4 timed gauges
+38820,5802,2021,"D5401000 BPR, ESE OF AUCKLAND, NZ",-38.2001,-179.7978,13,45,arrival clock and travel time disagree by more than 5 minutes
+38859,5824,2022,TRINCOMALEE,8.567,81.233,10,20,catalogue marks it doubtful
+39000,5907,2024,MIKUNI,36.25,136.15,0,43,arrival clock and travel time disagree by more than 5 minutes
+39001,5907,2024,OGA,39.933,139.7,0,46,arrival clock and travel time disagree by more than 5 minutes
+39011,5993,2012,"POBLACION, TAYASAN",9.9209,123.171,0,2,not a tide gauge or deep-ocean gauge reading
+39112,5907,2024,POHANG,36.04722,129.38389,2,5,arrival clock and travel time disagree by more than 5 minutes
+39115,5907,2024,BUSAN,35.093056,129.0375,2,42,arrival clock and travel time disagree by more than 5 minutes
+39117,5907,2024,SOVETSKAJA GAVAN,48.97,140.291,3,55,arrival clock and travel time disagree by more than 5 minutes
+39177,5921,2024,SAN JUAN,-15.35,-75.16,0,34,event has fewer than 4 timed gauges
+39178,5921,2024,"D32401 BPR, W-SW OF ARICA, CHILE",-20.441667,-73.421667,0,41,event has fewer than 4 timed gauges
+39266,2012,1969,LA CORUNA,43.36,-8.4,2,31,arrival clock and travel time disagree by more than 5 minutes
+39358,3035,2007,WAJIMA,37.4,136.9,0,30,arrival clock and travel time disagree by more than 5 minutes
+39364,1505,1922,TALTAL,-25.4081,-70.4917,0,20,not a tide gauge or deep-ocean gauge reading
+39580,6044,2025,ENSENADA,31.8484,-116.6181,9,30,arrival clock and travel time disagree by more than 5 minutes
+39671,6045,2025,"JUNEAU, AK",58.2983,-134.412,1,0,event has fewer than 4 timed gauges
+40149,2083,1976,QUEPOS,9.4246,-84.1711,15,19,event has fewer than 4 timed gauges
+40791,6088,2026,ACAPULCO,16.83793,-99.903,0,14,event has fewer than 4 timed gauges
+41166,1884,1958,"FORT DENISON, SYDNEY HARBOR",-33.85,151.233,39,,arrival clock and travel time disagree by more than 5 minutes
+41176,6137,1953,"FORT DENISON, SYDNEY HARBOR",-33.85,151.233,26,,event has fewer than 4 timed gauges
+41216,5788,2021,SAUNULU COAST,-3.3056,129.5105,0,5,not a tide gauge or deep-ocean gauge reading
+41227,6158,2026,"KEMA, SULAWESI ISLAND",1.357959,125.076832,0,17,event has fewer than 4 timed gauges
+41252,6159,2026,MIYAKO,39.65,141.983,0,17,event has fewer than 4 timed gauges
+41496,6175,1979,FANGATAUFA ATOLL,-22.2,-138.74,0,8,not a tide gauge or deep-ocean gauge reading
+41500,6159,2026,"D21419 BPR, 209 NM S OF KURIL IS",44.403333,155.651667,1,20,event has fewer than 4 timed gauges
+41509,6179,2026,PUERTO CHIAPAS,14.697,-92.411,0,49,event has fewer than 4 timed gauges
+41544,918,1861,GALAXIDI,38.3833,22.3833,0,8,not a tide gauge or deep-ocean gauge reading
+41619,2252,1995,MELAQUE,19.2,-104.7,0,10,event has fewer than 4 timed gauges
+41620,2252,1995,MANZANILLO,19.05,-104.333,0,15,event has fewer than 4 timed gauges
+41660,456,1755,LAVOS,40.09,-8.875,0,38,not a tide gauge or deep-ocean gauge reading
+41662,456,1755,A DOS CUNHADOS,39.16,-9.365,1,15,not a tide gauge or deep-ocean gauge reading
+41665,456,1755,CARNAXIDE,38.7,-9.25,0,23,not a tide gauge or deep-ocean gauge reading
+41666,456,1755,BUGIO LIGHTHOUSE,38.66,-9.299,0,30,not a tide gauge or deep-ocean gauge reading

@@ -1,0 +1,2 @@
+# Copies must stay byte for byte, on Windows too.
+open-data/** -text

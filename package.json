@@ -13,7 +13,9 @@
     "import-data": "python3 -B scripts/import-data.py",
     "lint": "eslint .",
     "find": "tsx cli/find.ts",
-    "worked-example": "tsx scripts/worked-example.ts"
+    "worked-example": "tsx scripts/worked-example.ts",
+    "open-data:check": "tsx scripts/open-data.ts",
+    "open-data:copy": "tsx scripts/open-data.ts copy"
   },
   "dependencies": {
     "@fontsource-variable/funnel-display": "^5.3.1",
