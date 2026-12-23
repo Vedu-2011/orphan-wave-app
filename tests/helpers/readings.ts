@@ -1,5 +1,5 @@
 import { squareAt } from "../../src/engine/grid";
-import { buildSea, tripTimes, type Sea } from "../../src/engine/travelTime";
+import { tripTimes, type Sea } from "../../src/engine/travelTime";
 import type { Reading, Spot } from "../../src/engine/types";
 
 /** Trip maps are worked out once per sea and square, then shared by the tests in a file. */

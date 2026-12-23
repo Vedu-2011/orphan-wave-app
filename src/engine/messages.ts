@@ -2,9 +2,9 @@ import type { Found, Settings, Spot } from "./types";
 export type Gauge = Spot & { place: string; hours: number };
 export type EventFile = {
   id: number; year: number; month: number; day: number; place: string; country: string; magnitude: number | null; cause: string;
-  source: Spot; group: "practice" | "seen" | "fresh"; good: boolean;
+  source: Spot; group: "practice" | "seen" | "fresh"; /** one of the six on the home page */ picked: boolean;
   gauges: { rowId: number; place: string; lat: number; lon: number; minutes: number; node: number }[];
-  result: { pin: Spot; missKm: number; firstGaugeKm: number; flatKm: number; patchKm: number; disagreeMin: number; answered: boolean };
+  result: { pin: Spot; flatPin: Spot; missKm: number; firstGauge: string; firstGaugeKm: number; flatKm: number; nearestGaugeKm: number; gaugeSpreadKm: number; patchKm: number; disagreeMin: number; answered: boolean };
 };
 export type NetworkFile = { typicalClockErrorMin: number; gauges: (Spot & { place: string })[] };
 export type Ask =

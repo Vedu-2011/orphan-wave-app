@@ -3,6 +3,10 @@
  "commit": "0842e742c2fe1d9774a8e5aafb08f106ad4277d0",
  "events": 38,
  "medianKm": 126.2,
+ "ciKm": [
+  91.6,
+  283.9
+ ],
  "firstGaugeKm": 227.8,
  "gapCiKm": [
   -7.7,
@@ -10,10 +14,24 @@
  ],
  "flatKm": 448.1,
  "closerThanFirst": 26,
+ "closerThanFlat": 27,
  "over1000": 7,
+ "firstOver1000": 8,
+ "flatOver1000": 14,
  "worstKm": 6618.6,
  "answered": 7,
  "answeredMedianKm": 245.9,
  "refused": 31,
- "refusedMedianKm": 111.0
+ "refusedMedianKm": 111.0,
+ "bigEvents": 5,
+ "bigMedianKm": 5290.3,
+ "bigOver1000": 3,
+ "nearGauge": {
+  "events": 23,
+  "medianKm": 84.9
+ },
+ "farFromGauge": {
+  "events": 15,
+  "medianKm": 873.9
+ }
 }

@@ -5,12 +5,11 @@ import { kmBetween } from "../engine/grid";
 import type { Ask, EventFile, Solved, Tell } from "../engine/messages";
 import type { Settings, Spot } from "../engine/types";
 import { EMPTY, Globe, middleOf, type Mark, type Scene } from "./globe";
-import score from "../../public/data/score.json";
-import { eventName, gap, km, placeName, whyText } from "./words";
+import { Nav, Warning, WARNING } from "./frame";
+import { eventName, gap, GROUPS, km, placeName, whyText } from "./words";
 
 type Phase = "loading" | "ready" | "working" | "rings" | "done" | "pick" | "error";
 type Result = Solved & { source: Spot; hidden: boolean };
-const WARNING = "For past waves only. In a real event follow official warnings.";
 const LAND_NOTE = "That spot is land. Tap the sea.";
 const RING_MS = 4200, DROP_MS = 550;
 
@@ -23,13 +22,15 @@ const marks = (g: Solved["gauges"], broken: string | null): Mark[] => {
 };
 const fromFile = (e: EventFile) => marks(e.gauges.map((g) => ({ ...g, hours: g.minutes / 60 })), null);
 
-export function App() {
+const rivals = (e: EventFile) => `Guessing the first gauge is ${km(e.result.firstGaugeKm)} off, and a flat ocean is ${km(e.result.flatKm)} off.`;
+
+export function App({ children }: { children?: React.ReactNode }) {
   const canvas = useRef<HTMLCanvasElement>(null), slot = useRef<HTMLDivElement>(null), stage = useRef<HTMLElement>(null);
   const globe = useRef<Globe | null>(null), scene = useRef<Scene>(EMPTY), facing = useRef<Spot>({ lat: 20, lon: -150 }), worker = useRef<Worker | null>(null);
   const turned = useRef(false), acted = useRef(false), main = useRef<HTMLButtonElement>(null);
   const frame = useRef(0), seed = useRef(1), waiting = useRef<Ask["type"]>("open");
   const [phase, setPhase] = useState<Phase>("loading");
-  const [events, setEvents] = useState<EventFile[]>([]), [settings, setSettings] = useState<Settings | null>(null), [clockError, setClockError] = useState(0);
+  const [events, setEvents] = useState<EventFile[]>([]), [settings, setSettings] = useState<Settings | null>(null);
   const [event, setEvent] = useState<EventFile | null>(null), [result, setResult] = useState<Result | null>(null);
   const [step, setStep] = useState(""), [note, setNote] = useState(""), [hidden, setHidden] = useState<Spot | null>(null);
   const [clock, setClock] = useState("");
@@ -43,8 +44,7 @@ export function App() {
     if (!s || !box || !c || !globe.current) return;
     const wide = box.width >= 900, radius = wide ? Math.min(s.width * 0.52, s.height * 0.5) : Math.min(s.width * 0.485, s.height * 0.5);
     globe.current.resize(box.width, box.height, s.left - box.left + s.width / 2, s.top - box.top + s.height / 2, Math.max(60, radius));
-    scene.current = { ...scene.current, labels: true };
-    draw();
+        draw();
   }, [draw]);
 
   /** Rings run back from every gauge on one shared clock, meet, then the pin drops. */
@@ -52,7 +52,7 @@ export function App() {
     cancelAnimationFrame(frame.current);
     setResult(r);
     const last = Math.max(...r.gauges.map((g) => g.hours)), start = r.found?.startHours ?? 0, sure = r.found?.answered ?? false;
-    const base: Partial<Scene> = { gauges: marks(r.gauges, r.broken), patch: null, pin: null, drop: 0, source: r.hidden ? r.source : null };
+    const base: Partial<Scene> = { labels: true, gauges: marks(r.gauges, r.broken), patch: null, pin: null, drop: 0, source: r.hidden ? r.source : null };
     const rings = (now: number) => r.gauges.map((g, i) => ({ trip: r.trips[i]!, hours: g.hours - now }));
     const end = (jump = false) => {
       if (jump) face(sure ? middleOf([r.found!.pin, r.source]) : r.source);
@@ -91,10 +91,11 @@ export function App() {
     w.onerror = () => { setPhase("error"); };
     w.onmessage = ({ data: m }: MessageEvent<Tell>) => {
       if (m.type === "opened") {
-        const first = m.events[0]!;
-        setEvents(m.events); setSettings(m.settings); setEvent(first); setClockError(m.typicalClockErrorMin);
+        // A link from the wave list names its wave: /?wave=1902
+        const asked = Number(new URLSearchParams(location.search).get("wave")), first = m.events.find((x) => x.id === asked) ?? m.events[0]!;
+        setEvents(m.events); setSettings(m.settings); setEvent(first);
         globe.current = new Globe(canvas.current!, m.depth);
-        scene.current = { ...EMPTY, labels: true, gauges: fromFile(first) };
+        scene.current = { ...EMPTY, gauges: fromFile(first) };
         face(middleOf(first.gauges)); fit();
         setPhase("ready");
         w.postMessage({ type: "prepare", id: first.id } satisfies Ask);
@@ -129,6 +130,7 @@ export function App() {
     setNote(""); setResult(null); setHidden(null); setStep("Fetching the gauge maps"); setPhase("working");
     if (e.id !== event?.id || hidden) face(middleOf(e.gauges));
     setEvent(e);
+    history.replaceState(null, "", e.id === events[0]!.id ? location.pathname : `?wave=${e.id}`);
     draw({ ...EMPTY, labels: true, gauges: fromFile(e) });
     ask({ type: "event", id: e.id });
   }
@@ -183,24 +185,23 @@ export function App() {
       <section ref={stage} className="stage" data-phase={phase} data-answered={phase === "done" ? String(sure) : undefined}>
         <canvas ref={canvas} role="img" className={phase === "pick" ? "picking" : ""} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={drop}
           aria-label={result && phase === "done" ? `Globe. ${sure ? `The pin is ${km(miss!)} from ${spotWord}.` : "The app can't tell where this wave began."}` : "Globe of the sea floor with tide gauges marked."} />
-        <header className="name">Orphan Wave</header>
+        <Nav />
         <div className="say" aria-live="polite">
           {phase === "done" && result ? (
             sure ? <>
               <h1 className="answer"><span className="figure">{km(miss!)}</span> from {spotWord}</h1>
-              <p>{result.hidden
-                ? `Found from ${result.gauges.length} clocks alone, each a little wrong.`
-                : miss! > 1000 ? `This one fooled me. ${result.gauges.length} clocks pointed to the wrong place. A guess at the first gauge is ${km(event!.result.firstGaugeKm)} off.`
-                : `Found from ${result.gauges.length} arrival times alone. A guess at the first gauge is ${km(event!.result.firstGaugeKm)} off.`}</p>
+              <p>{result.hidden ? `Found from ${result.gauges.length} clocks alone, each a little wrong.`
+                : `${miss! > 1000 ? `This one fooled me. ${result.gauges.length} clocks pointed to the wrong place.` : `Found from ${result.gauges.length} arrival times alone.`} ${rivals(event!)}`}</p>
             </> : <>
               <h1 className="answer"><span className="figure">Can’t tell</span></h1>
-              <p>{whyText(found, settings!)}{miss !== null && ` So I don’t pin it. My best single spot was ${km(miss)} from ${spotWord}.`}</p>
+              <p>{whyText(found, settings!)}{miss !== null && ` So I don’t pin it. My best single spot was ${km(miss)} from ${spotWord}.`}{!result.hidden && ` ${rivals(event!)}`}</p>
             </>
           ) : phase === "pick" ? <h1>Tap any sea to hide a wave.</h1>
             : phase === "error" ? <><h1>The map did not load.</h1><p>Check your connection, then reload the page.</p></>
             : busy && event ? <><h1 className="answer">{hidden ? "Finding your wave" : eventName(event)}</h1><p className="clock" aria-hidden="true">{clock || step}</p></>
             : <h1>A wave has no return address.</h1>}
           {phase === "done" && result?.broken && <p>One clock, {placeName(result.broken)}, was set {BROKEN_MIN / 60} hours wrong.</p>}
+          {phase === "done" && result && !result.hidden && <p className="role">{GROUPS[event!.group].line}</p>}
         </div>
         <div ref={slot} className="slot" />
         <div className="act">
@@ -217,29 +218,13 @@ export function App() {
 
       <section className="more">
         <h2>Try another real wave</h2>
-        <p>Each one runs from its recorded arrival times. One of them fools me, and I left it in.</p>
+        <p>I picked these six. Five work well and one fools me. <a href="/waves">See all {events.length || 163} waves and every miss</a>.</p>
         <ul className="waves">
-          {events.map((e) => <li key={e.id}><button disabled={busy} onClick={() => { stage.current?.scrollIntoView({ behavior: "instant" }); find(e); }}>
+          {events.filter((e) => e.picked).map((e) => <li key={e.id}><button disabled={busy} onClick={() => { stage.current?.scrollIntoView({ behavior: "instant" }); find(e); }}>
             <strong>{eventName(e)}</strong><span>{e.gauges.length} gauges{e.magnitude ? `, magnitude ${e.magnitude}` : ""}</span></button></li>)}
         </ul>
-        <h2>How it finds the start</h2>
-        <p className="formula">speed = √(9.81 × depth)</p>
-        <p>A tsunami is so long that only water depth sets its speed. From that I know how long the trip takes from any square of sea to each gauge.</p>
-        <p>Then I try every square. Each gauge’s clock, minus its trip, says when the wave left. At the true start, all the gauges name the same moment. The pin goes where they disagree least.</p>
-        <p>If too many squares fit almost as well, the answer is “Can’t tell”.</p>
-        <h2>How close it gets</h2>
-        <p>I fixed the rule first, then scored it once on {score.events} waves it had never seen.</p>
-        <p className="formula">Middle miss: {km(score.medianKm)}</p>
-        <p>Half the pins landed closer than that to the recorded source, and half landed farther away. Guessing the first gauge gives {km(score.firstGaugeKm)}, and pretending the sea is flat gives {km(score.flatKm)}. My pin beat the first gauge in {score.closerThanFirst} of {score.events}.</p>
-        <p>That counts all {score.events}, even the {score.refused} where this app says “Can’t tell”. So {km(score.medianKm)} is not how close the pins you see here will be.</p>
-        <p>With only {score.events} waves, the lead over the first gauge could still be luck. {score.over1000} pins were more than 1,000 km off.</p>
-        <p>“Can’t tell” is too shy, and it does not catch every bad pin. It refused {score.refused} of the {score.events}, and those had a middle miss of {km(score.refusedMedianKm)}. The {score.answered} it answered had {km(score.answeredMedianKm)}. The Kuril Islands wave above is one of those.</p>
-        <h2>What to know before you trust it</h2>
-        <p>The recorded source is usually an earthquake’s centre. A big quake can break along hundreds of kilometres, so the wave may not start exactly there. That is why I say “distance from the recorded source”.</p>
-        <p>The waves you can run here were picked because they work, apart from the one that fools me. They are examples, not the test score.</p>
-        <p>When you hide a wave, I add an error to every clock. Half the errors are under {clockError || "…"} minutes, the usual gap I measured between real arrivals and my trip times. Your wave travels over the same map I search with, so it is easier than a real one.</p>
-        <p className="sources">Arrival times: NCEI/WDS Global Historical Tsunami Database, NOAA, <a href="https://doi.org/10.7289/V5PN93H7">doi:10.7289/V5PN93H7</a>. Sea floor: ETOPO 2022, NOAA, <a href="https://doi.org/10.25921/fd45-gt74">doi:10.25921/fd45-gt74</a>.</p>
-        <p className="last">{WARNING}</p>
+        {children}
+        <Warning />
       </section>
     </main>
   );

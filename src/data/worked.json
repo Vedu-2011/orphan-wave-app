@@ -1,0 +1,169 @@
+{
+ "id": 2398,
+ "source": {
+  "lat": -3.26,
+  "lon": 142.94
+ },
+ "elsewhere": {
+  "lat": 0,
+  "lon": 155
+ },
+ "gauges": [
+  {
+   "place": "MANUS ISLAND, ADMIRALTY ISLANDS",
+   "clock": 91,
+   "rows": [
+    {
+     "km": 102,
+     "depth": 1160,
+     "kmh": 384,
+     "minutes": 16
+    },
+    {
+     "km": 102,
+     "depth": 1950,
+     "kmh": 498,
+     "minutes": 12
+    },
+    {
+     "km": 102,
+     "depth": 1620,
+     "kmh": 454,
+     "minutes": 13
+    },
+    {
+     "km": 102,
+     "depth": 710,
+     "kmh": 300,
+     "minutes": 20
+    },
+    {
+     "km": 102,
+     "depth": 360,
+     "kmh": 214,
+     "minutes": 29
+    }
+   ],
+   "minutes": 90,
+   "app": 90,
+   "elsewhere": 95
+  },
+  {
+   "place": "YAP ISLAND, CAROLINE ISLANDS",
+   "clock": 152,
+   "rows": [
+    {
+     "km": 303,
+     "depth": 2800,
+     "kmh": 597,
+     "minutes": 30
+    },
+    {
+     "km": 303,
+     "depth": 3200,
+     "kmh": 638,
+     "minutes": 28
+    },
+    {
+     "km": 303,
+     "depth": 3890,
+     "kmh": 703,
+     "minutes": 26
+    },
+    {
+     "km": 303,
+     "depth": 4080,
+     "kmh": 720,
+     "minutes": 25
+    },
+    {
+     "km": 303,
+     "depth": 3600,
+     "kmh": 677,
+     "minutes": 27
+    }
+   ],
+   "minutes": 136,
+   "app": 140,
+   "elsewhere": 186
+  },
+  {
+   "place": "WAKE ISLAND",
+   "clock": 311,
+   "rows": [
+    {
+     "km": 721,
+     "depth": 2700,
+     "kmh": 586,
+     "minutes": 74
+    },
+    {
+     "km": 721,
+     "depth": 4540,
+     "kmh": 760,
+     "minutes": 57
+    },
+    {
+     "km": 721,
+     "depth": 4520,
+     "kmh": 758,
+     "minutes": 57
+    },
+    {
+     "km": 721,
+     "depth": 5260,
+     "kmh": 818,
+     "minutes": 53
+    },
+    {
+     "km": 721,
+     "depth": 4900,
+     "kmh": 789,
+     "minutes": 55
+    }
+   ],
+   "minutes": 296,
+   "app": 294,
+   "elsewhere": 204
+  },
+  {
+   "place": "AMAMI",
+   "clock": 414,
+   "rows": [
+    {
+     "km": 759,
+     "depth": 3160,
+     "kmh": 634,
+     "minutes": 72
+    },
+    {
+     "km": 759,
+     "depth": 4040,
+     "kmh": 717,
+     "minutes": 64
+    },
+    {
+     "km": 759,
+     "depth": 4820,
+     "kmh": 783,
+     "minutes": 58
+    },
+    {
+     "km": 759,
+     "depth": 5440,
+     "kmh": 832,
+     "minutes": 55
+    },
+    {
+     "km": 759,
+     "depth": 3800,
+     "kmh": 695,
+     "minutes": 66
+    }
+   ],
+   "minutes": 315,
+   "app": 317,
+   "elsewhere": 348
+  }
+ ]
+}

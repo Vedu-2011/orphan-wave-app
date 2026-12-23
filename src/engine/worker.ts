@@ -1,5 +1,5 @@
 import { hideAndFind } from "./hide";
-import { openU16, toHours } from "./load";
+import { openTrips, openU16 } from "./load";
 import { locate } from "./locate";
 import type { Ask, EventFile, NetworkFile, Tell } from "./messages";
 import { buildSea, tripTimes, type Sea } from "./travelTime";
@@ -7,6 +7,8 @@ import type { Settings } from "./types";
 
 const ctx = self as unknown as DedicatedWorkerGlobalScope;
 let base = "", settings: Settings, events: EventFile[] = [], network: NetworkFile, depth: Float32Array, sea: Sea | null = null;
+// Trip maps are big once opened, so only the last few waves are kept.
+const KEEP = 6;
 const eventTrips = new Map<number, Promise<Float32Array[]>>(), gaugeTrips = new Map<number, Float32Array>();
 
 const get = async (name: string) => { const r = await fetch(base + name); if (!r.ok) throw new Error(`${name}: ${r.status}`); return r; };
@@ -17,9 +19,10 @@ const tell = (m: Tell, move: Transferable[] = []) => ctx.postMessage(m, move);
 function tripsOf(e: EventFile) {
   let p = eventTrips.get(e.id);
   if (!p) {
-    p = Promise.all(e.gauges.map(async (g) => toHours(await map(`tt/${g.node}.u16.gz`))));
+    p = Promise.all(e.gauges.map(async (g) => openTrips(await (await get(`tt/${g.node}.bin.gz`)).arrayBuffer())));
     p.catch(() => eventTrips.delete(e.id)); // a dropped connection can be tried again
     eventTrips.set(e.id, p);
+    if (eventTrips.size > KEEP) eventTrips.delete(eventTrips.keys().next().value!);
   }
   return p;
 }

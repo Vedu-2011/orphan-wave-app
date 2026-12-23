@@ -1,3 +1,5 @@
 {
- "made": "copied from os2 data/app"
+ "made": "scripts/import-data.py",
+ "waves": 163,
+ "gaugeMaps": 463
 }

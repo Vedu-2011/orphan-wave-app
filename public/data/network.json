@@ -1,6 +1,7 @@
 {
  "typicalClockErrorMin": 12.6,
- "clockErrorSource": "orphanwave results/practice_tuning.json forward.real_floor_median_abs_min",
+ "flatClockErrorMin": 49.6,
+ "clockErrorSource": "orphanwave results/practice_tuning.json forward",
  "gauges": [
   {
    "place": "ABURATSUBO",

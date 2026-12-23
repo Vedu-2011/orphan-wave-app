@@ -1,0 +1,44 @@
+import type { Metadata } from "next";
+import { FarFromGauges } from "@/components/charts";
+import { Page } from "@/components/frame";
+import { MissGlobe } from "@/components/MissGlobe";
+import { eventName, km } from "@/components/words";
+import { WHY } from "@/data/misses";
+import { fresh } from "@/data/read";
+import score from "../../../public/data/score.json";
+
+export const metadata: Metadata = { title: "Where it fails | Orphan Wave" };
+const worst = fresh.filter((e) => e.result.missKm > 1000).sort((a, b) => b.result.missKm - a.result.missKm);
+const near = fresh.filter((e) => e.result.nearestGaugeKm <= 300);
+
+// 361 km is os2's own recount at 750 km an hour: _data/orphanwave/recount/RECOUNT.md, line 35.
+export default function Misses() {
+  return (
+    <Page here="/misses" title="Where it fails">
+      <p>{score.over1000} of the {score.events} test waves came out more than 1,000 km from the recorded source. Here is every one of them, worst first.</p>
+      <p className="key"><span className="k-pin">where the app’s best spot was</span><span className="k-source">recorded source</span><span className="k-gauge">gauges I used</span></p>
+      <ol className="misses">
+        {worst.map((e) => (
+          <li key={e.id}>
+            <MissGlobe pin={e.result.pin} source={e.source} gauges={e.gauges.map(({ lat, lon }) => ({ lat, lon }))} label={`${eventName(e)}: the app’s best spot is ${km(e.result.missKm)} from the recorded source.`} />
+            <div>
+              <h2>{eventName(e)}</h2>
+              <p className="figure">{km(e.result.missKm)}</p>
+              <p>{WHY[e.id]}</p>
+              <p>{e.result.answered ? "The app answered." : "The app said “Can’t tell”."} Guessing the first gauge missed by {km(e.result.firstGaugeKm)}, and a flat ocean by {km(e.result.flatKm)}.</p>
+              <p><a href={`/?wave=${e.id}`}>Run this wave</a></p>
+            </div>
+          </li>))}
+      </ol>
+      <h2>It needs a gauge nearby</h2>
+      <p>With a gauge within 300 km of the recorded source, the middle miss was {km(score.nearGauge.medianKm)} and the worst was {km(Math.max(...near.map((e) => e.result.missKm)))}. That was {score.nearGauge.events} waves. For the other {score.farFromGauge.events} the middle miss was {km(score.farFromGauge.medianKm)}.</p>
+      <FarFromGauges />
+      <p>I looked at this after scoring, so it is a clue and not a test. In real life you also don’t know the start, so you can’t tell which side of 300 km you are on.</p>
+      <h2>Other weak spots</h2>
+      <p>Great quakes do badly. The test had only {score.bigEvents} of magnitude 8 or more, and their middle miss was {km(score.bigMedianKm)}. {score.bigOver1000} of the {score.bigEvents} are on this page.</p>
+      <p>“Can’t tell” is a poor judge. It refused {score.refused} of {score.events} waves, and many of those pins were good. It also let the Kuril Islands wave of 1995 through.</p>
+      <p>My map squares are half a degree wide, about 55 km from north to south. Harbours, bays and narrow straits are smaller than that, so a wave’s last few minutes to a gauge are a guess.</p>
+      <p>The flat ocean uses one speed, 550 km an hour. At 750 its middle miss drops from {km(score.flatKm)} to 361 km, so part of its bad score is that choice of speed.</p>
+    </Page>
+  );
+}

@@ -1,34 +1,62 @@
-"""Fill public/data from lane os2 (~/Hackathons/_data/orphanwave). Only reads there. Run: npm run import-data
-Uses data/app when os2 has exported it. Before that, runs os2's own export code on practice events, writing here."""
-import csv, json, math, pathlib, shutil, sys
+"""Fill public/data from the data project (~/Hackathons/_data/orphanwave). Only reads there. Run: npm run import-data
+Every scored wave goes in: its gauges, the frozen scorer's pin and misses, the flat ocean's pin, and one packed trip map per gauge."""
+import csv, gzip, json, math, pathlib, shutil, sys
+import numpy as np
 HERE = pathlib.Path(__file__).resolve().parents[1]; OUT = HERE / "public/data"
 SRC = pathlib.Path.home() / "Hackathons/_data/orphanwave"
-IDS, BAD = [1762, 5802, 1867, 4682, 5763, 2260], 2260      # opener first; all from the practice group
+sys.dont_write_bytecode = True; sys.path.insert(0, str(SRC / "scripts"))
+from export_app import CAUSE
+from geo import hav
+from locate import load_T, load_rows, locate
+PICKED = [1762, 1902, 5413, 5802, 2398, 2257]              # the six os2 chose for the first list; the first one is the opener
 WANT = 60                                                  # gauge spots for "Hide one yourself"
+
+def pack(a):
+    """Lossless. Each square is stored as its gap from what its neighbours suggest, low bytes first, then high bytes, then
+    one bit per square for "cannot be reached". Undone by unpackTrips() in src/engine/load.ts."""
+    shut = a == 65535; f = a.astype(np.int64).ravel()
+    at = np.maximum.accumulate(np.where(~shut.ravel(), np.arange(f.size), 0)); f = f[at].reshape(a.shape)
+    if shut.ravel()[0]: f.ravel()[: int(np.argmin(shut.ravel()))] = 0
+    guess = np.zeros_like(f); guess[:, 1:] += f[:, :-1]; guess[1:] += f[:-1]; guess[1:, 1:] -= f[:-1, :-1]
+    gap = ((f - guess + 32768) % 65536 - 32768); zig = np.where(gap >= 0, gap * 2, -gap * 2 - 1).astype("<u2").tobytes()
+    return gzip.compress(zig[0::2] + zig[1::2] + np.packbits(shut.ravel(), bitorder="little").tobytes(), 9, mtime=0)
+
+def km(a, b): return float(hav(a["lat"], a["lon"], b["lat"], b["lon"]))
+st = json.loads((SRC / "settings.json").read_text()); ev, by = load_rows()
+res = {int(r["event_id"]): r for g in ("practice", "seen", "fresh") for r in csv.DictReader(open(SRC / f"results/events_{g}.csv"))}
+ids = PICKED + sorted((k for k in res if k not in PICKED), key=lambda k: (int(ev[k]["year"]), k))
+
 for d in ("tt", "km"): shutil.rmtree(OUT / d, ignore_errors=True)
-OUT.mkdir(parents=True, exist_ok=True)
-if (SRC / "data/app/events.json").exists():
-    shutil.copytree(SRC / "data/app", OUT, dirs_exist_ok=True); made = "copied from os2 data/app"
-else:
-    sys.path.insert(0, str(SRC / "scripts")); import export_app
-    export_app.OUT = OUT; export_app.main(IDS, BAD); made = "os2 export code, practice events"
-shutil.rmtree(OUT / "km", ignore_errors=True)              # flat-ocean maps: not used on any screen yet
+(OUT / "tt").mkdir(parents=True)
+for node in sorted({q["node"] for k in ids for q in by[k]}):
+    (OUT / f"tt/{node}.bin.gz").write_bytes(pack(np.load(SRC / f"work/tt/{node}.npz")["t"].reshape(300, 720)))
+
+out = []
+for k in ids:
+    e, r, G = ev[k], res[k], by[k]; src = dict(lat=float(e["source_lat"]), lon=float(e["source_lon"]))
+    flat = locate([q["t"] for q in G], load_T(G, st["flat_kmh"]), st); flat = dict(lat=flat["lat"], lon=flat["lon"])
+    assert abs(km(flat, src) - float(r["flat_km"])) < 0.06, ("flat pin does not match the results file", k)
+    near = min(G, key=lambda q: km(q, src))                # how far the wave started from the closest gauge used
+    out.append(dict(id=k, year=int(e["year"]), month=int(e["month"]), day=int(e["day"]), place=e["place"], country=e["country"], magnitude=float(e["magnitude"]) if e["magnitude"] else None, cause=CAUSE[int(e["cause_code"])], source=src, group=e["group"], picked=k in PICKED,
+        gauges=[dict(rowId=q["id"], place=q["place"], lat=q["lat"], lon=q["lon"], minutes=round(q["t"] * 60), node=q["node"]) for q in G],
+        result=dict(pin=dict(lat=float(r["pin_lat"]), lon=float(r["pin_lon"])), flatPin=flat, missKm=float(r["solver_km"]), firstGauge=r["first_gauge"], firstGaugeKm=float(r["first_km"]), flatKm=float(r["flat_km"]), patchKm=float(r["patch_km"]), disagreeMin=float(r["disagree_min"]), answered=r["answered"] == "1", nearestGaugeKm=round(km(near, src), 1),
+            gaugeSpreadKm=round(max(km(a, b) for a in G for b in G), 1))))
+(OUT / "events.json").write_text(json.dumps(out, separators=(",", ":")).replace('},{"id"', '},\n{"id"'))
+(OUT / "settings.json").write_text(json.dumps(st, indent=1)); shutil.copy(SRC / "data/app/depth_05deg.u16.gz", OUT)
 
 rows = [r for r in csv.DictReader(open(SRC / "data/arrivals.csv")) if r["used"] == "1"]
-spots = sorted({r["node"]: r for r in reversed(rows)}.values(), key=lambda r: int(r["row_id"]))
-def km(a, b):
-    p, q, u, v = (math.radians(float(x)) for x in (a["lat"], b["lat"], a["lon"], b["lon"]))
-    return 12742 * math.asin(math.sqrt(min(1, math.sin((q - p) / 2) ** 2 + math.cos(p) * math.cos(q) * math.sin((v - u) / 2) ** 2)))
+spots = [dict(place=r["place"], lat=float(r["lat"]), lon=float(r["lon"])) for r in sorted({r["node"]: r for r in reversed(rows)}.values(), key=lambda r: int(r["row_id"]))]
 pick = [spots[0]]; near = [km(pick[0], s) for s in spots]  # always add the gauge farthest from those already picked
 while len(pick) < WANT:
     i = max(range(len(spots)), key=near.__getitem__); pick.append(spots[i]); near = [min(n, km(spots[i], s)) for n, s in zip(near, spots)]
-typical = json.loads((SRC / "results/practice_tuning.json").read_text())["forward"]["real_floor_median_abs_min"]
-(OUT / "network.json").write_text(json.dumps(dict(typicalClockErrorMin=typical, clockErrorSource="orphanwave results/practice_tuning.json forward.real_floor_median_abs_min",
-    gauges=[dict(place=r["place"], lat=float(r["lat"]), lon=float(r["lon"])) for r in pick]), indent=1))
-fresh = json.loads((SRC / "results/summary_fresh.json").read_text())   # the only score the page may show
-a, b, c = fresh["all"], fresh["answered"], fresh["cant_tell"]
-(OUT / "score.json").write_text(json.dumps(dict(source="orphanwave results/summary_fresh.json", commit=fresh["commit"], events=a["events"], medianKm=a["solver_median_km"],
-    firstGaugeKm=a["first"]["median_km"], gapCiKm=a["first"]["gap_ci"], flatKm=a["flat"]["median_km"], closerThanFirst=a["first"]["solver_closer"], over1000=a["far_misses_over_1000"], worstKm=a["worst_km"],
-    answered=b["events"], answeredMedianKm=b["solver_median_km"], refused=c["events"], refusedMedianKm=c["solver_median_km"]), indent=1))
-(OUT / "SOURCE.json").write_text(json.dumps(dict(made=made), indent=1))
-print(made, "|", sum(p.stat().st_size for p in OUT.rglob("*") if p.is_file()) // 1024, "KB in all")
+forward = json.loads((SRC / "results/practice_tuning.json").read_text())["forward"]
+(OUT / "network.json").write_text(json.dumps(dict(typicalClockErrorMin=forward["real_floor_median_abs_min"], flatClockErrorMin=forward["flat_median_abs_min"], clockErrorSource="orphanwave results/practice_tuning.json forward", gauges=pick), indent=1))
+
+fresh = json.loads((SRC / "results/summary_fresh.json").read_text()); a, b, c, big = (fresh[x] for x in ("all", "answered", "cant_tell", "big_quakes_m8_up"))
+F = [e["result"] for e in out if e["group"] == "fresh"]    # the near/far split is my own look after scoring, not part of the plan
+halves = {n: dict(events=len(v), medianKm=round(float(np.median(v)), 1)) for n, v in (("near", [r["missKm"] for r in F if r["nearestGaugeKm"] <= 300]), ("far", [r["missKm"] for r in F if r["nearestGaugeKm"] > 300]))}
+(OUT / "score.json").write_text(json.dumps(dict(source="orphanwave results/summary_fresh.json", commit=fresh["commit"], events=a["events"], medianKm=a["solver_median_km"], ciKm=a["solver_ci"],
+    firstGaugeKm=a["first"]["median_km"], gapCiKm=a["first"]["gap_ci"], flatKm=a["flat"]["median_km"], closerThanFirst=a["first"]["solver_closer"], closerThanFlat=a["flat"]["solver_closer"], over1000=a["far_misses_over_1000"], firstOver1000=a["first"]["far_misses_over_1000"], flatOver1000=a["flat"]["far_misses_over_1000"], worstKm=a["worst_km"],
+    answered=b["events"], answeredMedianKm=b["solver_median_km"], refused=c["events"], refusedMedianKm=c["solver_median_km"], bigEvents=big["events"], bigMedianKm=big["solver_median_km"], bigOver1000=big["far_misses_over_1000"], nearGauge=halves["near"], farFromGauge=halves["far"]), indent=1))
+(OUT / "SOURCE.json").write_text(json.dumps(dict(made="scripts/import-data.py", waves=len(out), gaugeMaps=len(list((OUT / "tt").iterdir()))), indent=1))
+print((OUT / "SOURCE.json").read_text(), (OUT / "score.json").read_text(), sum(p.stat().st_size for p in OUT.rglob("*") if p.is_file()) // 1024, "KB in all")

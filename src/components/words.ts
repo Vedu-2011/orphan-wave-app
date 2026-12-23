@@ -9,7 +9,26 @@ export function placeName(raw: string) {
 const NAMES: Record<number, string> = {
   1762: "Alaska, 1946", 1902: "Chile, 1960", 5413: "Japan, 2011", 5802: "South Atlantic, 2021", 2398: "Bismarck Sea, 2002", 2257: "Kuril Islands, 1995",
 };
-export const eventName = (e: EventFile) => NAMES[e.id] ?? `${placeName(e.place)}, ${e.year}`;
+// The catalogue's shorthand, written out.
+const PLACES: Record<string, string> = {
+  "OFF COAST": "Off Ecuador", "NEAR NORTH COAST": "North coast of Indonesia", "NORTHEASTERN COAST": "Dominican Republic", "TOHUKU, JAPAN": "Tohoku",
+  "HONSHU: S COAST": "South coast of Honshu", "HONSHU: W COAST": "West coast of Honshu", "TAIWAN:  SOUTHEAST OF": "Southeast of Taiwan",
+  "S OF RAOUL ISLAND, KERMADEC ISLANDS": "South of Raoul Island", "OFF W. COAST OF SUMATRA": "West coast of Sumatra", "OFF W. COAST OF N SUMATRA": "Northwest Sumatra",
+  "E. COAST HONSHU ISLAND": "East coast of Honshu", "SOUTH COAST HONSHU ISLAND": "South coast of Honshu", "OFF COAST GWADAR": "Off Gwadar",
+  "OFF COAST OF HONSHU ISLAND": "Off Honshu", "OFF EAST COAST OF HONSHU ISLAND": "East coast of Honshu", "OFF SOUTHEAST COAST KII PENINSULA": "Kii Peninsula",
+  "OFF FUKUSHIMA PREFECTURE": "Off Fukushima", "OFF WEST COAST OF SOUTH ISLAND": "West of South Island",
+};
+const SIDES: Record<string, string> = { "N.": "North", "S.": "South", "E.": "East", "W.": "West", "NW.": "Northwest", "SE.": "Southeast" };
+export const wavePlace = (e: EventFile) => PLACES[e.place] ?? placeName(e.place.replace(/^(N|S|E|W|NW|SE)\. /, (m) => `${SIDES[m.trim()]} `)).replace(/ Of /g, " of ");
+export const eventName = (e: EventFile) => NAMES[e.id] ?? `${wavePlace(e)}, ${e.year}`;
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+export const eventDate = (e: EventFile) => `${MONTHS[e.month - 1]} ${e.day}, ${e.year}`;
+/** What part this wave played, so nobody mistakes a practice wave for a test. */
+export const GROUPS = {
+  fresh: { title: "The test", line: "I scored this wave once, after the rule was fixed." },
+  seen: { title: "Seen in an early trial", line: "I saw this wave in an early trial, so it is not in the test score." },
+  practice: { title: "Used to choose the rule", line: "I used this wave to choose the rule, so it is not in the test score." },
+} as const;
 export const km = (n: number) => `${Math.round(n).toLocaleString("en-US")} km`;
 export function gap(hours: number) {
   const m = Math.round(hours * 60), h = Math.floor(m / 60);
