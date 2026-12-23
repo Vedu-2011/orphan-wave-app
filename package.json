@@ -9,7 +9,8 @@
     "start": "serve out -l 3160",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "e2e": "playwright test"
+    "e2e": "playwright test",
+    "import-data": "~/Hackathons/_data/orphanwave/.venv/bin/python -B scripts/import-data.py"
   },
   "dependencies": {
     "@fontsource-variable/funnel-display": "^5.3.1",

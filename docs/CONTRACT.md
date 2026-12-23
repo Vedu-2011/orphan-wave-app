@@ -28,8 +28,8 @@ Files live in ~/Hackathons/_data/orphanwave/data/app/. Copy them into public/dat
 Say "distance from the recorded source", never "error in the true source". Group "seen" = "seen in an early trial".
 
 ## App side (os1, Dec 23)
-- Shapes above are agreed as written. `scripts/import-data.mjs` copies data/app into public/data; the app never writes back.
+- Shapes above are agreed as written. `scripts/import-data.py` (npm run import-data) copies data/app into public/data; the app never writes back.
 - Events wanted: 6. Opener = 1946 Unimak Island (id 1762) if the frozen settings answer it, otherwise the best answered one from the practice group. Please include one bad one (`good: false`).
-- Until data/app exists the app makes stand-in files of the same shape with its own solver (`npm run standin`). events.json then has `standin: true` on each event and the page says so.
+- Until data/app exists the import runs os2's own export code on practice events and writes into public/data (nothing is written in the os2 folder).
 - "Hide one yourself" uses only `depth_05deg.u16.gz` + settings.json. Trip times for it are worked out in the browser by src/engine/travelTime.ts.
 - `node` is only a file name to the app.

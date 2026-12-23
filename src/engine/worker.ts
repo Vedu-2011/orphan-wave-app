@@ -1,0 +1,50 @@
+import { hideAndFind } from "./hide";
+import { openU16, toHours } from "./load";
+import { locate } from "./locate";
+import type { Ask, EventFile, NetworkFile, Tell } from "./messages";
+import { buildSea, tripTimes, type Sea } from "./travelTime";
+import type { Settings } from "./types";
+
+const ctx = self as unknown as DedicatedWorkerGlobalScope;
+let base = "", settings: Settings, events: EventFile[] = [], network: NetworkFile, depth: Float32Array, sea: Sea | null = null;
+const eventTrips = new Map<number, Promise<Float32Array[]>>(), gaugeTrips = new Map<number, Float32Array>();
+
+const get = async (name: string) => { const r = await fetch(base + name); if (!r.ok) throw new Error(`${name}: ${r.status}`); return r; };
+const json = async <T,>(name: string) => (await get(name)).json() as Promise<T>;
+const map = async (name: string) => openU16(await (await get(name)).arrayBuffer());
+const tell = (m: Tell, move: Transferable[] = []) => ctx.postMessage(m, move);
+
+function tripsOf(e: EventFile) {
+  let p = eventTrips.get(e.id);
+  if (!p) {
+    p = Promise.all(e.gauges.map(async (g) => toHours(await map(`tt/${g.node}.u16.gz`))));
+    p.catch(() => eventTrips.delete(e.id)); // a dropped connection can be tried again
+    eventTrips.set(e.id, p);
+  }
+  return p;
+}
+async function answer(m: Ask) {
+  if (m.type === "open") {
+    base = m.base;
+    const [d, s, e, n] = await Promise.all([map("depth_05deg.u16.gz"), json<Settings>("settings.json"), json<EventFile[]>("events.json"), json<NetworkFile>("network.json")]);
+    depth = Float32Array.from(d); settings = s; events = e; network = n;
+    return tell({ type: "opened", depth, settings, events, typicalClockErrorMin: n.typicalClockErrorMin });
+  }
+  if (m.type === "hide") {
+    sea ??= buildSea(depth);
+    const s = sea, r = hideAndFind(s, network, settings, m.spot, m.seed, m.broken, (q) => {
+      let t = gaugeTrips.get(q); if (!t) gaugeTrips.set(q, (t = tripTimes(s, q))); return t;
+    }, (done, of) => tell({ type: "hide-step", done, of }));
+    return tell(r ? { type: "hide-solved", ...r } : { type: "not-sea" });
+  }
+  const e = events.find((x) => x.id === m.id);
+  if (!e) throw new Error(`No event ${m.id}`);
+  const trips = await tripsOf(e);
+  if (m.type === "prepare") return tell({ type: "ready", id: e.id });
+  const gauges = e.gauges.map((g) => ({ place: g.place, lat: g.lat, lon: g.lon, hours: g.minutes / 60 }));
+  const found = locate(gauges.map((g, i) => ({ hours: g.hours, trip: trips[i]! })), settings);
+  tell({ type: "event-solved", id: e.id, gauges, trips, found, broken: null });
+}
+ctx.onmessage = (ev: MessageEvent<Ask>) => {
+  answer(ev.data).catch((err: unknown) => tell({ type: "failed", during: ev.data.type, message: err instanceof Error ? err.message : String(err) }));
+};

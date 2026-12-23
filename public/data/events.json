@@ -1,0 +1,758 @@
+[
+ {
+  "id": 1762,
+  "year": 1946,
+  "month": 4,
+  "day": 1,
+  "place": "UNIMAK ISLAND, AK",
+  "country": "USA",
+  "magnitude": 8.6,
+  "cause": "earthquake and landslide",
+  "source": {
+   "lat": 53.492,
+   "lon": -162.832
+  },
+  "group": "practice",
+  "good": true,
+  "gauges": [
+   {
+    "rowId": 7676,
+    "place": "SITKA, AK",
+    "lat": 57.052,
+    "lon": -135.342,
+    "minutes": 174,
+    "node": 1276134
+   },
+   {
+    "rowId": 2709,
+    "place": "HONOLULU, OAHU, HI",
+    "lat": 21.3067,
+    "lon": -157.867,
+    "minutes": 274,
+    "node": 1026426
+   },
+   {
+    "rowId": 2665,
+    "place": "CRESCENT CITY, CA",
+    "lat": 41.7456,
+    "lon": -124.184,
+    "minutes": 278,
+    "node": 1184659
+   },
+   {
+    "rowId": 12242,
+    "place": "AYUKAWA",
+    "lat": 38.3,
+    "lon": 141.5,
+    "minutes": 318,
+    "node": 1159860
+   },
+   {
+    "rowId": 29742,
+    "place": "VICTORIA, BRITISH COLUMBIA",
+    "lat": 48.425,
+    "lon": -123.372,
+    "minutes": 319,
+    "node": 1228010
+   },
+   {
+    "rowId": 2685,
+    "place": "SAN MATEO, CA",
+    "lat": 37.58,
+    "lon": -122.32,
+    "minutes": 381,
+    "node": 1154116
+   },
+   {
+    "rowId": 12247,
+    "place": "KUSHIMOTO",
+    "lat": 33.467,
+    "lon": 135.783,
+    "minutes": 384,
+    "node": 1123116
+   },
+   {
+    "rowId": 2681,
+    "place": "SAN DIEGO, CA",
+    "lat": 32.715,
+    "lon": -117.174,
+    "minutes": 406,
+    "node": 1117338
+   },
+   {
+    "rowId": 2796,
+    "place": "TALARA",
+    "lat": -4.583,
+    "lon": -81.283,
+    "minutes": 870,
+    "node": 774214
+   },
+   {
+    "rowId": 2795,
+    "place": "MATARANI",
+    "lat": -17.0009,
+    "lon": -72.1088,
+    "minutes": 986,
+    "node": 647752
+   },
+   {
+    "rowId": 2692,
+    "place": "ANTOFAGASTA",
+    "lat": -23.65,
+    "lon": -70.404,
+    "minutes": 1041,
+    "node": 583896
+   },
+   {
+    "rowId": 2695,
+    "place": "VALPARAISO",
+    "lat": -33.02767128,
+    "lon": -71.62787275,
+    "minutes": 1087,
+    "node": 486205
+   }
+  ],
+  "result": {
+   "pin": {
+    "lat": 56.25,
+    "lon": -163.75
+   },
+   "missKm": 312.2,
+   "firstGaugeKm": 1772.8,
+   "flatKm": 739.5,
+   "patchKm": 611.6,
+   "disagreeMin": 8.2,
+   "answered": true
+  }
+ },
+ {
+  "id": 5802,
+  "year": 2021,
+  "month": 8,
+  "day": 12,
+  "place": "SOUTHERN ATLANTIC OCEAN",
+  "country": "UK TERRITORY",
+  "magnitude": 8.1,
+  "cause": "earthquake",
+  "source": {
+   "lat": -58.416,
+   "lon": -25.321
+  },
+  "group": "practice",
+  "good": true,
+  "gauges": [
+   {
+    "rowId": 38800,
+    "place": "VERNADSKY FARADAY, ARGENTINE ISL",
+    "lat": -65.25,
+    "lon": -64.2667,
+    "minutes": 372,
+    "node": 81423
+   },
+   {
+    "rowId": 38801,
+    "place": "PUERTO DESEADO",
+    "lat": -47.7536,
+    "lon": -65.9147,
+    "minutes": 469,
+    "node": 306348
+   },
+   {
+    "rowId": 38802,
+    "place": "SALVADOR",
+    "lat": -12.96733,
+    "lon": -38.51666,
+    "minutes": 476,
+    "node": 689596
+   },
+   {
+    "rowId": 35831,
+    "place": "PORT LOUIS HARBOUR",
+    "lat": -20.1573,
+    "lon": 57.5041,
+    "minutes": 656,
+    "node": 618479
+   },
+   {
+    "rowId": 38803,
+    "place": "FARATEA, SOCIETY IS, TAHITI",
+    "lat": -17.7209,
+    "lon": -149.304,
+    "minutes": 876,
+    "node": 640730
+   },
+   {
+    "rowId": 38804,
+    "place": "ARONA, TENERIFE, CANARY IS",
+    "lat": 28.0469,
+    "lon": -16.7181,
+    "minutes": 906,
+    "node": 1082925
+   },
+   {
+    "rowId": 38809,
+    "place": "D51407 BPR, SE OF HONOLULU, HI",
+    "lat": 19.558333,
+    "lon": -156.535833,
+    "minutes": 1203,
+    "node": 1011695
+   },
+   {
+    "rowId": 38806,
+    "place": "SANTA MONICA, CA",
+    "lat": 34.008,
+    "lon": -118.5,
+    "minutes": 1275,
+    "node": 1126331
+   },
+   {
+    "rowId": 38810,
+    "place": "D46411 BPR, NW OF SAN FRANCISCO, CA",
+    "lat": 39.323333,
+    "lon": -127.06,
+    "minutes": 1275,
+    "node": 1166706
+   },
+   {
+    "rowId": 39094,
+    "place": "TOFINO (CLAYOQUOT),BRITISH COLUMBIA",
+    "lat": 49.153,
+    "lon": -125.913,
+    "minutes": 1393,
+    "node": 1231813
+   },
+   {
+    "rowId": 38817,
+    "place": "D46414 BPR, SE OF CHIRIKOF IS, AK",
+    "lat": 53.725556,
+    "lon": -152.483333,
+    "minutes": 1445,
+    "node": 1256563
+   },
+   {
+    "rowId": 38818,
+    "place": "D46415 BPR, SW OF JUNEAU, AK",
+    "lat": 52.974722,
+    "lon": -139.940278,
+    "minutes": 1453,
+    "node": 1252325
+   }
+  ],
+  "result": {
+   "pin": {
+    "lat": -57.75,
+    "lon": -24.75
+   },
+   "missKm": 81.3,
+   "firstGaugeKm": 2139.1,
+   "flatKm": 4118.0,
+   "patchKm": 608.2,
+   "disagreeMin": 24.4,
+   "answered": true
+  }
+ },
+ {
+  "id": 1867,
+  "year": 1957,
+  "month": 3,
+  "day": 9,
+  "place": "ANDREANOF ISLANDS, AK",
+  "country": "USA",
+  "magnitude": 8.6,
+  "cause": "earthquake",
+  "source": {
+   "lat": 51.499,
+   "lon": -175.626
+  },
+  "group": "practice",
+  "good": true,
+  "gauges": [
+   {
+    "rowId": 3545,
+    "place": "UNALASKA, DUTCH HARBOR, AK",
+    "lat": 53.898,
+    "lon": -166.515,
+    "minutes": 84,
+    "node": 1257381
+   },
+   {
+    "rowId": 3677,
+    "place": "MIDWAY ISLANDS",
+    "lat": 28.215,
+    "lon": -177.361,
+    "minutes": 191,
+    "node": 1083344
+   },
+   {
+    "rowId": 3595,
+    "place": "HILO, HAWAII, HI",
+    "lat": 19.7303,
+    "lon": -155.0553,
+    "minutes": 288,
+    "node": 1013187
+   },
+   {
+    "rowId": 3563,
+    "place": "CRESCENT CITY, CA",
+    "lat": 41.7456,
+    "lon": -124.184,
+    "minutes": 311,
+    "node": 1184659
+   },
+   {
+    "rowId": 3675,
+    "place": "KWAJALEIN, MARSHALL ISLANDS",
+    "lat": 8.733,
+    "lon": 167.733,
+    "minutes": 378,
+    "node": 908561
+   },
+   {
+    "rowId": 3667,
+    "place": "APRA HARBOR, GUAM",
+    "lat": 13.433,
+    "lon": 144.65,
+    "minutes": 400,
+    "node": 955067
+   },
+   {
+    "rowId": 3665,
+    "place": "CHRISTMAS ISLAND, LINE ISLANDS",
+    "lat": 1.984,
+    "lon": -157.473,
+    "minutes": 437,
+    "node": 838398
+   },
+   {
+    "rowId": 3556,
+    "place": "PAGO PAGO, AMERICAN SAMOA",
+    "lat": -14.2766,
+    "lon": -170.689,
+    "minutes": 546,
+    "node": 675371
+   },
+   {
+    "rowId": 3652,
+    "place": "ACAPULCO",
+    "lat": 16.8379333,
+    "lon": -99.903,
+    "minutes": 651,
+    "node": 986304
+   },
+   {
+    "rowId": 3672,
+    "place": "EASTER ISLAND",
+    "lat": -27.15,
+    "lon": -109.45,
+    "minutes": 833,
+    "node": 548615
+   },
+   {
+    "rowId": 3683,
+    "place": "TALARA",
+    "lat": -4.583,
+    "lon": -81.283,
+    "minutes": 903,
+    "node": 774214
+   },
+   {
+    "rowId": 3580,
+    "place": "TALCAHUANO",
+    "lat": -36.6953,
+    "lon": -73.1063,
+    "minutes": 1138,
+    "node": 443247
+   }
+  ],
+  "result": {
+   "pin": {
+    "lat": 51.75,
+    "lon": -174.25
+   },
+   "missKm": 99.0,
+   "firstGaugeKm": 668.8,
+   "flatKm": 1454.6,
+   "patchKm": 552.9,
+   "disagreeMin": 9.1,
+   "answered": true
+  }
+ },
+ {
+  "id": 4682,
+  "year": 2010,
+  "month": 2,
+  "day": 27,
+  "place": "CENTRAL CHILE",
+  "country": "CHILE",
+  "magnitude": 8.8,
+  "cause": "earthquake",
+  "source": {
+   "lat": -36.122,
+   "lon": -72.898
+  },
+  "group": "practice",
+  "good": true,
+  "gauges": [
+   {
+    "rowId": 16991,
+    "place": "VALPARAISO",
+    "lat": -33.02767128,
+    "lon": -71.62787275,
+    "minutes": 3,
+    "node": 486205
+   },
+   {
+    "rowId": 16980,
+    "place": "EASTER ISLAND",
+    "lat": -27.15,
+    "lon": -109.45,
+    "minutes": 331,
+    "node": 548615
+   },
+   {
+    "rowId": 16995,
+    "place": "QUEPOS",
+    "lat": 9.4246,
+    "lon": -84.1711,
+    "minutes": 462,
+    "node": 914090
+   },
+   {
+    "rowId": 17098,
+    "place": "SCOTT BASE (NEW ZEALAND)",
+    "lat": -77.85,
+    "lon": 166.767,
+    "minutes": 641,
+    "node": 467
+   },
+   {
+    "rowId": 17011,
+    "place": "HIVA OA ISLAND, MARQUESAS ISLANDS",
+    "lat": -9.8049,
+    "lon": -139.0347,
+    "minutes": 667,
+    "node": 722247
+   },
+   {
+    "rowId": 17038,
+    "place": "APIA, UPOLU ISLAND",
+    "lat": -13.8268,
+    "lon": -171.7613,
+    "minutes": 794,
+    "node": 680459
+   },
+   {
+    "rowId": 17089,
+    "place": "GREEN ISLAND",
+    "lat": -45.9523,
+    "lon": 170.3867,
+    "minutes": 804,
+    "node": 330939
+   },
+   {
+    "rowId": 17021,
+    "place": "ARENA COVE, CA",
+    "lat": 38.914,
+    "lon": -123.711,
+    "minutes": 854,
+    "node": 1164209
+   },
+   {
+    "rowId": 17027,
+    "place": "MIDWAY ISLANDS",
+    "lat": 28.215,
+    "lon": -177.361,
+    "minutes": 1072,
+    "node": 1083344
+   },
+   {
+    "rowId": 17124,
+    "place": "MANUS ISLAND, ADMIRALTY ISLANDS",
+    "lat": -2.035,
+    "lon": 147.367,
+    "minutes": 1211,
+    "node": 799499
+   },
+   {
+    "rowId": 17072,
+    "place": "SEVERO-KURILSK, PARAMUSHIR ISLAND",
+    "lat": 50.68333,
+    "lon": 156.13,
+    "minutes": 1314,
+    "node": 1241510
+   },
+   {
+    "rowId": 17062,
+    "place": "NAHA",
+    "lat": 26.217,
+    "lon": 127.667,
+    "minutes": 1520,
+    "node": 1068751
+   }
+  ],
+  "result": {
+   "pin": {
+    "lat": -33.25,
+    "lon": -71.75
+   },
+   "missKm": 336.2,
+   "firstGaugeKm": 363.2,
+   "flatKm": 755.0,
+   "patchKm": 193.6,
+   "disagreeMin": 25.3,
+   "answered": true
+  }
+ },
+ {
+  "id": 5763,
+  "year": 2021,
+  "month": 2,
+  "day": 10,
+  "place": "LOYALTY ISLANDS",
+  "country": "NEW CALEDONIA",
+  "magnitude": 7.7,
+  "cause": "earthquake",
+  "source": {
+   "lat": -23.054,
+   "lon": 171.601
+  },
+  "group": "practice",
+  "good": true,
+  "gauges": [
+   {
+    "rowId": 34745,
+    "place": "MARE ISLAND",
+    "lat": -21.548,
+    "lon": 167.877,
+    "minutes": 47,
+    "node": 604271
+   },
+   {
+    "rowId": 34749,
+    "place": "NORFOLK ISLAND",
+    "lat": -29.05833,
+    "lon": 167.95361,
+    "minutes": 85,
+    "node": 529453
+   },
+   {
+    "rowId": 34748,
+    "place": "SUVA, KING'S WHARF",
+    "lat": -18.1342,
+    "lon": 178.4236,
+    "minutes": 90,
+    "node": 637257
+   },
+   {
+    "rowId": 34750,
+    "place": "NORTH CAPE",
+    "lat": -34.4148,
+    "lon": 173.0487,
+    "minutes": 127,
+    "node": 472377
+   },
+   {
+    "rowId": 36996,
+    "place": "D5401003 BPR, SE OF TONGA",
+    "lat": -23.3516,
+    "lon": -173.4015,
+    "minutes": 139,
+    "node": 584916
+   },
+   {
+    "rowId": 36995,
+    "place": "D5401001 BPR, ENE OF AUCKLAND, NZ",
+    "lat": -36.0493,
+    "lon": -177.708,
+    "minutes": 141,
+    "node": 450616
+   },
+   {
+    "rowId": 34756,
+    "place": "FONGAFALE",
+    "lat": -8.502,
+    "lon": 179.195,
+    "minutes": 186,
+    "node": 735617
+   },
+   {
+    "rowId": 34755,
+    "place": "APIA, UPOLU ISLAND",
+    "lat": -13.8268,
+    "lon": -171.7613,
+    "minutes": 212,
+    "node": 680459
+   },
+   {
+    "rowId": 34758,
+    "place": "GOLD COAST, QUEENSLAND",
+    "lat": -27.9387,
+    "lon": 153.4326,
+    "minutes": 236,
+    "node": 541273
+   },
+   {
+    "rowId": 36986,
+    "place": "OWENGA, CHATHAM ISLAND",
+    "lat": -44.0248,
+    "lon": -176.369,
+    "minutes": 285,
+    "node": 351950
+   },
+   {
+    "rowId": 36987,
+    "place": "JACKSON BAY",
+    "lat": -43.9733,
+    "lon": 168.6161,
+    "minutes": 307,
+    "node": 356067
+   },
+   {
+    "rowId": 36993,
+    "place": "SOUTHPORT JETTY, TASMANIA",
+    "lat": -43.4333,
+    "lon": 146.9748,
+    "minutes": 372,
+    "node": 362213
+   }
+  ],
+  "result": {
+   "pin": {
+    "lat": -23.25,
+    "lon": 171.75
+   },
+   "missKm": 26.6,
+   "firstGaugeKm": 418.1,
+   "flatKm": 74.6,
+   "patchKm": 316.7,
+   "disagreeMin": 10.0,
+   "answered": true
+  }
+ },
+ {
+  "id": 2260,
+  "year": 1996,
+  "month": 2,
+  "day": 17,
+  "place": "IRIAN JAYA",
+  "country": "INDONESIA",
+  "magnitude": 8.2,
+  "cause": "earthquake and landslide",
+  "source": {
+   "lat": -0.891,
+   "lon": 136.952
+  },
+  "group": "practice",
+  "good": false,
+  "gauges": [
+   {
+    "rowId": 15416,
+    "place": "ISHIGAKIKO",
+    "lat": 24.333,
+    "lon": 124.167,
+    "minutes": 780,
+    "node": 1052472
+   },
+   {
+    "rowId": 15417,
+    "place": "NAHA",
+    "lat": 26.217,
+    "lon": 127.667,
+    "minutes": 799,
+    "node": 1068751
+   },
+   {
+    "rowId": 15392,
+    "place": "CHICHIJIMA ISLAND",
+    "lat": 27.0939,
+    "lon": 142.1947,
+    "minutes": 803,
+    "node": 1075398
+   },
+   {
+    "rowId": 6409,
+    "place": "HYUGA-SHIRAHAMA",
+    "lat": 32.433,
+    "lon": 131.667,
+    "minutes": 850,
+    "node": 1115409
+   },
+   {
+    "rowId": 15425,
+    "place": "YAENE, HACHIJO ISLAND",
+    "lat": 33.1,
+    "lon": 139.767,
+    "minutes": 852,
+    "node": 1120564
+   },
+   {
+    "rowId": 6416,
+    "place": "MAISAKA",
+    "lat": 34.683,
+    "lon": 137.617,
+    "minutes": 869,
+    "node": 1132152
+   },
+   {
+    "rowId": 32168,
+    "place": "WINTER HARBOR, BRITISH COLUMBIA",
+    "lat": 50.513,
+    "lon": -128.028,
+    "minutes": 892,
+    "node": 1239293
+   },
+   {
+    "rowId": 15393,
+    "place": "CHOSHI",
+    "lat": 35.75,
+    "lon": 140.867,
+    "minutes": 929,
+    "node": 1140914
+   },
+   {
+    "rowId": 15402,
+    "place": "MIYAKO",
+    "lat": 39.65,
+    "lon": 141.983,
+    "minutes": 935,
+    "node": 1169875
+   },
+   {
+    "rowId": 32164,
+    "place": "VICTORIA, BRITISH COLUMBIA",
+    "lat": 48.425,
+    "lon": -123.372,
+    "minutes": 944,
+    "node": 1228010
+   },
+   {
+    "rowId": 15399,
+    "place": "KUSHIRO",
+    "lat": 42.9756,
+    "lon": 144.3714,
+    "minutes": 1002,
+    "node": 1193508
+   },
+   {
+    "rowId": 15401,
+    "place": "KOBE",
+    "lat": 34.683,
+    "lon": 135.183,
+    "minutes": 1034,
+    "node": 1132144
+   }
+  ],
+  "result": {
+   "pin": {
+    "lat": -66.75,
+    "lon": -16.75
+   },
+   "missKm": 12214.8,
+   "firstGaugeKm": 3125.5,
+   "flatKm": 9401.6,
+   "patchKm": 14299.9,
+   "disagreeMin": 20.6,
+   "answered": false
+  }
+ }
+]

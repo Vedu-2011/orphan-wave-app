@@ -1,0 +1,306 @@
+{
+ "typicalClockErrorMin": 13.1,
+ "clockErrorSource": "orphanwave results/practice_tuning.json forward.real_floor_median_abs_min",
+ "gauges": [
+  {
+   "place": "ABURATSUBO",
+   "lat": 35.167,
+   "lon": 139.617
+  },
+  {
+   "place": "SALVADOR",
+   "lat": -12.96733,
+   "lon": -38.51666
+  },
+  {
+   "place": "MURUROA ISLANDS",
+   "lat": -21.87,
+   "lon": -138.92
+  },
+  {
+   "place": "PORT LOUIS HARBOUR",
+   "lat": -20.1573,
+   "lon": 57.5041
+  },
+  {
+   "place": "LIVORNO",
+   "lat": 43.54628611,
+   "lon": 10.29933889
+  },
+  {
+   "place": "ASTORIA, OR",
+   "lat": 46.208,
+   "lon": -123.767
+  },
+  {
+   "place": "PORTLAND",
+   "lat": -38.3434,
+   "lon": 141.6132
+  },
+  {
+   "place": "VERNADSKY FARADAY, ARGENTINE ISL",
+   "lat": -65.25,
+   "lon": -64.2667
+  },
+  {
+   "place": "BALTRA ISLAND",
+   "lat": -0.433,
+   "lon": -90.283
+  },
+  {
+   "place": "JOHNSTON ISLAND",
+   "lat": 16.7363,
+   "lon": -169.5283
+  },
+  {
+   "place": "PORT BLAIR, ANDAMAN ISLANDS",
+   "lat": 11.675,
+   "lon": 92.761
+  },
+  {
+   "place": "HALIFAX, NOVA SCOTIA",
+   "lat": 44.633,
+   "lon": -63.583
+  },
+  {
+   "place": "TEMA",
+   "lat": 5.63534,
+   "lon": 0.01178
+  },
+  {
+   "place": "SALALAH",
+   "lat": 16.941,
+   "lon": 54.008
+  },
+  {
+   "place": "SUVA, KING'S WHARF",
+   "lat": -18.1342,
+   "lon": 178.4236
+  },
+  {
+   "place": "MANOKWARI",
+   "lat": -0.867,
+   "lon": 134.083
+  },
+  {
+   "place": "SYOWA STATION (JAPAN)",
+   "lat": -69.007778,
+   "lon": 39.570278
+  },
+  {
+   "place": "COQUIMBO",
+   "lat": -29.95,
+   "lon": -71.3353
+  },
+  {
+   "place": "ADAK, SWEEPER COVE, AK",
+   "lat": 51.863,
+   "lon": -176.632
+  },
+  {
+   "place": "SCOTT BASE (NEW ZEALAND)",
+   "lat": -77.85,
+   "lon": 166.767
+  },
+  {
+   "place": "POINT MURAT",
+   "lat": -21.8167,
+   "lon": 114.191
+  },
+  {
+   "place": "PONTA DELGADA",
+   "lat": 37.735,
+   "lon": -25.672
+  },
+  {
+   "place": "EASTER ISLAND",
+   "lat": -27.15,
+   "lon": -109.45
+  },
+  {
+   "place": "MAZATLAN",
+   "lat": 23.18,
+   "lon": -106.42
+  },
+  {
+   "place": "OWENGA, CHATHAM ISLAND",
+   "lat": -44.0248,
+   "lon": -176.369
+  },
+  {
+   "place": "SAN JUAN",
+   "lat": 18.483,
+   "lon": -66.133
+  },
+  {
+   "place": "KWAJALEIN, MARSHALL ISLANDS",
+   "lat": 8.733,
+   "lon": 167.733
+  },
+  {
+   "place": "LAMU",
+   "lat": -2.282,
+   "lon": 40.909
+  },
+  {
+   "place": "GAN",
+   "lat": -0.6867,
+   "lon": 73.1517
+  },
+  {
+   "place": "BATUMI",
+   "lat": 41.639,
+   "lon": 41.637
+  },
+  {
+   "place": "HONG KONG",
+   "lat": 22.25,
+   "lon": 114.17
+  },
+  {
+   "place": "ST. HELENA",
+   "lat": -15.917918,
+   "lon": -5.714394
+  },
+  {
+   "place": "SAIPAN, NORTHERN MARIANA ISLANDS",
+   "lat": 15.2266,
+   "lon": 145.742
+  },
+  {
+   "place": "CAIRNS",
+   "lat": -16.91666,
+   "lon": 145.78333
+  },
+  {
+   "place": "ENGGANO ISLAND",
+   "lat": -5.4271,
+   "lon": 102.377289
+  },
+  {
+   "place": "RAROTONGA",
+   "lat": -21.2,
+   "lon": -159.783
+  },
+  {
+   "place": "D51406 BPR, SOUTHEAST OF HAWAII",
+   "lat": -8.489,
+   "lon": -125.006
+  },
+  {
+   "place": "CHRISTMAS ISLAND, LINE ISLANDS",
+   "lat": 1.984,
+   "lon": -157.473
+  },
+  {
+   "place": "HINCHINBROOK ISL., BOSWELL BAY, AK",
+   "lat": 60.41,
+   "lon": -146.11
+  },
+  {
+   "place": "D32412 BPR, SW OF LIMA, PERU",
+   "lat": -17.975,
+   "lon": -86.392
+  },
+  {
+   "place": "PUERTO DESEADO",
+   "lat": -47.7536,
+   "lon": -65.9147
+  },
+  {
+   "place": "CHARLESTON, SC",
+   "lat": 32.75,
+   "lon": -79.916
+  },
+  {
+   "place": "SEVERO-KURILSK, PARAMUSHIR ISLAND",
+   "lat": 50.68333,
+   "lon": 156.13
+  },
+  {
+   "place": "D55015 BPR, TASMAN SEA",
+   "lat": -46.922,
+   "lon": 160.562
+  },
+  {
+   "place": "HONIARA, GUADALCANAL",
+   "lat": -9.429,
+   "lon": 159.955
+  },
+  {
+   "place": "PUERTO MADERO",
+   "lat": 14.71166,
+   "lon": -92.40166
+  },
+  {
+   "place": "POINTE LA RUE, MAHE ISLAND",
+   "lat": -4.6762,
+   "lon": 55.5294
+  },
+  {
+   "place": "NORFOLK ISLAND",
+   "lat": -29.05833,
+   "lon": 167.95361
+  },
+  {
+   "place": "BAHIA SOLANO",
+   "lat": 6.23,
+   "lon": -77.4
+  },
+  {
+   "place": "CADIZ",
+   "lat": 36.533,
+   "lon": -6.3
+  },
+  {
+   "place": "KARACHI",
+   "lat": 24.804,
+   "lon": 66.97
+  },
+  {
+   "place": "HILO, HAWAII, HI",
+   "lat": 19.7303,
+   "lon": -155.0553
+  },
+  {
+   "place": "D52404 BPR, 760 NM NE OF MANILA",
+   "lat": 20.949,
+   "lon": 132.314
+  },
+  {
+   "place": "ESPERANCE",
+   "lat": -33.870889,
+   "lon": 121.895361
+  },
+  {
+   "place": "LA JOLLA, CA",
+   "lat": 32.867,
+   "lon": -117.257
+  },
+  {
+   "place": "MIDWAY ISLANDS",
+   "lat": 28.215,
+   "lon": -177.361
+  },
+  {
+   "place": "MANUS ISLAND, ADMIRALTY ISLANDS",
+   "lat": -2.035,
+   "lon": 147.367
+  },
+  {
+   "place": "BENOA, BALI ISLAND",
+   "lat": -8.745,
+   "lon": 115.21
+  },
+  {
+   "place": "ST. MARYS, SCILLY ISLANDS, ENGLAND",
+   "lat": 49.91786,
+   "lon": -6.31722
+  },
+  {
+   "place": "NUKU HIVA ISLAND, MARQUESAS ISLANDS",
+   "lat": -8.9148,
+   "lon": -140.0958
+  }
+ ]
+}
