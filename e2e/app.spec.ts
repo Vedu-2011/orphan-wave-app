@@ -2,14 +2,18 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 const WARNING = "For past waves only. In a real event follow official warnings.";
 const stage = (p: Page) => p.locator(".stage");
-const done = (p: Page) => expect(stage(p)).toHaveAttribute("data-phase", "done", { timeout: 60_000 });
+const done = async (p: Page) => {
+  await expect(stage(p)).toHaveAttribute("data-phase", "done", { timeout: 60_000 });
+  await p.evaluate(() => scrollTo(0, 0));
+  await expect(stage(p).getByText(WARNING)).toBeInViewport({ ratio: 1 }); // all of it, on every result
+};
 /** Counts canvas pixels: pin and patch pink, and the exact foam colour of the rings. */
 const paint = (p: Page) => p.locator("canvas").evaluate((c: HTMLCanvasElement) => {
   const d = c.getContext("2d")!.getImageData(0, 0, c.width, c.height).data; let pink = 0, foam = 0;
   for (let i = 0; i < d.length; i += 4) { if (d[i]! > d[i + 1]! + 60 && d[i + 2]! > d[i + 1]! + 30) pink++; if (d[i] === 234 && d[i + 1] === 250 && d[i + 2] === 244) foam++; }
   return { pink, foam };
 });
-const shot = (p: Page, name: string) => p.screenshot({ path: `docs/screenshots/first-app/${test.info().project.name}-${name}.png` });
+const shot = (p: Page, name: string) => p.screenshot({ path: `docs/screenshots/screens/${test.info().project.name}-${name}.jpg`, type: "jpeg", quality: 72 });
 
 test("one tap finds the 1946 wave in under 10 seconds, counted from page load", async ({ page }) => {
   const errors: string[] = []; page.on("pageerror", (e) => errors.push(e.message));
@@ -41,7 +45,7 @@ test("first screen: one button, the warning, no sideways scroll, no axe problems
   await page.getByRole("heading", { name: "How close it gets" }).scrollIntoViewIfNeeded();
   await expect(page.locator(".last")).toBeInViewport();
   await page.evaluate(() => scrollTo(0, 0));
-  await page.screenshot({ path: `docs/screenshots/first-app/${test.info().project.name}-whole.png`, fullPage: true });
+  await page.screenshot({ path: `docs/screenshots/screens/${test.info().project.name}-whole.jpg`, type: "jpeg", quality: 72, fullPage: true });
 });
 
 test("hide one yourself: tap land, tap sea, break a clock", async ({ page }) => {

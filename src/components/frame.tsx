@@ -8,7 +8,7 @@ export const Nav = ({ here }: { here?: string }) => (
     <nav aria-label="Pages">{LINKS.map(([to, label]) => <a key={to} href={to} aria-current={here === to ? "page" : undefined}>{label}</a>)}</nav>
   </header>
 );
-export const Warning = () => <p className="last">{WARNING}</p>;
+export const Warning = () => <footer className="last">{WARNING}</footer>;
 export const Page = ({ here, title, children }: { here: string; title: string; children: React.ReactNode }) => (
   <div className="page"><Nav here={here} /><main className="more"><h1>{title}</h1>{children}</main><Warning /></div>
 );

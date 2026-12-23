@@ -7,5 +7,6 @@ export default defineConfig({
   projects: [
     { name: "phone", use: { viewport: { width: 375, height: 667 }, hasTouch: true, isMobile: true, deviceScaleFactor: 2 } },
     { name: "laptop", use: { viewport: { width: 1440, height: 900 } } },
+    { name: "wide", use: { viewport: { width: 1920, height: 1080 } } },
   ],
 });

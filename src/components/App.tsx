@@ -83,7 +83,7 @@ export function App({ children }: { children?: React.ReactNode }) {
     frame.current = requestAnimationFrame(tick);
   }, [draw, face]);
 
-  const latest = useRef({ events, play }); latest.current = { events, play };
+  const linked = useRef<EventFile | null>(null), latest = useRef({ events, play }); latest.current = { events, play };
   useEffect(() => {
     let w: Worker;
     try { w = new Worker(new URL("../engine/worker.ts", import.meta.url), { type: "module" }); } catch { setPhase("error"); return; }
@@ -92,7 +92,8 @@ export function App({ children }: { children?: React.ReactNode }) {
     w.onmessage = ({ data: m }: MessageEvent<Tell>) => {
       if (m.type === "opened") {
         // A link from the wave list names its wave: /?wave=1902
-        const asked = Number(new URLSearchParams(location.search).get("wave")), first = m.events.find((x) => x.id === asked) ?? m.events[0]!;
+        const asked = Number(new URLSearchParams(location.search).get("wave")), named = m.events.find((x) => x.id === asked), first = named ?? m.events[0]!;
+        linked.current = named ?? null;
         setEvents(m.events); setSettings(m.settings); setEvent(first);
         globe.current = new Globe(canvas.current!, m.depth);
         scene.current = { ...EMPTY, gauges: fromFile(first) };
@@ -125,6 +126,9 @@ export function App({ children }: { children?: React.ReactNode }) {
     if ((acted.current || phase === "pick") && document.activeElement === document.body) main.current?.focus({ preventScroll: true });
   }, [phase]);
 
+  // A link to one wave runs it straight away.
+  useEffect(() => { const e = linked.current; if (phase === "ready" && e) { linked.current = null; findNow.current(e); } }, [phase]);
+
   function find(e: EventFile) {
     cancelAnimationFrame(frame.current);
     setNote(""); setResult(null); setHidden(null); setStep("Fetching the gauge maps"); setPhase("working");
@@ -134,6 +138,7 @@ export function App({ children }: { children?: React.ReactNode }) {
     draw({ ...EMPTY, labels: true, gauges: fromFile(e) });
     ask({ type: "event", id: e.id });
   }
+  const findNow = useRef(find); findNow.current = find;
   function startHide() {
     cancelAnimationFrame(frame.current);
     setNote(""); setResult(null); setPhase("pick");

@@ -145,16 +145,22 @@ export class Globe {
     const taken: [number, number, number, number][] = [], pin = s.pin && this.project(s.pin);
     if (pin) taken.push([pin[0] - 18, pin[1] - 50, 36, 54]); // keep labels off the pin
     g.font = "600 13px 'Instrument Sans Variable', sans-serif"; g.textBaseline = "middle";
-    for (const m of s.gauges) {
-      const p = this.project(m);
-      if (!p) continue;
-      g.beginPath(); g.arc(p[0], p[1], 5, 0, 7); g.fillStyle = m.bad ? MARK : CHART; g.fill(); g.lineWidth = 2; g.strokeStyle = INK; g.stroke();
-      if (!s.labels) continue;
-      const w = g.measureText(m.label).width, right = p[0] + 11 + w < this.width - 8, x = right ? p[0] + 11 : p[0] - 11 - w;
-      const box: [number, number, number, number] = [x - 3, p[1] - 9, w + 6, 18];
-      if (taken.some((t) => box[0] < t[0] + t[2] && t[0] < box[0] + box[2] && box[1] < t[1] + t[3] && t[1] < box[1] + box[3])) continue;
-      taken.push(box);
-      g.lineWidth = 4; g.strokeStyle = "rgba(6,43,56,.85)"; g.strokeText(m.label, x, p[1]); g.fillStyle = "#fff8e3"; g.fillText(m.label, x, p[1]);
+    const seen = s.gauges.flatMap((m) => { const p = this.project(m); return p ? [{ m, x: p[0], y: p[1] }] : []; });
+    for (const { m, x, y } of seen) {
+      g.beginPath(); g.arc(x, y, 5, 0, 7); g.fillStyle = m.bad ? MARK : CHART; g.fill(); g.lineWidth = 2; g.strokeStyle = INK; g.stroke();
+      taken.push([x - 6, y - 6, 12, 12]); // no name may cover a dot
+    }
+    if (!s.labels) return;
+    // First gauges get their names first: right of the dot if there is room, else left, else none.
+    for (const { m, x: px, y } of seen) {
+      const w = g.measureText(m.label).width;
+      for (const x of [px + 11, px - 11 - w]) {
+        const box: [number, number, number, number] = [x - 3, y - 9, w + 6, 18];
+        if (box[0] < 4 || box[0] + box[2] > this.width - 4 || taken.some((t) => box[0] < t[0] + t[2] && t[0] < box[0] + box[2] && box[1] < t[1] + t[3] && t[1] < box[1] + box[3])) continue;
+        taken.push(box);
+        g.lineWidth = 4; g.strokeStyle = "rgba(6,43,56,.85)"; g.strokeText(m.label, x, y); g.fillStyle = "#fff8e3"; g.fillText(m.label, x, y);
+        break;
+      }
     }
   }
   private paintSource(g: CanvasRenderingContext2D, at: Spot, pin: Spot | null) {
