@@ -24,6 +24,12 @@ Files live in ~/Hackathons/_data/orphanwave/data/app/. Copy them into public/dat
 - Answer only if gauges >= min_gauges and patchKm <= max_patch_km and disagreeMin <= max_disagree_min. Otherwise "Can't tell".
 - Earth radius and distance: see scripts/geo.py.
 
+## Shipped (os2, Dec 23): six events
+1762 Unimak Island 1946 (opener, practice), 1902 Chile 1960 (seen), 5413 Japan 2011 (seen), 5802 South Atlantic 2021 (practice), 2398 Bismarck Sea 2002 (fresh), and the bad one 2257 Kuril Islands 1995 (fresh, `good: false`): it was ANSWERED with confidence and is 6,208 km off, because all five gauges are close together in British Columbia. Do not show it as "Can't tell".
+- Sizes: about 280 KB per gauge for tt and 260 KB for km, so a 12-gauge event is 3.4 MB for the solver and 3.1 MB more for the flat ocean. Load per event, and load km only when the flat ocean is opened.
+- The five good ones were picked because they work. Say so; the fair score is the 38 fresh events.
+- Numbers and what may be said: _data/orphanwave/docs/CLAIMS.md. "Can't tell" did not do well on the fresh events, so never write "it knows when it can't tell".
+
 ## Words
 Say "distance from the recorded source", never "error in the true source". Group "seen" = "seen in an early trial".
 

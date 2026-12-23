@@ -1,0 +1,59 @@
+/* Colours come from sea charts: blue-green depths, buff land, and the magenta that charts use for notes.
+   Magenta has one job here: what the app worked out. */
+:root { --sea: #0d4a5c; --deep: #083746; --ink: #062b38; --chart: #f3dfa6; --foam: #eafaf4; --mark: #ff8cc3; --text: "Instrument Sans Variable", sans-serif; --head: "Funnel Display Variable", sans-serif; }
+* { box-sizing: border-box; margin: 0; }
+html { background: var(--deep); }
+body { background: var(--sea); color: var(--foam); font: 400 17px/1.5 var(--text); -webkit-font-smoothing: antialiased; }
+h1, h2 { font-family: var(--head); font-weight: 800; letter-spacing: -.03em; line-height: .96; text-wrap: balance; }
+button { font: 600 17px/1.2 var(--text); color: var(--foam); background: var(--deep); border: 0; border-radius: 8px; min-height: 52px; padding: 14px 20px; cursor: pointer; transition: transform .14s cubic-bezier(.23,1,.32,1), background-color .14s; }
+button:active { transform: scale(.97); }
+button:disabled { cursor: default; opacity: .7; }
+button.main { background: var(--chart); color: var(--ink); }
+:focus-visible { outline: 3px solid var(--mark); outline-offset: 3px; }
+a { color: var(--chart); }
+
+.stage { position: relative; min-height: 100svh; display: grid; grid-template-rows: auto minmax(168px, auto) minmax(240px, 1fr) auto auto; padding: 18px 20px 14px; overflow: hidden; background: radial-gradient(120% 70% at 50% 62%, #17677a 0%, var(--sea) 60%); }
+.stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; }
+.stage canvas.picking { cursor: crosshair; }
+.name, .say, .slot, .act, .warning { position: relative; pointer-events: none; }
+.act button { pointer-events: auto; }
+.name { font: 700 18px/1 var(--head); color: var(--chart); padding-bottom: 14px; }
+.say h1 { font-size: clamp(46px, 13.4vw, 60px); }
+.say h1.answer { font-size: 27px; line-height: 1.08; letter-spacing: -.02em; }
+.say .figure { display: block; font-size: clamp(60px, 19vw, 84px); line-height: .92; color: var(--mark); font-variant-numeric: tabular-nums; }
+.say p { margin-top: 10px; max-width: 34em; }
+.say .clock { font-style: italic; font-variant-numeric: tabular-nums; }
+.act { display: flex; flex-wrap: wrap; gap: 10px; padding-top: 12px; min-height: 64px; }
+.act button { flex: 1 1 auto; }
+.note { flex-basis: 100%; font-weight: 600; color: var(--chart); }
+.warning { font-size: 14px; padding-top: 12px; text-align: center; }
+
+.more { background: var(--deep); padding: 64px 20px 72px; }
+.more > * { max-width: 680px; margin-inline: auto; }
+.more h2 { font-size: clamp(34px, 9vw, 52px); margin-top: 72px; }
+.more h2:first-child { margin-top: 0; }
+.more p { margin-top: 16px; }
+.more .formula { font: 700 clamp(26px, 7.4vw, 44px)/1.1 var(--head); color: var(--chart); margin-top: 24px; }
+.more .sources { font-size: 15px; margin-top: 40px; overflow-wrap: anywhere; }
+.more .last { font-weight: 600; }
+.waves { list-style: none; padding: 0; margin-top: 24px; display: grid; gap: 8px; }
+.waves button { width: 100%; text-align: left; background: var(--sea); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; }
+.waves span { font-weight: 400; }
+
+@media (hover: hover) and (pointer: fine) { button.main:not(:disabled):hover { background: #ffedb9; } .waves button:not(:disabled):hover { background: #14586c; } }
+@media (min-width: 900px) {
+  .stage { grid-template: auto 1fr auto auto / minmax(0, 46fr) minmax(0, 54fr); padding: 34px 48px 24px; background: radial-gradient(70% 90% at 72% 50%, #17677a 0%, var(--sea) 65%); }
+  .name { grid-area: 1 / 1; font-size: 22px; }
+  .say { grid-area: 2 / 1; align-self: center; }
+  .slot { grid-area: 1 / 2 / 5 / 3; min-height: 0; }
+  .act { grid-area: 3 / 1; justify-content: flex-start; }
+  .act button { flex: 0 0 auto; font-size: 19px; padding: 18px 26px; }
+  .warning { grid-area: 4 / 1; text-align: left; font-size: 15px; }
+  .say h1 { font-size: clamp(76px, 8.2vw, 150px); }
+  .say h1.answer { font-size: clamp(34px, 3vw, 54px); }
+  .say .figure { font-size: clamp(110px, 11vw, 200px); }
+  .say p { font-size: 20px; }
+  .more { padding-block: 110px; }
+  .waves { grid-template-columns: 1fr 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { button { transition: none; } }
