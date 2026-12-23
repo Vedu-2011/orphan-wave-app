@@ -1,5 +1,7 @@
 # Orphan Wave
-Finds where a past tsunami started, using only the times it reached each tide gauge. Everything runs in the browser.
+Finds where a past tsunami started, using arrival times and a map of sea depth. Everything runs in the browser.
+
+Live: https://orphan-wave.vercel.app
 
 **For past waves only. In a real event follow official warnings.**
 
@@ -8,7 +10,7 @@ Finds where a past tsunami started, using only the times it reached each tide ga
 I picked the wave in this picture. The app had never been tuned on it, and it did better here than on most. Of the 7 test waves it answered, this is the closest. Their middle miss is 246 km.
 
 ## Why
-Some old tsunamis were written down only by the clocks they reached. The wave's trip can be run backwards: a long wave moves at √(g × depth), so each gauge gives a guess at the start time for every square of sea. Where the guesses agree best is the best spot. The idea is decades old. What I built is a version anyone can run, tested on 163 real waves, with the bad misses left in.
+Some old tsunamis were written down only by the clocks they reached. The wave's trip can be run backwards: a long wave moves at √(g × depth), so each gauge gives a guess at the start time for every square of sea. Where the guesses agree best is the best spot. The idea is decades old. What I built is a version anyone can run on 163 real waves. I tested it on 38 I had never scored before, and left the bad misses in.
 
 ## How well it does
 I fixed the plan, then scored 38 test waves once.
