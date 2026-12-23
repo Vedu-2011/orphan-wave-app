@@ -48,6 +48,9 @@ a { color: var(--chart); }
 .waves button { width: 100%; text-align: left; background: var(--sea); display: grid; gap: 2px; }
 .waves span { font-weight: 400; }
 
+/* A short phone gives up some globe before it hides a button. */
+@media (max-width: 899px) and (max-height: 740px) { .stage { grid-template-rows: auto minmax(150px, auto) minmax(170px, 1fr) auto auto; } .say p { margin-top: 8px; } .say h1.answer + p { font-size: 16px; line-height: 1.4; } }
+
 @media (hover: hover) and (pointer: fine) { button.main:not(:disabled):hover { background: #ffedb9; } .waves button:not(:disabled):hover { background: #14586c; } .top nav a:hover { background: var(--sea); } }
 @media (min-width: 900px) {
   .stage { grid-template: auto 1fr auto auto / minmax(0, 46fr) minmax(0, 54fr); padding: 34px 48px 24px; background: radial-gradient(70% 90% at 72% 50%, #17677a 0%, var(--sea) 65%); }

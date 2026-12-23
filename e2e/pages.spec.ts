@@ -32,6 +32,7 @@ test("every wave is listed with its miss, and opens on the globe", async ({ page
   await expect(page).toHaveURL(/wave=\d+/);
   await expect(page.locator(".stage")).toHaveAttribute("data-phase", "done", { timeout: 60_000 });
   await expect(page.locator(".answer")).toHaveText(/km from the recorded source|Can’t tell/);
+  expect(await page.evaluate(() => document.querySelector(".act")!.getBoundingClientRect().bottom - document.querySelector(".stage .warning")!.getBoundingClientRect().top)).toBeLessThanOrEqual(1);
   await shot(page, "from-misses");
 });
 

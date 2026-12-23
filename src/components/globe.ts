@@ -144,6 +144,8 @@ export class Globe {
   private paintGauges(g: CanvasRenderingContext2D, s: Scene) {
     const taken: [number, number, number, number][] = [], pin = s.pin && this.project(s.pin);
     if (pin) taken.push([pin[0] - 18, pin[1] - 50, 36, 54]); // keep labels off the pin
+    const from = s.source && this.project(s.source);
+    if (from) taken.push([from[0] - 11, from[1] - 11, 22, 22]);
     g.font = "600 13px 'Instrument Sans Variable', sans-serif"; g.textBaseline = "middle";
     const seen = s.gauges.flatMap((m) => { const p = this.project(m); return p ? [{ m, x: p[0], y: p[1] }] : []; });
     for (const { m, x, y } of seen) {

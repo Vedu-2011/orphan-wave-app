@@ -6,6 +6,8 @@ const done = async (p: Page) => {
   await expect(stage(p)).toHaveAttribute("data-phase", "done", { timeout: 60_000 });
   await p.evaluate(() => scrollTo(0, 0));
   await expect(stage(p).getByText(WARNING)).toBeInViewport({ ratio: 1 }); // all of it, on every result
+  const cover = await p.evaluate(() => document.querySelector(".act")!.getBoundingClientRect().bottom - document.querySelector(".stage .warning")!.getBoundingClientRect().top);
+  expect(cover, "buttons are not under the warning").toBeLessThanOrEqual(1);
 };
 /** Counts canvas pixels: pin and patch pink, and the exact foam colour of the rings. */
 const paint = (p: Page) => p.locator("canvas").evaluate((c: HTMLCanvasElement) => {

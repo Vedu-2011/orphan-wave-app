@@ -199,7 +199,7 @@ export function App({ children }: { children?: React.ReactNode }) {
                 : `${miss! > 1000 ? `This one fooled me. ${result.gauges.length} clocks pointed to the wrong place.` : `Found from ${result.gauges.length} arrival times alone.`} ${rivals(event!)}`}</p>
             </> : <>
               <h1 className="answer"><span className="figure">Can’t tell</span></h1>
-              <p>{whyText(found, settings!)}{miss !== null && ` So I don’t pin it. My best single spot was ${km(miss)} from ${spotWord}.`}{!result.hidden && ` ${rivals(event!)}`}</p>
+              <p>{whyText(found, settings!)}{miss !== null && ` My best single spot was ${km(miss)} from ${spotWord}.`}{!result.hidden && ` ${rivals(event!)}`}</p>
             </>
           ) : phase === "pick" ? <h1>Tap any sea to hide a wave.</h1>
             : phase === "error" ? <><h1>The map did not load.</h1><p>Check your connection, then reload the page.</p></>

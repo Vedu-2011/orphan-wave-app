@@ -35,7 +35,7 @@ export function gap(hours: number) {
   return h ? `${h} h ${m % 60} min` : `${m} min`;
 }
 export function whyText(f: Found | null, s: Settings) {
-  if (!f || f.why === "few-gauges") return `Fewer than ${s.min_gauges} gauges reached this sea. That is too few to pin a start.`;
-  if (f.why === "wide-patch") return "Too many places fit these clocks almost equally well. They are shaded pink.";
+  if (!f || f.why === "few-gauges") return `Fewer than ${s.min_gauges} gauges is too few to pin a start.`;
+  if (f.why === "wide-patch") return "Too many places fit these clocks almost equally well (shaded pink).";
   return `Even at the best spot, the gauges disagree by ${Math.round(f.disagreeMin)} minutes on when the wave began.`;
 }
