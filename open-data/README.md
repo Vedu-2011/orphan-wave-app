@@ -26,6 +26,8 @@ npm run open-data:check              # these copies are unchanged (needs npm ins
 | `results/` | one row per wave, one row per gauge, and the summaries |
 | `recount/` | a second program that worked the score out again. A separate Claude agent wrote it, and its complaints are in `RECOUNT.md` |
 | `story/` | the broken-clock check, run after the score and not in the plan |
+| `story/hide-check/` | 400 hidden waves run through the site's own code, after the main test. Middle miss 212 km, and "Can't tell" on 93. Start with [RESULTS.md](story/hide-check/RESULTS.md). To run it again, see below |
+| `trust/` | done after the main test: how far off the pin is with fewer gauges or worse clocks, and whether the warning goes with the big misses. Start with [RESULTS.md](trust/RESULTS.md). Run its commands from this folder. `table.py` works as it is. `run.py` and `recount.py` need `work/tt/`, the trip times `travel.py` makes |
 
 These are copies from my data project. Three things there are not here: NOAA's raw downloads, the trip-time files (`travel.py` makes them, and the same trips are repacked in `../public/data/tt`), and the tables of times taken from papers, because one paper is under copyright (the few numbers I compared with it are listed in LICENSE-DATA.md). So links to `docs/CLAIMS.md` or `data/published_*` inside the copies go nowhere.
 
@@ -55,6 +57,17 @@ Read these with it:
 - The gap to the first-gauge guess runs from -7.7 to 198.4 km, so it touches zero.
 - 126 km is not the app's accuracy. It counts 31 waves where the app says "Can't tell".
 - "Can't tell" did badly. The 7 waves it answered have a middle miss of 245.9 km, the 31 it refused 111.0 km.
+
+## Run the 400 hidden waves again
+From the main folder, after `npm install`. It takes one to three minutes.
+```
+APP="$PWD" npx tsx open-data/story/hide-check/run.mts 20261224 400 0 1 hidden-waves.json
+python3 open-data/story/hide-check/table.py hidden-waves.json
+npm run open-data:check
+```
+`table.py` prints the numbers and writes `runs.csv` and `summary.json` over mine. If the last line says every file still matches, you got the same 400 answers. RESULTS.md names an older copy of the app. I ran it again on Dec 24, 2026 with the code in this repo, and both files came out the same.
+
+This is not a real test: the app makes the wave and looks for it on the same map. The result on real waves is the 126 km below.
 
 ## Run everything from the start
 Do this in a copy of the folder. It downloads NOAA's files and takes hours.

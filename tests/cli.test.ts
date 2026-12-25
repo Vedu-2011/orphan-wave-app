@@ -1,13 +1,13 @@
 import { execFile } from "node:child_process";
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { promisify } from "node:util";
 import { afterAll, describe, expect, it } from "vitest";
 import { find } from "../cli/find";
-import { geojson, readCsv, svg } from "../cli/lib";
+import { AskMidnight, geojson, readCsv, svg } from "../cli/lib";
 import { clock } from "../cli/solve";
-import { kmBetween } from "../src/engine/grid";
+import { kmBetween, spotOf } from "../src/engine/grid";
 import { OPENER, SECOND } from "../src/components/words";
 import { report } from "../src/own/report";
 import { events } from "./helpers/real";
@@ -86,15 +86,63 @@ describe("the answer", () => {
     expect(page).toContain("<h1>Can’t tell where the wave started</h1>"); expect(page).toContain("which is not an answer"); expect(page).not.toContain("translate(");
     expect(geojson([{ gauge: "Hilo", lat: 19.7, lon: 204.9, hours: 1 }], r.found)).toContain("[-155.1,19.7]");
   }, 60_000);
+  it("when many places fit, says how far most of them are from the best spot, not from each other", async () => {
+    const e = events.find((x) => x.id === 1727)!, r = await find(HEAD + e.gauges.map((g, i) => `G${i},${g.lat},${g.lon},${g.minutes}`).join("\n"), NOW), { pin, patch, patchKm, why } = r.found;
+    expect(why).toBe("wide-patch");
+    expect(r.text).toContain(`Many places fit these clocks almost equally well, most of them within ${Math.round(patchKm).toLocaleString("en-US")} km of the best spot.`); expect(r.text).not.toContain("apart");
+    const spots = [...patch].map(spotOf), near = spots.filter((s) => kmBetween(pin, s) <= patchKm + 0.1).length;
+    expect(near / spots.length).toBeGreaterThanOrEqual(0.9); expect(near).toBeLessThan(spots.length);
+    const far = spots.reduce((a, s) => (kmBetween(pin, s) > kmBetween(pin, a) ? s : a)); // two of the places are farther apart than the number
+    expect(Math.max(...spots.map((s) => kmBetween(far, s)))).toBeGreaterThan(patchKm);
+  }, 60_000);
   it("gives no spot at all for one gauge", async () => { await expect(find(`${HEAD}${ok}174`, NOW)).rejects.toThrow(/Can’t tell from one gauge.*at least 4/); }, 60_000);
   it("names a gauge that is nowhere near the sea", async () => { await expect(find(`${HEAD}Denver,39.7,-105,5`, NOW)).rejects.toThrow(/Denver .* more than 60 km from any sea/); }, 60_000);
+});
+
+describe("clock times that may pass midnight", () => {
+  // NOAA event 2158, Chile 1985, as a clock that starts at 9:00. Read as one day it gives a confident pin 8,872 km off.
+  const wave = events.find((e) => e.id === 2158)!;
+  const typed = (add: number, wrap: boolean) => HEAD + wave.gauges.map((g, i) => {
+    const m = g.minutes + add, h = Math.floor(m / 60) % (wrap ? 24 : Infinity);
+    return `G${i},${g.lat},${g.lon},${h}:${String(m % 60).padStart(2, "0")}`;
+  }).join("\n");
+  it("asks before it gives a spot, and says how to answer", async () => {
+    expect(typed(540, true)).toContain(",0:50"); expect(typed(540, true)).not.toContain(",24:50");
+    await expect(find(typed(540, true), NOW)).rejects.toThrow(/run past midnight into the next day\?.*0:10 the next day.*24:10/);
+    await expect(find(typed(540, true), NOW)).rejects.toBeInstanceOf(AskMidnight);
+  }, 60_000);
+  it("asks about a list that is only half fixed, and names the times still under 24:00, earliest first", async () => {
+    // Read without asking, this list ends with a best spot 11,203 km off.
+    const half = typed(540, true).replace(",0:50", ",24:50"); expect(half).toContain(",24:50"); expect(half).toContain(",6:45");
+    await expect(find(half, NOW)).rejects.toThrow(/6:45.*and \d+ later.*first day.*thousands of kilometres/);
+    await expect(find(half, NOW)).rejects.toBeInstanceOf(AskMidnight);
+  }, 60_000);
+  it("gives the right pin when the hours keep counting, once told the rest are the first day", async () => {
+    await expect(find(typed(540, false), NOW)).rejects.toBeInstanceOf(AskMidnight); // nothing in it shows that every late time was fixed
+    const r = await find(typed(540, false), NOW, undefined, true);
+    expect(r.found.answered).toBe(true); expect(kmBetween(r.found.pin, wave.source)).toBeLessThan(50);
+    expect(r.text).toContain("Hour times under 24:00 were taken as the first day."); expect(r.text).not.toContain("midnight");
+  }, 60_000);
+  it("takes \"all one day\" for an answer, and says so beside the spot", async () => {
+    const text = readFileSync("examples/bismarck-2002.csv", "utf8").trim().split("\n").map((l, i) => { const c = l.split(","), m = Number(c.pop()); return i ? [...c, `${Math.floor(m / 60)}:${String(m % 60).padStart(2, "0")}`].join(",") : l; }).join("\n");
+    const plain = await find(readFileSync("examples/bismarck-2002.csv", "utf8"), NOW), r = await find(text, NOW, undefined, true);
+    expect(r.found.square).toBe(plain.found.square); expect(r.text).toContain("Every time was taken as the same day, with none past midnight."); expect(plain.text).not.toContain("midnight");
+  }, 60_000);
+  it.each([
+    ["23:50", "0:10", true], ["2:54", "4:34", true], ["09:03", "00:50", true], ["23:59", "174", true], ["2:54", "1439", true], // a clock, or could be one
+    ["23:50", "24:10", true], ["2:54", "26:30", true], ["2:54", "1440", true], // one is counted on, but the other may have been missed
+    ["24:10", "26:30", false], ["174", "26:30", false], ["174", "274", false], ["1430", "10", false], // counted on, or plain minutes
+    ["1946-04-01T23:50Z", "1946-04-02T00:10Z", false],
+  ])("%s and %s: could be past midnight is %s", (a, b, asks) => expect(readCsv(`${HEAD}A,10,20,${a}\nB,30,40,${b}`, NOW).firstDay.length > 0).toBe(asks));
 });
 
 describe("the command", () => {
   const go = (...a: string[]) => run("npx", ["tsx", "cli/find.ts", ...a]).then((r) => ({ code: 0, out: r.stdout, err: r.stderr }), (e: { code: number; stdout: string; stderr: string }) => ({ code: e.code, out: e.stdout, err: e.stderr }));
   it("fails with one plain line and never writes over the CSV", async () => {
     const csv = join(dir, "g.geojson"); writeFileSync(csv, HEAD);
-    const [none, same, kind, empty, help] = await Promise.all([go("nope.csv"), go(csv, csv), go(csv, "map.png"), go(csv, join(dir, "m.svg")), go("--help")]);
+    const night = join(dir, "night.csv"), four = HEAD + ["19.7,-155.1,23:50", "21.3,-157.9,0:10", "57.05,-135.34,3:00", "-4.58,-81.28,9:00"].map((l, i) => `G${i},${l}`).join("\n"); writeFileSync(night, four);
+    const [none, same, kind, empty, help, ask] = await Promise.all([go("nope.csv"), go(csv, csv), go(csv, "map.png"), go(csv, join(dir, "m.svg")), go("--help"), go(night, join(dir, "n.svg"))]);
+    expect(ask.code).toBe(1); expect(ask.err).toMatch(/past midnight.*npm run find -- .*night\.csv .*n\.svg --times-ok/s); expect(existsSync(join(dir, "n.svg"))).toBe(false); expect(help.out).toMatch(/24:10[^]*--times-ok/);
     expect([none, same, kind, empty].map((r) => r.code)).toEqual([1, 1, 1, 1]);
     expect(none.err).toBe('I can\'t open "nope.csv". Check the name and the folder.\n');
     expect(same.err).toContain("write over"); expect(kind.err).toContain(".svg or .geojson"); expect(empty.err).toContain("no gauges");

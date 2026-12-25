@@ -22,18 +22,18 @@ const WAYS = [
 function lanes(values: number[]) {
   const ends: number[] = [], out = new Array<number>(values.length);
   values.map((v, i) => [v, i] as const).sort((a, b) => a[0] - b[0]).forEach(([v, i]) => {
-    let l = ends.findIndex((e) => v - e > 0.034); if (l < 0) l = ends.length;
+    let l = ends.findIndex((e) => v - e > 0.04); if (l < 0) l = ends.length;
     ends[l] = v; out[i] = l;
   });
   return { of: out, n: ends.length };
 }
+/** Three rows on one scale, with the scale written once under the last. */
 export function ThreeWays() {
   return (
     <figure className="ways">
-      <figcaption>Each dot is one of the {score.events} test waves. Farther right is a bigger miss, and the bar marks the middle wave. The same numbers are in <a href="/waves">a table</a>.</figcaption>
       {WAYS.map((w) => {
         const xs = fresh.map((e) => along(e.result[w.key])), l = lanes(xs);
-        const dots: Dot[] = fresh.map((e, i) => ({ id: e.id, x: xs[i]!, y: (l.of[i]! + 0.7) / (Math.max(l.n, 7) + 0.4), km: e.result[w.key], text: `${dated(e)}: ${km(e.result[w.key])}`, to: `/?wave=${e.id}` }));
+        const dots: Dot[] = fresh.map((e, i) => ({ id: e.id, x: xs[i]!, y: (l.of[i]! + 0.75) / (Math.max(l.n, 6) + 0.3), km: e.result[w.key], text: `${dated(e)}: ${km(e.result[w.key])}`, to: `/?wave=${e.id}` }));
         return (
           <div key={w.key} className={w.key === "missKm" ? "way mine" : "way"}>
             <h3>{w.name} <b>{km(w.mid)}</b></h3>

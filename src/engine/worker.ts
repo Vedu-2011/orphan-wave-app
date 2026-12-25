@@ -3,6 +3,7 @@ import { openTrips, openU16 } from "./load";
 import { locate } from "./locate";
 import type { Ask, EventFile, NetworkFile, Tell } from "./messages";
 import { buildSea, tripTimes, type Sea } from "./travelTime";
+import { nearestSea, spotOf } from "./grid";
 import type { Settings } from "./types";
 
 const ctx = self as unknown as DedicatedWorkerGlobalScope;
@@ -31,21 +32,39 @@ async function answer(m: Ask) {
     base = m.base;
     const [d, s, e, n] = await Promise.all([map("depth_05deg.u16.gz"), json<Settings>("settings.json"), json<EventFile[]>("events.json"), json<NetworkFile>("network.json")]);
     depth = Float32Array.from(d); settings = s; events = e; network = n;
-    return tell({ type: "opened", depth, settings, events, typicalClockErrorMin: n.typicalClockErrorMin });
+    tell({ type: "opened", depth, settings, events, typicalClockErrorMin: n.typicalClockErrorMin });
+    setTimeout(() => { sea ??= buildSea(depth); }, 0); // ready before the first tap, so the wave starts at once
+    return;
   }
   if (m.type === "hide") {
     sea ??= buildSea(depth);
+    let first = true;
     const s = sea, r = hideAndFind(s, network, settings, m.spot, m.seed, m.broken, (q) => {
-      let t = gaugeTrips.get(q); if (!t) gaugeTrips.set(q, (t = tripTimes(s, q))); return t;
+      let t = gaugeTrips.get(q); if (!t) gaugeTrips.set(q, (t = tripTimes(s, q)));
+      if (first) { first = false; tell({ type: "hide-out", trip: t, source: spotOf(q) }); }
+      return t;
     }, (done, of) => tell({ type: "hide-step", done, of }));
-    if (gaugeTrips.size > 100) gaugeTrips.clear(); // hidden spots pile up; the 60 gauges are quick to redo
+    if (gaugeTrips.size > 130) gaugeTrips.clear(); // hidden spots pile up; the 60 gauges are quick to redo
     // Lakes and closed seas are water, but no gauge can hear them.
     return tell(r?.gauges.length ? { type: "hide-solved", ...r } : { type: "not-sea", cutOff: r !== null });
+  }
+  if (m.type === "warm") {
+    const s = (sea ??= buildSea(depth)), isSea = (q: number) => depth[q]! > 0;
+    // One at a time, so a tap never waits behind more than one of them.
+    for (const g of network.gauges) {
+      const q = nearestSea(isSea, g);
+      if (q >= 0 && !gaugeTrips.has(q)) gaugeTrips.set(q, tripTimes(s, q));
+      await new Promise((ok) => setTimeout(ok, 15));
+    }
+    return;
   }
   const e = events.find((x) => x.id === m.id);
   if (!e) throw new Error(`No event ${m.id}`);
   const trips = await tripsOf(e);
   if (m.type === "prepare") return tell({ type: "ready", id: e.id });
+  // For the picture only, as with a hidden wave: the real wave going out from the recorded source. locate() below never gets it.
+  const s = (sea ??= buildSea(depth)), from = nearestSea((q) => depth[q]! > 0, e.source);
+  if (from >= 0) tell({ type: "hide-out", trip: tripTimes(s, from), source: e.source });
   const gauges = e.gauges.map((g) => ({ place: g.place, lat: g.lat, lon: g.lon, hours: g.minutes / 60 }));
   const found = locate(gauges.map((g, i) => ({ hours: g.hours, trip: trips[i]! })), settings);
   tell({ type: "event-solved", id: e.id, gauges, trips, found, broken: null });

@@ -5,13 +5,13 @@ const shot = (p: Page, name: string) => p.screenshot({ path: `docs/screenshots/s
 const clean = async (p: Page) => {
   expect(await p.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
   expect((await new AxeBuilder({ page: p as never }).analyze()).violations.map((v) => `${v.id}: ${v.nodes[0]?.html}`)).toEqual([]);
-  await expect(p.locator(".last")).toBeInViewport({ ratio: 1 });
+  await expect(p.locator(".warning")).toBeInViewport({ ratio: 1 });
 };
 
-test("one tap from the first screen, an example runs, and the report saves", async ({ page }) => {
+test("from the first page, an example runs, and the report saves", async ({ page }) => {
   const errors: string[] = []; page.on("pageerror", (e) => errors.push(e.message));
   await page.goto("/");
-  await page.getByRole("link", { name: "Use your own gauge times" }).click();
+  await page.getByRole("link", { name: "Use my own times" }).click();
   await expect(page.getByText("This is not a warning tool.")).toBeInViewport();
   await page.getByRole("button", { name: "Try Bismarck Sea, 2002" }).click();
   await expect(page.getByRole("status")).toContainText(/Reading|Opening|Tracing/);
@@ -61,7 +61,9 @@ test("a run can be stopped, and a failed download can be tried again", async ({ 
   await page.getByRole("button", { name: "Try Kuril Islands, 1995" }).click();
   await expect(page.locator("#answer")).toContainText("Best fit", { timeout: 80_000 });
   await expect(page.getByText(/This one fools me/)).toBeVisible();
-  await go.click(); await expect(page.locator(".result")).toHaveCount(0);
+  // The second run can take under 30 ms, too short for a look now and then, so the page itself notes that the old answer went away.
+  await page.evaluate(() => { const old = document.querySelector(".result")!; new MutationObserver((_, o) => { if (!old.isConnected) { document.body.dataset.cleared = "yes"; o.disconnect(); } }).observe(document.body, { childList: true, subtree: true }); });
+  await go.click(); await expect(page.locator("body")).toHaveAttribute("data-cleared", "yes");
   await expect(page.locator("#answer")).toContainText("Best fit", { timeout: 80_000 }); await expect(page.getByText(/This one fools me/)).toBeVisible(); // the warning stays on a second run
   await page.getByRole("button", { name: "Try Alaska, 1946" }).click();
   await expect(page.locator("#answer")).toContainText("56.25° N, 163.75° W", { timeout: 80_000 }); await expect(page.getByText(/312 km from the spot below, on the other side/)).toBeVisible();
@@ -73,4 +75,29 @@ test("on a slow line the buttons wait until they work", async ({ page }) => {
   const go = page.getByRole("button", { name: "Try Alaska, 1946" });
   await expect(go).toBeDisabled(); hold = false;
   await go.click(); await expect(page.getByRole("status")).not.toHaveText("");
+});
+
+test("clock times under 24:00 get a question first: all one day, or fix them", async ({ page }) => {
+  await page.goto("/own");
+  const list = page.getByLabel("Gauge times, one gauge on each line"), go = page.getByRole("button", { name: "Find where it started" }), ask = page.locator("#ask"), answer = page.locator("#answer");
+  // NOAA event 2158, Chile 1985, on a clock that starts at 9:00. The last times are on the next day.
+  const rows = (t: string[]) => ["gauge,latitude,longitude,time", ...["Valparaiso,-33.027,-71.626", "Caldera,-27.065,-70.825", "Talcahuano,-36.695,-73.106", "Arica,-18.476,-70.323", "Miyako,39.644,141.975"].map((g, i) => `${g},${t[i]}`)].join("\n");
+  await page.getByLabel("Day of the wave").fill("1985-03-03");
+  await list.fill(rows(["9:03", "10:03", "10:17", "11:37", "7:39"])); await go.click();
+  await expect(ask).toContainText("past midnight", { timeout: 60_000 }); await expect(ask).toBeFocused(); await expect(answer).toHaveCount(0);
+  await clean(page); await shot(page, "own-midnight");
+  await page.getByRole("button", { name: "Yes, I’ll fix them" }).click();
+  await expect(ask).toHaveCount(0); await expect(list).toBeFocused();
+  await go.click(); await expect(ask).toBeVisible({ timeout: 60_000 }); // the same list is asked about again
+  await page.getByRole("button", { name: "No, it’s all one day" }).click();
+  await expect(page.locator("body")).not.toBeFocused(); // the button is gone, but a keyboard keeps its place
+  await expect(answer).toBeVisible({ timeout: 80_000 }); await expect(ask).toHaveCount(0);
+  await expect(page.getByText("Every time was taken as the same day, with none past midnight.")).toBeVisible();
+  // Counted on: it asks once more, because a late time may have been missed, and shows what it reads as the first day.
+  await list.fill(rows(["9:03", "10:03", "10:17", "11:37", "31:39"])); await expect(answer).toHaveCount(0);
+  await go.click(); await expect(ask).toContainText("Valparaiso 9:03", { timeout: 60_000 }); await expect(ask).not.toContainText("Miyako");
+  await clean(page); await shot(page, "own-first-day");
+  await page.getByRole("button", { name: "Yes, all the first day" }).click();
+  await expect(answer).toBeVisible({ timeout: 80_000 }); await expect(ask).toHaveCount(0);
+  await expect(page.getByText("Hour times under 24:00 were taken as the first day.")).toBeVisible();
 });

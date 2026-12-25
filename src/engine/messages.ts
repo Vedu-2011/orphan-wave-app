@@ -10,6 +10,8 @@ export type NetworkFile = { typicalClockErrorMin: number; gauges: (Spot & { plac
 export type Ask =
   | { type: "open"; base: string }
   | { type: "prepare"; id: number }
+  /** Work out the gauge trips ahead of time, while nobody is waiting. */
+  | { type: "warm" }
   | { type: "event"; id: number }
   | { type: "hide"; spot: Spot; seed: number; broken: boolean };
 export type Solved = { gauges: Gauge[]; trips: Float32Array[]; found: Found | null; /** place of the clock made wrong by 3 hours */ broken: string | null };
@@ -17,6 +19,8 @@ export type Tell =
   | { type: "opened"; depth: Float32Array; settings: Settings; events: EventFile[]; typicalClockErrorMin: number }
   | { type: "ready"; id: number }
   | ({ type: "event-solved"; id: number } & Solved)
+  /** The wave on its way out from the hidden spot or the recorded source, for the picture. The search never sees it. */
+  | { type: "hide-out"; trip: Float32Array; source: Spot }
   | { type: "hide-step"; done: number; of: number }
   | ({ type: "hide-solved"; source: Spot } & Solved)
   | { type: "not-sea"; cutOff: boolean }

@@ -1,0 +1,371 @@
+{
+ "label": "done after the main test",
+ "cases_solved_again": 13733,
+ "runs_checked": 113438,
+ "different_pin": 0,
+ "different_warning": 0,
+ "table_cells": 20,
+ "numbers_that_differ": [],
+ "table": [
+  {
+   "keep": "all",
+   "clock_error_min": 0,
+   "waves": 38,
+   "middle_km": 126.2,
+   "warned_pct": 81.6,
+   "within_100": 39.5,
+   "within_300": 68.4,
+   "within_1000": 81.6,
+   "middle_ci": [
+    90.8,
+    285.8
+   ],
+   "first_script_middle_ci": [
+    91.6,
+    283.9
+   ]
+  },
+  {
+   "keep": "all",
+   "clock_error_min": 1,
+   "waves": 38,
+   "middle_km": 138.9,
+   "warned_pct": 81.6,
+   "within_100": 39.5,
+   "within_300": 66.0,
+   "within_1000": 82.7,
+   "middle_ci": [
+    91.8,
+    283.9
+   ],
+   "first_script_middle_ci": [
+    91.8,
+    287.7
+   ]
+  },
+  {
+   "keep": "all",
+   "clock_error_min": 5,
+   "waves": 38,
+   "middle_km": 168.8,
+   "warned_pct": 81.7,
+   "within_100": 35.7,
+   "within_300": 64.7,
+   "within_1000": 82.2,
+   "middle_ci": [
+    104.2,
+    287.7
+   ],
+   "first_script_middle_ci": [
+    106.6,
+    304.7
+   ]
+  },
+  {
+   "keep": "all",
+   "clock_error_min": 15,
+   "waves": 38,
+   "middle_km": 271.0,
+   "warned_pct": 79.0,
+   "within_100": 22.6,
+   "within_300": 53.4,
+   "within_1000": 75.4,
+   "middle_ci": [
+    174.2,
+    390.0
+   ],
+   "first_script_middle_ci": [
+    175.1,
+    397.0
+   ]
+  },
+  {
+   "keep": "all",
+   "clock_error_min": 30,
+   "waves": 38,
+   "middle_km": 287.7,
+   "warned_pct": 71.9,
+   "within_100": 20.2,
+   "within_300": 50.7,
+   "within_1000": 76.0,
+   "middle_ci": [
+    209.5,
+    397.0
+   ],
+   "first_script_middle_ci": [
+    217.9,
+    397.0
+   ]
+  },
+  {
+   "keep": 5,
+   "clock_error_min": 0,
+   "waves": 11,
+   "middle_km": 101.4,
+   "warned_pct": 90.9,
+   "within_100": 47.0,
+   "within_300": 51.9,
+   "within_1000": 81.8,
+   "middle_ci": [
+    52.0,
+    873.9
+   ],
+   "first_script_middle_ci": [
+    52.0,
+    873.9
+   ]
+  },
+  {
+   "keep": 5,
+   "clock_error_min": 1,
+   "waves": 11,
+   "middle_km": 106.6,
+   "warned_pct": 90.8,
+   "within_100": 44.8,
+   "within_300": 51.9,
+   "within_1000": 81.8,
+   "middle_ci": [
+    52.0,
+    809.2
+   ],
+   "first_script_middle_ci": [
+    52.0,
+    809.2
+   ]
+  },
+  {
+   "keep": 5,
+   "clock_error_min": 5,
+   "waves": 11,
+   "middle_km": 311.5,
+   "warned_pct": 89.8,
+   "within_100": 37.0,
+   "within_300": 49.2,
+   "within_1000": 80.0,
+   "middle_ci": [
+    78.6,
+    873.9
+   ],
+   "first_script_middle_ci": [
+    78.6,
+    873.9
+   ]
+  },
+  {
+   "keep": 5,
+   "clock_error_min": 15,
+   "waves": 11,
+   "middle_km": 397.0,
+   "warned_pct": 88.8,
+   "within_100": 28.0,
+   "within_300": 42.5,
+   "within_1000": 73.9,
+   "middle_ci": [
+    109.6,
+    984.9
+   ],
+   "first_script_middle_ci": [
+    109.6,
+    958.2
+   ]
+  },
+  {
+   "keep": 5,
+   "clock_error_min": 30,
+   "waves": 11,
+   "middle_km": 397.0,
+   "warned_pct": 82.0,
+   "within_100": 24.2,
+   "within_300": 39.2,
+   "within_1000": 71.0,
+   "middle_ci": [
+    178.9,
+    1267.0
+   ],
+   "first_script_middle_ci": [
+    164.6,
+    1267.0
+   ]
+  },
+  {
+   "keep": 4,
+   "clock_error_min": 0,
+   "waves": 34,
+   "middle_km": 138.9,
+   "warned_pct": 79.0,
+   "within_100": 40.7,
+   "within_300": 69.7,
+   "within_1000": 85.8,
+   "middle_ci": [
+    89.9,
+    283.9
+   ],
+   "first_script_middle_ci": [
+    89.9,
+    283.9
+   ]
+  },
+  {
+   "keep": 4,
+   "clock_error_min": 1,
+   "waves": 34,
+   "middle_km": 138.9,
+   "warned_pct": 78.8,
+   "within_100": 41.2,
+   "within_300": 67.9,
+   "within_1000": 86.7,
+   "middle_ci": [
+    84.9,
+    262.2
+   ],
+   "first_script_middle_ci": [
+    84.9,
+    283.9
+   ]
+  },
+  {
+   "keep": 4,
+   "clock_error_min": 5,
+   "waves": 34,
+   "middle_km": 148.2,
+   "warned_pct": 78.7,
+   "within_100": 36.6,
+   "within_300": 68.2,
+   "within_1000": 85.8,
+   "middle_ci": [
+    101.4,
+    254.7
+   ],
+   "first_script_middle_ci": [
+    101.4,
+    262.2
+   ]
+  },
+  {
+   "keep": 4,
+   "clock_error_min": 15,
+   "waves": 34,
+   "middle_km": 262.2,
+   "warned_pct": 74.8,
+   "within_100": 22.1,
+   "within_300": 55.0,
+   "within_1000": 78.1,
+   "middle_ci": [
+    167.6,
+    363.3
+   ],
+   "first_script_middle_ci": [
+    172.5,
+    343.1
+   ]
+  },
+  {
+   "keep": 4,
+   "clock_error_min": 30,
+   "waves": 34,
+   "middle_km": 281.9,
+   "warned_pct": 66.9,
+   "within_100": 19.5,
+   "within_300": 52.3,
+   "within_1000": 78.9,
+   "middle_ci": [
+    207.1,
+    363.3
+   ],
+   "first_script_middle_ci": [
+    209.5,
+    351.7
+   ]
+  },
+  {
+   "keep": 3,
+   "clock_error_min": 0,
+   "waves": 38,
+   "middle_km": 245.9,
+   "warned_pct": 100.0,
+   "within_100": 28.1,
+   "within_300": 56.4,
+   "within_1000": 74.4,
+   "middle_ci": [
+    138.9,
+    397.0
+   ],
+   "first_script_middle_ci": [
+    138.9,
+    397.0
+   ]
+  },
+  {
+   "keep": 3,
+   "clock_error_min": 1,
+   "waves": 38,
+   "middle_km": 245.9,
+   "warned_pct": 100.0,
+   "within_100": 28.1,
+   "within_300": 56.3,
+   "within_1000": 75.1,
+   "middle_ci": [
+    138.9,
+    395.4
+   ],
+   "first_script_middle_ci": [
+    138.9,
+    397.0
+   ]
+  },
+  {
+   "keep": 3,
+   "clock_error_min": 5,
+   "waves": 38,
+   "middle_km": 255.6,
+   "warned_pct": 100.0,
+   "within_100": 25.4,
+   "within_300": 55.2,
+   "within_1000": 73.6,
+   "middle_ci": [
+    148.2,
+    397.0
+   ],
+   "first_script_middle_ci": [
+    148.2,
+    416.6
+   ]
+  },
+  {
+   "keep": 3,
+   "clock_error_min": 15,
+   "waves": 38,
+   "middle_km": 301.9,
+   "warned_pct": 100.0,
+   "within_100": 19.7,
+   "within_300": 49.7,
+   "within_1000": 69.0,
+   "middle_ci": [
+    188.9,
+    474.6
+   ],
+   "first_script_middle_ci": [
+    197.6,
+    526.4
+   ]
+  },
+  {
+   "keep": 3,
+   "clock_error_min": 30,
+   "waves": 38,
+   "middle_km": 319.8,
+   "warned_pct": 100.0,
+   "within_100": 17.9,
+   "within_300": 48.6,
+   "within_1000": 69.6,
+   "middle_ci": [
+    217.9,
+    575.5
+   ],
+   "first_script_middle_ci": [
+    218.8,
+    611.0
+   ]
+  }
+ ]
+}

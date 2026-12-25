@@ -1,0 +1,41 @@
+{
+ "seed": 20261224,
+ "spots": 400,
+ "skipped_no_gauge_can_hear": 2,
+ "usual": {
+  "middle_km": 212,
+  "range_95": [
+   188,
+   229
+  ],
+  "answered": 307,
+  "answered_km": 181,
+  "cant_tell": 93,
+  "cant_tell_km": 432,
+  "over_1000": 13,
+  "answered_over_1000": 0,
+  "worst_km": 2298,
+  "within_100": 63,
+  "within_300": 278,
+  "first_gauge_km": 1245,
+  "closer_than_first": 386
+ },
+ "one_clock_3h_wrong": {
+  "middle_km": 307,
+  "range_95": [
+   278,
+   339
+  ],
+  "answered": 247,
+  "answered_km": 243,
+  "cant_tell": 153,
+  "cant_tell_km": 612,
+  "over_1000": 45,
+  "answered_over_1000": 7,
+  "worst_km": 3098,
+  "within_100": 34,
+  "within_300": 197,
+  "first_gauge_km": 1289,
+  "closer_than_first": 364
+ }
+}

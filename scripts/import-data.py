@@ -1,9 +1,10 @@
-"""Fill public/data from the data project (~/Hackathons/_data/orphanwave). Only reads there. Run: npm run import-data
+"""Fill public/data from my separate data project, which is not in this repo. Only reads there. Run: npm run import-data
+ORPHANWAVE_DATA is the data project's folder. Without it, the one beside this repo is used.
 Every scored wave goes in: its gauges, the frozen scorer's pin and misses, the flat ocean's pin, and one packed trip map per gauge."""
-import csv, gzip, json, math, pathlib, shutil, sys
+import csv, gzip, json, math, os, pathlib, shutil, sys
 import numpy as np
 HERE = pathlib.Path(__file__).resolve().parents[1]; OUT = HERE / "public/data"
-SRC = pathlib.Path.home() / "Hackathons/_data/orphanwave"
+SRC = pathlib.Path(os.environ.get("ORPHANWAVE_DATA") or HERE.parent / "_data/orphanwave")
 sys.dont_write_bytecode = True; sys.path.insert(0, str(SRC / "scripts"))
 from export_app import CAUSE
 from geo import hav

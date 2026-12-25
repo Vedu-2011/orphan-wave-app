@@ -1,0 +1,60 @@
+{
+ "event_id": 2129,
+ "noaa_lat": -35.616,
+ "noaa_lon": 20.267,
+ "square_lat": -35.75,
+ "square_lon": 20.25,
+ "square_km": 15,
+ "noaa_start": "7:10",
+ "gauges": [
+  {
+   "gauge": "SIMONSTOWN (SIMON'S BAY)",
+   "noaa_row": 16110,
+   "clock": "10:50",
+   "trip_min": 79,
+   "left": "9:31"
+  },
+  {
+   "gauge": "SALDANHA BAY",
+   "noaa_row": 16109,
+   "clock": "11:35",
+   "trip_min": 99,
+   "left": "9:56"
+  },
+  {
+   "gauge": "MOSSEL BAY (MOSSELBAAI)",
+   "noaa_row": 16111,
+   "clock": "11:40",
+   "trip_min": 134,
+   "left": "9:26"
+  },
+  {
+   "gauge": "KNYSA",
+   "noaa_row": 16112,
+   "clock": "12:15",
+   "trip_min": 144,
+   "left": "9:52"
+  },
+  {
+   "gauge": "PORT ELIZABETH",
+   "noaa_row": 16113,
+   "clock": "14:35",
+   "trip_min": 131,
+   "left": "12:24"
+  },
+  {
+   "gauge": "EAST LONDON",
+   "noaa_row": 16114,
+   "clock": "14:35",
+   "trip_min": 130,
+   "left": "12:25"
+  },
+  {
+   "gauge": "RICHARDS BAY",
+   "noaa_row": 16115,
+   "clock": "14:35",
+   "trip_min": 195,
+   "left": "11:20"
+  }
+ ]
+}

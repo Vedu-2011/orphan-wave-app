@@ -1,0 +1,2751 @@
+{
+ "label": "done after the main test",
+ "grid": [
+  {
+   "waves_from": "test",
+   "clocks": "coin",
+   "keep": "all",
+   "clock_error_min": 0,
+   "waves": 38,
+   "repeats": 1,
+   "middle_km": 126.2,
+   "middle_ci": [
+    91.6,
+    283.9
+   ],
+   "same_waves_all_gauges_km": 126.2,
+   "within_100": 39.5,
+   "within_100_ci": [
+    23.7,
+    55.3
+   ],
+   "within_300": 68.4,
+   "within_300_ci": [
+    52.6,
+    81.6
+   ],
+   "within_1000": 81.6,
+   "within_1000_ci": [
+    68.4,
+    92.1
+   ],
+   "warned_pct": 81.6,
+   "big_misses_warned_pct": 85.7,
+   "no_warning_pct_big": 14.3,
+   "warned_pct_big": 19.4
+  },
+  {
+   "waves_from": "test",
+   "clocks": "coin",
+   "keep": "all",
+   "clock_error_min": 1,
+   "waves": 38,
+   "repeats": 200,
+   "middle_km": 138.9,
+   "middle_ci": [
+    91.8,
+    287.7
+   ],
+   "same_waves_all_gauges_km": 126.2,
+   "within_100": 39.5,
+   "within_100_ci": [
+    24.3,
+    54.0
+   ],
+   "within_300": 66.0,
+   "within_300_ci": [
+    50.2,
+    80.0
+   ],
+   "within_1000": 82.7,
+   "within_1000_ci": [
+    70.0,
+    92.7
+   ],
+   "warned_pct": 81.6,
+   "big_misses_warned_pct": 84.8,
+   "no_warning_pct_big": 14.3,
+   "warned_pct_big": 18.0
+  },
+  {
+   "waves_from": "test",
+   "clocks": "coin",
+   "keep": "all",
+   "clock_error_min": 5,
+   "waves": 38,
+   "repeats": 200,
+   "middle_km": 168.8,
+   "middle_ci": [
+    106.6,
+    304.7
+   ],
+   "same_waves_all_gauges_km": 126.2,
+   "within_100": 35.7,
+   "within_100_ci": [
+    22.7,
+    47.7
+   ],
+   "within_300": 64.7,
+   "within_300_ci": [
+    49.8,
+    78.2
+   ],
+   "within_1000": 82.2,
+   "within_1000_ci": [
+    70.4,
+    92.4
+   ],
+   "warned_pct": 81.7,
+   "big_misses_warned_pct": 85.2,
+   "no_warning_pct_big": 14.4,
+   "warned_pct_big": 18.5
+  },
+  {
+   "waves_from": "test",
+   "clocks": "coin",
+   "keep": "all",
+   "clock_error_min": 15,
+   "waves": 38,
+   "repeats": 200,
+   "middle_km": 271.0,
+   "middle_ci": [
+    175.1,
+    397.0
+   ],
+   "same_waves_all_gauges_km": 126.2,
+   "within_100": 22.6,
+   "within_100_ci": [
+    14.7,
+    30.6
+   ],
+   "within_300": 53.4,
+   "within_300_ci": [
+    40.8,
+    65.1
+   ],
+   "within_1000": 75.4,
+   "within_1000_ci": [
+    64.1,
+    85.6
+   ],
+   "warned_pct": 79.0,
+   "big_misses_warned_pct": 91.2,
+   "no_warning_pct_big": 10.3,
+   "warned_pct_big": 28.4
+  },
+  {
+   "waves_from": "test",
+   "clocks": "coin",
+   "keep": "all",
+   "clock_error_min": 30,
+   "waves": 38,
+   "repeats": 200,
+   "middle_km": 287.7,
+   "middle_ci": [
+    217.9,
+    397.0
+   ],
+   "same_waves_all_gauges_km": 126.2,
+   "within_100": 20.2,
+   "within_100_ci": [
+    13.2,
+    27.6
+   ],
+   "within_300": 50.7,
+   "within_300_ci": [
+    38.1,
+    62.2
+   ],
+   "within_1000": 76.0,
+   "within_1000_ci": [
+    64.4,
+    86.0
+   ],
+   "warned_pct": 71.9,
+   "big_misses_warned_pct": 89.7,
+   "no_warning_pct_big": 8.8,
+   "warned_pct_big": 29.9
+  },
+  {
+   "waves_from": "test",
+   "clocks": "coin",
+   "keep": 5,
+   "clock_error_min": 0,
+   "waves": 11,
+   "repeats": 200,
+   "middle_km": 101.4,
+   "middle_ci": [
+    52.0,
+    873.9
+   ],
+   "same_waves_all_gauges_km": 101.4,
+   "within_100": 47.0,
+   "within_100_ci": [
+    18.2,
+    74.3
+   ],
+   "within_300": 51.9,
+   "within_300_ci": [
+    24.6,
+    79.2
+   ],
+   "within_1000": 81.8,
+   "within_1000_ci": [
+    54.5,
+    100.0
+   ],
+   "warned_pct": 90.9,
+   "big_misses_warned_pct": 50.0,
+   "no_warning_pct_big": 100.0,
+   "warned_pct_big": 10.0
+  },
+  {
+   "waves_from": "test",
+   "clocks": "coin",
+   "keep": 5,
+   "clock_error_min": 1,
+   "waves": 11,
+   "repeats": 200,
+   "middle_km": 106.6,
+   "middle_ci": [
+    52.0,
+    809.2
+   ],
+   "same_waves_all_gauges_km": 101.4,
+   "within_100": 44.8,
+   "within_100_ci": [
+    18.2,
+    72.1
+   ],
+   "within_300": 51.9,
+   "within_300_ci": [
+    24.6,
+    79.2
+   ],
+   "within_1000": 81.8,
+   "within_1000_ci": [
+    54.5,
+    100.0
+   ],
+   "warned_pct": 90.8,
+   "big_misses_warned_pct": 50.0,
+   "no_warning_pct_big": 98.5,
+   "warned_pct_big": 10.0
+  },
+  {
+   "waves_from": "test",
+   "clocks": "coin",
+   "keep": 5,
+   "clock_error_min": 5,
+   "waves": 11,
+   "repeats": 200,
+   "middle_km": 311.5,
+   "middle_ci": [
+    78.6,
+    873.9
+   ],
+   "same_waves_all_gauges_km": 101.4,
+   "within_100": 37.0,
+   "within_100_ci": [
+    14.1,
+    61.4
+   ],
+   "within_300": 49.2,
+   "within_300_ci": [
+    22.3,
+    76.5
+   ],
+   "within_1000": 80.0,
+   "within_1000_ci": [
+    54.0,
+    99.0
+   ],
+   "warned_pct": 89.8,
+   "big_misses_warned_pct": 54.6,
+   "no_warning_pct_big": 89.3,
+   "warned_pct_big": 12.2
+  },
+  {
+   "waves_from": "test",
+   "clocks": "coin",
+   "keep": 5,
+   "clock_error_min": 15,
+   "waves": 11,
+   "repeats": 200,
+   "middle_km": 397.0,
+   "middle_ci": [
+    109.6,
+    958.2
+   ],
+   "same_waves_all_gauges_km": 101.4,
+   "within_100": 28.0,
+   "within_100_ci": [
+    10.6,
+    46.0
+   ],
+   "within_300": 42.5,
+   "within_300_ci": [
+    18.1,
+    67.3
+   ],
+   "within_1000": 73.9,
+   "within_1000_ci": [
+    50.5,
+    93.3
+   ],
+   "warned_pct": 88.8,
+   "big_misses_warned_pct": 71.3,
+   "no_warning_pct_big": 67.1,
+   "warned_pct_big": 21.0
+  },
+  {
+   "waves_from": "test",
+   "clocks": "coin",
+   "keep": 5,
+   "clock_error_min": 30,
+   "waves": 11,
+   "repeats": 200,
+   "middle_km": 397.0,
+   "middle_ci": [
+    164.6,
+    1267.0
+   ],
+   "same_waves_all_gauges_km": 101.4,
+   "within_100": 24.2,
+   "within_100_ci": [
+    9.3,
+    41.1
+   ],
+   "within_300": 39.2,
+   "within_300_ci": [
+    15.9,
+    62.9
+   ],
+   "within_1000": 71.0,
+   "within_1000_ci": [
+    48.3,
+    90.1
+   ],
+   "warned_pct": 82.0,
+   "big_misses_warned_pct": 70.6,
+   "no_warning_pct_big": 47.4,
+   "warned_pct_big": 25.0
+  },
+  {
+   "waves_from": "test",
+   "clocks": "coin",
+   "keep": 4,
+   "clock_error_min": 0,
+   "waves": 34,
+   "repeats": 200,
+   "middle_km": 138.9,
+   "middle_ci": [
+    89.9,
+    283.9
+   ],
+   "same_waves_all_gauges_km": 112.3,
+   "within_100": 40.7,
+   "within_100_ci": [
+    26.1,
+    56.6
+   ],
+   "within_300": 69.7,
+   "within_300_ci": [
+    54.0,
+    84.2
+   ],
+   "within_1000": 85.8,
+   "within_1000_ci": [
+    74.7,
+    95.5
+   ],
+   "warned_pct": 79.0,
+   "big_misses_warned_pct": 83.0,
+   "no_warning_pct_big": 11.5,
+   "warned_pct_big": 14.9
+  },
+  {
+   "waves_from": "test",
+   "clocks": "coin",
+   "keep": 4,
+   "clock_error_min": 1,
+   "waves": 34,
+   "repeats": 200,
+   "middle_km": 138.9,
+   "middle_ci": [
+    84.9,
+    283.9
+   ],
+   "same_waves_all_gauges_km": 112.3,
+   "within_100": 41.2,
+   "within_100_ci": [
+    26.7,
+    56.5
+   ],
+   "within_300": 67.9,
+   "within_300_ci": [
+    52.2,
+    82.4
+   ],
+   "within_1000": 86.7,
+   "within_1000_ci": [
+    76.7,
+    95.6
+   ],
+   "warned_pct": 78.8,
+   "big_misses_warned_pct": 81.2,
+   "no_warning_pct_big": 11.8,
+   "warned_pct_big": 13.7
+  },
+  {
+   "waves_from": "test",
+   "clocks": "coin",
+   "keep": 4,
+   "clock_error_min": 5,
+   "waves": 34,
+   "repeats": 200,
+   "middle_km": 148.2,
+   "middle_ci": [
+    101.4,
+    262.2
+   ],
+   "same_waves_all_gauges_km": 112.3,
+   "within_100": 36.6,
+   "within_100_ci": [
+    24.3,
+    49.8
+   ],
+   "within_300": 68.2,
+   "within_300_ci": [
+    53.5,
+    81.7
+   ],
+   "within_1000": 85.8,
+   "within_1000_ci": [
+    75.8,
+    94.6
+   ],
+   "warned_pct": 78.7,
+   "big_misses_warned_pct": 81.7,
+   "no_warning_pct_big": 12.2,
+   "warned_pct_big": 14.7
+  },
+  {
+   "waves_from": "test",
+   "clocks": "coin",
+   "keep": 4,
+   "clock_error_min": 15,
+   "waves": 34,
+   "repeats": 200,
+   "middle_km": 262.2,
+   "middle_ci": [
+    172.5,
+    343.1
+   ],
+   "same_waves_all_gauges_km": 112.3,
+   "within_100": 22.1,
+   "within_100_ci": [
+    14.5,
+    30.5
+   ],
+   "within_300": 55.0,
+   "within_300_ci": [
+    42.0,
+    66.7
+   ],
+   "within_1000": 78.1,
+   "within_1000_ci": [
+    68.4,
+    87.2
+   ],
+   "warned_pct": 74.8,
+   "big_misses_warned_pct": 87.7,
+   "no_warning_pct_big": 10.7,
+   "warned_pct_big": 25.6
+  },
+  {
+   "waves_from": "test",
+   "clocks": "coin",
+   "keep": 4,
+   "clock_error_min": 30,
+   "waves": 34,
+   "repeats": 200,
+   "middle_km": 281.9,
+   "middle_ci": [
+    209.5,
+    351.7
+   ],
+   "same_waves_all_gauges_km": 112.3,
+   "within_100": 19.5,
+   "within_100_ci": [
+    12.8,
+    27.2
+   ],
+   "within_300": 52.3,
+   "within_300_ci": [
+    39.8,
+    64.6
+   ],
+   "within_1000": 78.9,
+   "within_1000_ci": [
+    68.3,
+    88.3
+   ],
+   "warned_pct": 66.9,
+   "big_misses_warned_pct": 83.8,
+   "no_warning_pct_big": 10.3,
+   "warned_pct_big": 26.5
+  },
+  {
+   "waves_from": "test",
+   "clocks": "coin",
+   "keep": 3,
+   "clock_error_min": 0,
+   "waves": 38,
+   "repeats": 200,
+   "middle_km": 245.9,
+   "middle_ci": [
+    138.9,
+    397.0
+   ],
+   "same_waves_all_gauges_km": 126.2,
+   "within_100": 28.1,
+   "within_100_ci": [
+    16.9,
+    39.4
+   ],
+   "within_300": 56.4,
+   "within_300_ci": [
+    42.7,
+    69.0
+   ],
+   "within_1000": 74.4,
+   "within_1000_ci": [
+    61.6,
+    85.5
+   ],
+   "warned_pct": 100.0,
+   "big_misses_warned_pct": 100.0,
+   "no_warning_pct_big": null,
+   "warned_pct_big": 25.6
+  },
+  {
+   "waves_from": "test",
+   "clocks": "coin",
+   "keep": 3,
+   "clock_error_min": 1,
+   "waves": 38,
+   "repeats": 200,
+   "middle_km": 245.9,
+   "middle_ci": [
+    138.9,
+    397.0
+   ],
+   "same_waves_all_gauges_km": 126.2,
+   "within_100": 28.1,
+   "within_100_ci": [
+    16.9,
+    39.2
+   ],
+   "within_300": 56.3,
+   "within_300_ci": [
+    42.5,
+    68.9
+   ],
+   "within_1000": 75.1,
+   "within_1000_ci": [
+    62.3,
+    86.0
+   ],
+   "warned_pct": 100.0,
+   "big_misses_warned_pct": 100.0,
+   "no_warning_pct_big": null,
+   "warned_pct_big": 24.9
+  },
+  {
+   "waves_from": "test",
+   "clocks": "coin",
+   "keep": 3,
+   "clock_error_min": 5,
+   "waves": 38,
+   "repeats": 200,
+   "middle_km": 255.6,
+   "middle_ci": [
+    148.2,
+    416.6
+   ],
+   "same_waves_all_gauges_km": 126.2,
+   "within_100": 25.4,
+   "within_100_ci": [
+    16.0,
+    34.8
+   ],
+   "within_300": 55.2,
+   "within_300_ci": [
+    41.8,
+    67.4
+   ],
+   "within_1000": 73.6,
+   "within_1000_ci": [
+    61.7,
+    84.0
+   ],
+   "warned_pct": 100.0,
+   "big_misses_warned_pct": 100.0,
+   "no_warning_pct_big": null,
+   "warned_pct_big": 26.4
+  },
+  {
+   "waves_from": "test",
+   "clocks": "coin",
+   "keep": 3,
+   "clock_error_min": 15,
+   "waves": 38,
+   "repeats": 200,
+   "middle_km": 301.9,
+   "middle_ci": [
+    197.6,
+    526.4
+   ],
+   "same_waves_all_gauges_km": 126.2,
+   "within_100": 19.7,
+   "within_100_ci": [
+    12.5,
+    26.9
+   ],
+   "within_300": 49.7,
+   "within_300_ci": [
+    37.4,
+    61.0
+   ],
+   "within_1000": 69.0,
+   "within_1000_ci": [
+    57.7,
+    78.7
+   ],
+   "warned_pct": 100.0,
+   "big_misses_warned_pct": 100.0,
+   "no_warning_pct_big": null,
+   "warned_pct_big": 31.0
+  },
+  {
+   "waves_from": "test",
+   "clocks": "coin",
+   "keep": 3,
+   "clock_error_min": 30,
+   "waves": 38,
+   "repeats": 200,
+   "middle_km": 319.8,
+   "middle_ci": [
+    218.8,
+    611.0
+   ],
+   "same_waves_all_gauges_km": 126.2,
+   "within_100": 17.9,
+   "within_100_ci": [
+    11.2,
+    25.0
+   ],
+   "within_300": 48.6,
+   "within_300_ci": [
+    36.2,
+    60.1
+   ],
+   "within_1000": 69.6,
+   "within_1000_ci": [
+    58.1,
+    79.6
+   ],
+   "warned_pct": 100.0,
+   "big_misses_warned_pct": 100.0,
+   "no_warning_pct_big": null,
+   "warned_pct_big": 30.4
+  },
+  {
+   "waves_from": "test",
+   "clocks": "bell",
+   "keep": "all",
+   "clock_error_min": 1,
+   "waves": 38,
+   "repeats": 100,
+   "middle_km": 138.9,
+   "middle_ci": [
+    91.8,
+    287.7
+   ],
+   "same_waves_all_gauges_km": 126.2,
+   "within_100": 39.7,
+   "within_100_ci": [
+    24.6,
+    53.9
+   ],
+   "within_300": 65.8,
+   "within_300_ci": [
+    50.1,
+    79.9
+   ],
+   "within_1000": 82.5,
+   "within_1000_ci": [
+    69.8,
+    92.6
+   ],
+   "warned_pct": 81.8,
+   "big_misses_warned_pct": 84.9,
+   "no_warning_pct_big": 14.5,
+   "warned_pct_big": 18.1
+  },
+  {
+   "waves_from": "test",
+   "clocks": "bell",
+   "keep": "all",
+   "clock_error_min": 5,
+   "waves": 38,
+   "repeats": 100,
+   "middle_km": 183.7,
+   "middle_ci": [
+    111.0,
+    319.8
+   ],
+   "same_waves_all_gauges_km": 126.2,
+   "within_100": 34.1,
+   "within_100_ci": [
+    21.6,
+    45.6
+   ],
+   "within_300": 62.9,
+   "within_300_ci": [
+    48.1,
+    76.2
+   ],
+   "within_1000": 83.1,
+   "within_1000_ci": [
+    71.4,
+    92.6
+   ],
+   "warned_pct": 82.1,
+   "big_misses_warned_pct": 84.5,
+   "no_warning_pct_big": 14.7,
+   "warned_pct_big": 17.4
+  },
+  {
+   "waves_from": "test",
+   "clocks": "bell",
+   "keep": "all",
+   "clock_error_min": 15,
+   "waves": 38,
+   "repeats": 100,
+   "middle_km": 251.7,
+   "middle_ci": [
+    174.6,
+    397.0
+   ],
+   "same_waves_all_gauges_km": 126.2,
+   "within_100": 23.3,
+   "within_100_ci": [
+    14.7,
+    31.7
+   ],
+   "within_300": 54.4,
+   "within_300_ci": [
+    41.7,
+    66.1
+   ],
+   "within_1000": 76.9,
+   "within_1000_ci": [
+    65.7,
+    86.6
+   ],
+   "warned_pct": 80.1,
+   "big_misses_warned_pct": 90.9,
+   "no_warning_pct_big": 10.6,
+   "warned_pct_big": 26.1
+  },
+  {
+   "waves_from": "test",
+   "clocks": "bell",
+   "keep": "all",
+   "clock_error_min": 30,
+   "waves": 38,
+   "repeats": 100,
+   "middle_km": 306.2,
+   "middle_ci": [
+    228.3,
+    455.6
+   ],
+   "same_waves_all_gauges_km": 126.2,
+   "within_100": 17.6,
+   "within_100_ci": [
+    10.5,
+    25.1
+   ],
+   "within_300": 49.4,
+   "within_300_ci": [
+    37.1,
+    60.8
+   ],
+   "within_1000": 74.6,
+   "within_1000_ci": [
+    63.4,
+    84.4
+   ],
+   "warned_pct": 75.0,
+   "big_misses_warned_pct": 90.7,
+   "no_warning_pct_big": 9.5,
+   "warned_pct_big": 30.8
+  },
+  {
+   "waves_from": "nontest",
+   "clocks": "coin",
+   "keep": "all",
+   "clock_error_min": 0,
+   "waves": 125,
+   "repeats": 1,
+   "middle_km": 142.0,
+   "middle_ci": [
+    106.5,
+    184.2
+   ],
+   "same_waves_all_gauges_km": 142.0,
+   "within_100": 37.6,
+   "within_100_ci": [
+    29.6,
+    46.4
+   ],
+   "within_300": 70.4,
+   "within_300_ci": [
+    62.4,
+    78.4
+   ],
+   "within_1000": 84.0,
+   "within_1000_ci": [
+    77.6,
+    90.4
+   ],
+   "warned_pct": 56.8,
+   "big_misses_warned_pct": 100.0,
+   "no_warning_pct_big": 0.0,
+   "warned_pct_big": 28.2
+  },
+  {
+   "waves_from": "nontest",
+   "clocks": "coin",
+   "keep": "all",
+   "clock_error_min": 1,
+   "waves": 125,
+   "repeats": 10,
+   "middle_km": 139.4,
+   "middle_ci": [
+    107.7,
+    184.2
+   ],
+   "same_waves_all_gauges_km": 142.0,
+   "within_100": 37.9,
+   "within_100_ci": [
+    30.6,
+    46.1
+   ],
+   "within_300": 70.6,
+   "within_300_ci": [
+    62.9,
+    78.6
+   ],
+   "within_1000": 84.6,
+   "within_1000_ci": [
+    78.6,
+    90.5
+   ],
+   "warned_pct": 57.7,
+   "big_misses_warned_pct": 100.0,
+   "no_warning_pct_big": 0.0,
+   "warned_pct_big": 26.6
+  },
+  {
+   "waves_from": "nontest",
+   "clocks": "coin",
+   "keep": "all",
+   "clock_error_min": 5,
+   "waves": 125,
+   "repeats": 10,
+   "middle_km": 156.3,
+   "middle_ci": [
+    123.0,
+    188.9
+   ],
+   "same_waves_all_gauges_km": 142.0,
+   "within_100": 35.8,
+   "within_100_ci": [
+    29.5,
+    43.0
+   ],
+   "within_300": 69.6,
+   "within_300_ci": [
+    62.5,
+    77.4
+   ],
+   "within_1000": 85.3,
+   "within_1000_ci": [
+    79.4,
+    91.0
+   ],
+   "warned_pct": 58.2,
+   "big_misses_warned_pct": 100.0,
+   "no_warning_pct_big": 0.0,
+   "warned_pct_big": 25.3
+  },
+  {
+   "waves_from": "nontest",
+   "clocks": "coin",
+   "keep": "all",
+   "clock_error_min": 15,
+   "waves": 125,
+   "repeats": 10,
+   "middle_km": 209.2,
+   "middle_ci": [
+    179.4,
+    257.2
+   ],
+   "same_waves_all_gauges_km": 142.0,
+   "within_100": 23.4,
+   "within_100_ci": [
+    18.6,
+    28.6
+   ],
+   "within_300": 61.8,
+   "within_300_ci": [
+    55.3,
+    68.3
+   ],
+   "within_1000": 82.9,
+   "within_1000_ci": [
+    77.1,
+    88.4
+   ],
+   "warned_pct": 60.2,
+   "big_misses_warned_pct": 97.7,
+   "no_warning_pct_big": 1.0,
+   "warned_pct_big": 27.8
+  },
+  {
+   "waves_from": "nontest",
+   "clocks": "coin",
+   "keep": "all",
+   "clock_error_min": 30,
+   "waves": 125,
+   "repeats": 10,
+   "middle_km": 280.4,
+   "middle_ci": [
+    248.2,
+    338.6
+   ],
+   "same_waves_all_gauges_km": 142.0,
+   "within_100": 16.2,
+   "within_100_ci": [
+    12.4,
+    20.0
+   ],
+   "within_300": 52.2,
+   "within_300_ci": [
+    46.0,
+    58.5
+   ],
+   "within_1000": 82.0,
+   "within_1000_ci": [
+    76.5,
+    87.3
+   ],
+   "warned_pct": 66.2,
+   "big_misses_warned_pct": 97.8,
+   "no_warning_pct_big": 1.2,
+   "warned_pct_big": 26.6
+  },
+  {
+   "waves_from": "nontest",
+   "clocks": "coin",
+   "keep": 10,
+   "clock_error_min": 0,
+   "waves": 72,
+   "repeats": 10,
+   "middle_km": 164.2,
+   "middle_ci": [
+    120.2,
+    206.7
+   ],
+   "same_waves_all_gauges_km": 130.6,
+   "within_100": 33.8,
+   "within_100_ci": [
+    24.7,
+    43.5
+   ],
+   "within_300": 66.8,
+   "within_300_ci": [
+    57.4,
+    75.7
+   ],
+   "within_1000": 83.1,
+   "within_1000_ci": [
+    75.1,
+    90.1
+   ],
+   "warned_pct": 53.9,
+   "big_misses_warned_pct": 97.5,
+   "no_warning_pct_big": 0.9,
+   "warned_pct_big": 30.7
+  },
+  {
+   "waves_from": "nontest",
+   "clocks": "coin",
+   "keep": 10,
+   "clock_error_min": 1,
+   "waves": 72,
+   "repeats": 10,
+   "middle_km": 166.3,
+   "middle_ci": [
+    123.0,
+    206.7
+   ],
+   "same_waves_all_gauges_km": 130.6,
+   "within_100": 33.8,
+   "within_100_ci": [
+    25.1,
+    42.9
+   ],
+   "within_300": 67.1,
+   "within_300_ci": [
+    57.5,
+    76.0
+   ],
+   "within_1000": 82.9,
+   "within_1000_ci": [
+    75.1,
+    90.1
+   ],
+   "warned_pct": 54.2,
+   "big_misses_warned_pct": 97.6,
+   "no_warning_pct_big": 0.9,
+   "warned_pct_big": 30.8
+  },
+  {
+   "waves_from": "nontest",
+   "clocks": "coin",
+   "keep": 10,
+   "clock_error_min": 5,
+   "waves": 72,
+   "repeats": 10,
+   "middle_km": 170.0,
+   "middle_ci": [
+    135.2,
+    215.9
+   ],
+   "same_waves_all_gauges_km": 130.6,
+   "within_100": 31.9,
+   "within_100_ci": [
+    23.8,
+    40.1
+   ],
+   "within_300": 67.1,
+   "within_300_ci": [
+    57.5,
+    75.7
+   ],
+   "within_1000": 83.5,
+   "within_1000_ci": [
+    76.0,
+    90.1
+   ],
+   "warned_pct": 54.4,
+   "big_misses_warned_pct": 98.3,
+   "no_warning_pct_big": 0.6,
+   "warned_pct_big": 29.8
+  },
+  {
+   "waves_from": "nontest",
+   "clocks": "coin",
+   "keep": 10,
+   "clock_error_min": 15,
+   "waves": 72,
+   "repeats": 10,
+   "middle_km": 221.2,
+   "middle_ci": [
+    190.9,
+    275.7
+   ],
+   "same_waves_all_gauges_km": 130.6,
+   "within_100": 22.9,
+   "within_100_ci": [
+    16.8,
+    29.9
+   ],
+   "within_300": 60.1,
+   "within_300_ci": [
+    51.8,
+    67.9
+   ],
+   "within_1000": 82.1,
+   "within_1000_ci": [
+    74.3,
+    89.2
+   ],
+   "warned_pct": 58.2,
+   "big_misses_warned_pct": 99.2,
+   "no_warning_pct_big": 0.3,
+   "warned_pct_big": 30.5
+  },
+  {
+   "waves_from": "nontest",
+   "clocks": "coin",
+   "keep": 10,
+   "clock_error_min": 30,
+   "waves": 72,
+   "repeats": 10,
+   "middle_km": 318.9,
+   "middle_ci": [
+    274.9,
+    390.5
+   ],
+   "same_waves_all_gauges_km": 130.6,
+   "within_100": 14.9,
+   "within_100_ci": [
+    10.6,
+    19.7
+   ],
+   "within_300": 46.2,
+   "within_300_ci": [
+    39.2,
+    53.5
+   ],
+   "within_1000": 80.3,
+   "within_1000_ci": [
+    72.6,
+    87.5
+   ],
+   "warned_pct": 63.6,
+   "big_misses_warned_pct": 95.8,
+   "no_warning_pct_big": 2.3,
+   "warned_pct_big": 29.7
+  },
+  {
+   "waves_from": "nontest",
+   "clocks": "coin",
+   "keep": 7,
+   "clock_error_min": 0,
+   "waves": 107,
+   "repeats": 10,
+   "middle_km": 198.9,
+   "middle_ci": [
+    152.5,
+    262.7
+   ],
+   "same_waves_all_gauges_km": 156.3,
+   "within_100": 29.3,
+   "within_100_ci": [
+    22.4,
+    35.8
+   ],
+   "within_300": 59.3,
+   "within_300_ci": [
+    51.9,
+    66.4
+   ],
+   "within_1000": 78.6,
+   "within_1000_ci": [
+    72.0,
+    85.2
+   ],
+   "warned_pct": 67.5,
+   "big_misses_warned_pct": 96.1,
+   "no_warning_pct_big": 2.6,
+   "warned_pct_big": 30.5
+  },
+  {
+   "waves_from": "nontest",
+   "clocks": "coin",
+   "keep": 7,
+   "clock_error_min": 1,
+   "waves": 107,
+   "repeats": 10,
+   "middle_km": 199.7,
+   "middle_ci": [
+    156.0,
+    253.5
+   ],
+   "same_waves_all_gauges_km": 156.3,
+   "within_100": 29.5,
+   "within_100_ci": [
+    22.7,
+    36.1
+   ],
+   "within_300": 59.3,
+   "within_300_ci": [
+    51.9,
+    66.5
+   ],
+   "within_1000": 79.3,
+   "within_1000_ci": [
+    72.7,
+    85.6
+   ],
+   "warned_pct": 68.0,
+   "big_misses_warned_pct": 95.9,
+   "no_warning_pct_big": 2.6,
+   "warned_pct_big": 29.1
+  },
+  {
+   "waves_from": "nontest",
+   "clocks": "coin",
+   "keep": 7,
+   "clock_error_min": 5,
+   "waves": 107,
+   "repeats": 10,
+   "middle_km": 214.1,
+   "middle_ci": [
+    166.4,
+    299.5
+   ],
+   "same_waves_all_gauges_km": 156.3,
+   "within_100": 26.8,
+   "within_100_ci": [
+    21.0,
+    32.7
+   ],
+   "within_300": 57.5,
+   "within_300_ci": [
+    50.1,
+    64.7
+   ],
+   "within_1000": 78.2,
+   "within_1000_ci": [
+    71.8,
+    84.7
+   ],
+   "warned_pct": 67.7,
+   "big_misses_warned_pct": 96.6,
+   "no_warning_pct_big": 2.3,
+   "warned_pct_big": 31.1
+  },
+  {
+   "waves_from": "nontest",
+   "clocks": "coin",
+   "keep": 7,
+   "clock_error_min": 15,
+   "waves": 107,
+   "repeats": 10,
+   "middle_km": 279.0,
+   "middle_ci": [
+    230.4,
+    352.8
+   ],
+   "same_waves_all_gauges_km": 156.3,
+   "within_100": 17.3,
+   "within_100_ci": [
+    13.3,
+    21.4
+   ],
+   "within_300": 51.7,
+   "within_300_ci": [
+    45.1,
+    58.0
+   ],
+   "within_1000": 75.4,
+   "within_1000_ci": [
+    69.3,
+    81.4
+   ],
+   "warned_pct": 69.6,
+   "big_misses_warned_pct": 96.6,
+   "no_warning_pct_big": 2.8,
+   "warned_pct_big": 34.1
+  },
+  {
+   "waves_from": "nontest",
+   "clocks": "coin",
+   "keep": 7,
+   "clock_error_min": 30,
+   "waves": 107,
+   "repeats": 10,
+   "middle_km": 386.5,
+   "middle_ci": [
+    316.7,
+    473.7
+   ],
+   "same_waves_all_gauges_km": 156.3,
+   "within_100": 11.8,
+   "within_100_ci": [
+    8.9,
+    14.9
+   ],
+   "within_300": 41.5,
+   "within_300_ci": [
+    35.6,
+    47.3
+   ],
+   "within_1000": 73.7,
+   "within_1000_ci": [
+    67.8,
+    79.3
+   ],
+   "warned_pct": 71.0,
+   "big_misses_warned_pct": 93.2,
+   "no_warning_pct_big": 6.1,
+   "warned_pct_big": 34.5
+  },
+  {
+   "waves_from": "nontest",
+   "clocks": "coin",
+   "keep": 5,
+   "clock_error_min": 0,
+   "waves": 123,
+   "repeats": 10,
+   "middle_km": 233.6,
+   "middle_ci": [
+    188.9,
+    315.7
+   ],
+   "same_waves_all_gauges_km": 142.0,
+   "within_100": 26.2,
+   "within_100_ci": [
+    20.2,
+    31.9
+   ],
+   "within_300": 54.7,
+   "within_300_ci": [
+    47.9,
+    60.9
+   ],
+   "within_1000": 75.8,
+   "within_1000_ci": [
+    69.8,
+    81.4
+   ],
+   "warned_pct": 72.2,
+   "big_misses_warned_pct": 95.0,
+   "no_warning_pct_big": 4.4,
+   "warned_pct_big": 31.9
+  },
+  {
+   "waves_from": "nontest",
+   "clocks": "coin",
+   "keep": 5,
+   "clock_error_min": 1,
+   "waves": 123,
+   "repeats": 10,
+   "middle_km": 230.7,
+   "middle_ci": [
+    181.0,
+    315.8
+   ],
+   "same_waves_all_gauges_km": 142.0,
+   "within_100": 26.7,
+   "within_100_ci": [
+    20.7,
+    32.4
+   ],
+   "within_300": 55.0,
+   "within_300_ci": [
+    48.4,
+    61.3
+   ],
+   "within_1000": 75.9,
+   "within_1000_ci": [
+    70.0,
+    81.3
+   ],
+   "warned_pct": 72.4,
+   "big_misses_warned_pct": 95.3,
+   "no_warning_pct_big": 4.1,
+   "warned_pct_big": 31.8
+  },
+  {
+   "waves_from": "nontest",
+   "clocks": "coin",
+   "keep": 5,
+   "clock_error_min": 5,
+   "waves": 123,
+   "repeats": 10,
+   "middle_km": 253.4,
+   "middle_ci": [
+    201.7,
+    349.0
+   ],
+   "same_waves_all_gauges_km": 142.0,
+   "within_100": 23.9,
+   "within_100_ci": [
+    18.4,
+    29.3
+   ],
+   "within_300": 52.6,
+   "within_300_ci": [
+    46.1,
+    58.7
+   ],
+   "within_1000": 74.4,
+   "within_1000_ci": [
+    68.5,
+    79.8
+   ],
+   "warned_pct": 71.6,
+   "big_misses_warned_pct": 95.6,
+   "no_warning_pct_big": 4.0,
+   "warned_pct_big": 34.2
+  },
+  {
+   "waves_from": "nontest",
+   "clocks": "coin",
+   "keep": 5,
+   "clock_error_min": 15,
+   "waves": 123,
+   "repeats": 10,
+   "middle_km": 334.3,
+   "middle_ci": [
+    290.6,
+    414.9
+   ],
+   "same_waves_all_gauges_km": 142.0,
+   "within_100": 15.9,
+   "within_100_ci": [
+    12.0,
+    19.8
+   ],
+   "within_300": 46.1,
+   "within_300_ci": [
+    40.0,
+    51.6
+   ],
+   "within_1000": 71.2,
+   "within_1000_ci": [
+    65.2,
+    77.0
+   ],
+   "warned_pct": 71.7,
+   "big_misses_warned_pct": 93.2,
+   "no_warning_pct_big": 6.9,
+   "warned_pct_big": 37.4
+  },
+  {
+   "waves_from": "nontest",
+   "clocks": "coin",
+   "keep": 5,
+   "clock_error_min": 30,
+   "waves": 123,
+   "repeats": 10,
+   "middle_km": 442.2,
+   "middle_ci": [
+    365.8,
+    522.2
+   ],
+   "same_waves_all_gauges_km": 142.0,
+   "within_100": 11.5,
+   "within_100_ci": [
+    8.7,
+    14.4
+   ],
+   "within_300": 38.5,
+   "within_300_ci": [
+    32.9,
+    43.6
+   ],
+   "within_1000": 69.0,
+   "within_1000_ci": [
+    63.1,
+    74.6
+   ],
+   "warned_pct": 70.9,
+   "big_misses_warned_pct": 91.1,
+   "no_warning_pct_big": 9.5,
+   "warned_pct_big": 39.8
+  },
+  {
+   "waves_from": "nontest",
+   "clocks": "coin",
+   "keep": 4,
+   "clock_error_min": 0,
+   "waves": 125,
+   "repeats": 10,
+   "middle_km": 299.2,
+   "middle_ci": [
+    221.8,
+    383.7
+   ],
+   "same_waves_all_gauges_km": 142.0,
+   "within_100": 23.2,
+   "within_100_ci": [
+    18.5,
+    28.0
+   ],
+   "within_300": 50.2,
+   "within_300_ci": [
+    43.9,
+    56.4
+   ],
+   "within_1000": 71.5,
+   "within_1000_ci": [
+    66.2,
+    77.0
+   ],
+   "warned_pct": 75.6,
+   "big_misses_warned_pct": 92.4,
+   "no_warning_pct_big": 8.9,
+   "warned_pct_big": 34.8
+  },
+  {
+   "waves_from": "nontest",
+   "clocks": "coin",
+   "keep": 4,
+   "clock_error_min": 1,
+   "waves": 125,
+   "repeats": 10,
+   "middle_km": 307.5,
+   "middle_ci": [
+    230.4,
+    388.1
+   ],
+   "same_waves_all_gauges_km": 142.0,
+   "within_100": 22.9,
+   "within_100_ci": [
+    18.4,
+    27.6
+   ],
+   "within_300": 49.5,
+   "within_300_ci": [
+    43.5,
+    55.7
+   ],
+   "within_1000": 71.1,
+   "within_1000_ci": [
+    65.9,
+    76.3
+   ],
+   "warned_pct": 75.9,
+   "big_misses_warned_pct": 92.8,
+   "no_warning_pct_big": 8.6,
+   "warned_pct_big": 35.3
+  },
+  {
+   "waves_from": "nontest",
+   "clocks": "coin",
+   "keep": 4,
+   "clock_error_min": 5,
+   "waves": 125,
+   "repeats": 10,
+   "middle_km": 328.0,
+   "middle_ci": [
+    247.8,
+    430.0
+   ],
+   "same_waves_all_gauges_km": 142.0,
+   "within_100": 21.0,
+   "within_100_ci": [
+    16.8,
+    25.6
+   ],
+   "within_300": 47.7,
+   "within_300_ci": [
+    41.8,
+    53.8
+   ],
+   "within_1000": 70.0,
+   "within_1000_ci": [
+    64.6,
+    75.4
+   ],
+   "warned_pct": 74.9,
+   "big_misses_warned_pct": 92.0,
+   "no_warning_pct_big": 9.6,
+   "warned_pct_big": 36.9
+  },
+  {
+   "waves_from": "nontest",
+   "clocks": "coin",
+   "keep": 4,
+   "clock_error_min": 15,
+   "waves": 125,
+   "repeats": 10,
+   "middle_km": 386.0,
+   "middle_ci": [
+    314.4,
+    483.7
+   ],
+   "same_waves_all_gauges_km": 142.0,
+   "within_100": 13.6,
+   "within_100_ci": [
+    10.5,
+    17.0
+   ],
+   "within_300": 42.8,
+   "within_300_ci": [
+    37.5,
+    48.4
+   ],
+   "within_1000": 68.1,
+   "within_1000_ci": [
+    62.9,
+    73.2
+   ],
+   "warned_pct": 74.5,
+   "big_misses_warned_pct": 89.7,
+   "no_warning_pct_big": 12.9,
+   "warned_pct_big": 38.5
+  },
+  {
+   "waves_from": "nontest",
+   "clocks": "coin",
+   "keep": 4,
+   "clock_error_min": 30,
+   "waves": 125,
+   "repeats": 10,
+   "middle_km": 468.4,
+   "middle_ci": [
+    378.5,
+    559.2
+   ],
+   "same_waves_all_gauges_km": 142.0,
+   "within_100": 9.8,
+   "within_100_ci": [
+    7.4,
+    12.5
+   ],
+   "within_300": 37.2,
+   "within_300_ci": [
+    31.7,
+    42.9
+   ],
+   "within_1000": 66.4,
+   "within_1000_ci": [
+    61.0,
+    71.8
+   ],
+   "warned_pct": 72.7,
+   "big_misses_warned_pct": 89.5,
+   "no_warning_pct_big": 12.9,
+   "warned_pct_big": 41.4
+  },
+  {
+   "waves_from": "nontest",
+   "clocks": "coin",
+   "keep": 3,
+   "clock_error_min": 0,
+   "waves": 125,
+   "repeats": 10,
+   "middle_km": 466.6,
+   "middle_ci": [
+    296.0,
+    645.6
+   ],
+   "same_waves_all_gauges_km": 142.0,
+   "within_100": 19.0,
+   "within_100_ci": [
+    14.9,
+    23.4
+   ],
+   "within_300": 44.0,
+   "within_300_ci": [
+    38.1,
+    50.2
+   ],
+   "within_1000": 63.8,
+   "within_1000_ci": [
+    58.2,
+    69.5
+   ],
+   "warned_pct": 100.0,
+   "big_misses_warned_pct": 100.0,
+   "no_warning_pct_big": null,
+   "warned_pct_big": 36.2
+  },
+  {
+   "waves_from": "nontest",
+   "clocks": "coin",
+   "keep": 3,
+   "clock_error_min": 1,
+   "waves": 125,
+   "repeats": 10,
+   "middle_km": 472.0,
+   "middle_ci": [
+    296.3,
+    648.8
+   ],
+   "same_waves_all_gauges_km": 142.0,
+   "within_100": 18.2,
+   "within_100_ci": [
+    14.2,
+    22.6
+   ],
+   "within_300": 44.2,
+   "within_300_ci": [
+    38.0,
+    50.4
+   ],
+   "within_1000": 63.8,
+   "within_1000_ci": [
+    58.2,
+    69.5
+   ],
+   "warned_pct": 100.0,
+   "big_misses_warned_pct": 100.0,
+   "no_warning_pct_big": null,
+   "warned_pct_big": 36.2
+  },
+  {
+   "waves_from": "nontest",
+   "clocks": "coin",
+   "keep": 3,
+   "clock_error_min": 5,
+   "waves": 125,
+   "repeats": 10,
+   "middle_km": 485.3,
+   "middle_ci": [
+    328.0,
+    651.6
+   ],
+   "same_waves_all_gauges_km": 142.0,
+   "within_100": 16.6,
+   "within_100_ci": [
+    12.8,
+    20.3
+   ],
+   "within_300": 42.8,
+   "within_300_ci": [
+    37.0,
+    48.9
+   ],
+   "within_1000": 62.5,
+   "within_1000_ci": [
+    57.1,
+    68.2
+   ],
+   "warned_pct": 100.0,
+   "big_misses_warned_pct": 100.0,
+   "no_warning_pct_big": null,
+   "warned_pct_big": 37.5
+  },
+  {
+   "waves_from": "nontest",
+   "clocks": "coin",
+   "keep": 3,
+   "clock_error_min": 15,
+   "waves": 125,
+   "repeats": 10,
+   "middle_km": 554.3,
+   "middle_ci": [
+    386.1,
+    754.5
+   ],
+   "same_waves_all_gauges_km": 142.0,
+   "within_100": 12.4,
+   "within_100_ci": [
+    9.6,
+    15.4
+   ],
+   "within_300": 38.6,
+   "within_300_ci": [
+    33.0,
+    44.2
+   ],
+   "within_1000": 60.5,
+   "within_1000_ci": [
+    55.0,
+    65.9
+   ],
+   "warned_pct": 100.0,
+   "big_misses_warned_pct": 100.0,
+   "no_warning_pct_big": null,
+   "warned_pct_big": 39.5
+  },
+  {
+   "waves_from": "nontest",
+   "clocks": "coin",
+   "keep": 3,
+   "clock_error_min": 30,
+   "waves": 125,
+   "repeats": 10,
+   "middle_km": 632.3,
+   "middle_ci": [
+    471.8,
+    845.2
+   ],
+   "same_waves_all_gauges_km": 142.0,
+   "within_100": 9.1,
+   "within_100_ci": [
+    6.8,
+    11.6
+   ],
+   "within_300": 34.5,
+   "within_300_ci": [
+    29.0,
+    40.2
+   ],
+   "within_1000": 58.2,
+   "within_1000_ci": [
+    52.6,
+    63.8
+   ],
+   "warned_pct": 100.0,
+   "big_misses_warned_pct": 100.0,
+   "no_warning_pct_big": null,
+   "warned_pct_big": 41.8
+  }
+ ],
+ "warning": {
+  "test": {
+   "waves": 38,
+   "columns": [
+    "up to 100 km",
+    "100 to 300",
+    "300 to 1,000",
+    "over 1,000"
+   ],
+   "table": {
+    "warned": [
+     14,
+     7,
+     4,
+     6
+    ],
+    "no warning": [
+     1,
+     4,
+     1,
+     1
+    ]
+   },
+   "middle_km": {
+    "warned": 111.0,
+    "no warning": 245.9
+   },
+   "big_share_warned": [
+    6,
+    31
+   ],
+   "big_share_not_warned": [
+    1,
+    7
+   ],
+   "big_share_not_warned_range": [
+    2.6,
+    51.3
+   ],
+   "big_misses_warned": [
+    6,
+    7
+   ],
+   "fisher_p": 1.0,
+   "reasons": {
+    "patch too wide": 26,
+    "no warning": 7,
+    "fewer than 4 gauges": 4,
+    "clocks disagree": 1
+   },
+   "reasons_of_big": {
+    "patch too wide": 3,
+    "fewer than 4 gauges": 3,
+    "no warning": 1
+   }
+  },
+  "nontest": {
+   "waves": 125,
+   "columns": [
+    "up to 100 km",
+    "100 to 300",
+    "300 to 1,000",
+    "over 1,000"
+   ],
+   "table": {
+    "warned": [
+     28,
+     16,
+     7,
+     20
+    ],
+    "no warning": [
+     19,
+     25,
+     10,
+     0
+    ]
+   },
+   "middle_km": {
+    "warned": 159.4,
+    "no warning": 133.4
+   },
+   "big_share_warned": [
+    20,
+    71
+   ],
+   "big_share_not_warned": [
+    0,
+    54
+   ],
+   "big_share_not_warned_range": [
+    0.0,
+    6.6
+   ],
+   "big_misses_warned": [
+    20,
+    20
+   ],
+   "fisher_p": 0.0,
+   "reasons": {
+    "patch too wide": 67,
+    "clocks disagree": 4,
+    "no warning": 54
+   },
+   "reasons_of_big": {
+    "patch too wide": 18,
+    "clocks disagree": 2
+   }
+  },
+  "seen": {
+   "waves": 66,
+   "columns": [
+    "up to 100 km",
+    "100 to 300",
+    "300 to 1,000",
+    "over 1,000"
+   ],
+   "table": {
+    "warned": [
+     14,
+     9,
+     5,
+     11
+    ],
+    "no warning": [
+     6,
+     16,
+     5,
+     0
+    ]
+   },
+   "middle_km": {
+    "warned": 167.5,
+    "no warning": 172.2
+   },
+   "big_share_warned": [
+    11,
+    39
+   ],
+   "big_share_not_warned": [
+    0,
+    27
+   ],
+   "big_share_not_warned_range": [
+    0.0,
+    12.5
+   ],
+   "big_misses_warned": [
+    11,
+    11
+   ],
+   "fisher_p": 0.002,
+   "reasons": {
+    "clocks disagree": 2,
+    "no warning": 27,
+    "patch too wide": 37
+   },
+   "reasons_of_big": {
+    "clocks disagree": 1,
+    "patch too wide": 10
+   }
+  },
+  "practice": {
+   "waves": 59,
+   "columns": [
+    "up to 100 km",
+    "100 to 300",
+    "300 to 1,000",
+    "over 1,000"
+   ],
+   "table": {
+    "warned": [
+     14,
+     7,
+     2,
+     9
+    ],
+    "no warning": [
+     13,
+     9,
+     5,
+     0
+    ]
+   },
+   "middle_km": {
+    "warned": 123.1,
+    "no warning": 101.8
+   },
+   "big_share_warned": [
+    9,
+    32
+   ],
+   "big_share_not_warned": [
+    0,
+    27
+   ],
+   "big_share_not_warned_range": [
+    0.0,
+    12.5
+   ],
+   "big_misses_warned": [
+    9,
+    9
+   ],
+   "fisher_p": 0.003,
+   "reasons": {
+    "patch too wide": 30,
+    "no warning": 27,
+    "clocks disagree": 2
+   },
+   "reasons_of_big": {
+    "patch too wide": 8,
+    "clocks disagree": 1
+   }
+  },
+  "seen, 6 or more gauges": {
+   "waves": 64,
+   "columns": [
+    "up to 100 km",
+    "100 to 300",
+    "300 to 1,000",
+    "over 1,000"
+   ],
+   "table": {
+    "warned": [
+     14,
+     9,
+     5,
+     10
+    ],
+    "no warning": [
+     6,
+     16,
+     4,
+     0
+    ]
+   },
+   "middle_km": {
+    "warned": 163.4,
+    "no warning": 164.2
+   },
+   "big_share_warned": [
+    10,
+    38
+   ],
+   "big_share_not_warned": [
+    0,
+    26
+   ],
+   "big_share_not_warned_range": [
+    0.0,
+    12.9
+   ],
+   "big_misses_warned": [
+    10,
+    10
+   ],
+   "fisher_p": 0.004,
+   "reasons": {
+    "clocks disagree": 2,
+    "patch too wide": 36,
+    "no warning": 26
+   },
+   "reasons_of_big": {
+    "clocks disagree": 1,
+    "patch too wide": 9
+   }
+  }
+ },
+ "predictors": {
+  "gauges": {
+   "risky_when": "at most 4.0",
+   "cutoff": 4.0,
+   "sign": -1,
+   "cut": {
+    "auc": 0.55,
+    "auc_ci": [
+     0.52,
+     0.58
+    ],
+    "big_flagged": [
+     258,
+     338
+    ],
+    "others_flagged": [
+     637,
+     912
+    ]
+   },
+   "uncut": {
+    "auc": 0.49,
+    "auc_ci": [
+     0.35,
+     0.62
+    ],
+    "big_flagged": [
+     0,
+     20
+    ],
+    "others_flagged": [
+     2,
+     105
+    ]
+   },
+   "test": {
+    "auc": 0.65,
+    "auc_ci": [
+     0.35,
+     0.92
+    ],
+    "big_flagged": [
+     5,
+     7
+    ],
+    "others_flagged": [
+     22,
+     31
+    ],
+    "fisher_p": 1.0
+   }
+  },
+  "gap_from_pin": {
+   "risky_when": "at least 231.1",
+   "cutoff": 231.0972,
+   "sign": 1,
+   "cut": {
+    "auc": 0.71,
+    "auc_ci": [
+     0.66,
+     0.77
+    ],
+    "big_flagged": [
+     240,
+     338
+    ],
+    "others_flagged": [
+     347,
+     912
+    ]
+   },
+   "uncut": {
+    "auc": 0.82,
+    "auc_ci": [
+     0.7,
+     0.93
+    ],
+    "big_flagged": [
+     13,
+     20
+    ],
+    "others_flagged": [
+     14,
+     105
+    ]
+   },
+   "test": {
+    "auc": 0.51,
+    "auc_ci": [
+     0.26,
+     0.74
+    ],
+    "big_flagged": [
+     5,
+     7
+    ],
+    "others_flagged": [
+     14,
+     31
+    ],
+    "fisher_p": 0.405
+   }
+  },
+  "spread_km": {
+   "risky_when": "at least 603.6",
+   "cutoff": 603.5611,
+   "sign": 1,
+   "cut": {
+    "auc": 0.57,
+    "auc_ci": [
+     0.5,
+     0.64
+    ],
+    "big_flagged": [
+     312,
+     338
+    ],
+    "others_flagged": [
+     659,
+     912
+    ]
+   },
+   "uncut": {
+    "auc": 0.49,
+    "auc_ci": [
+     0.37,
+     0.61
+    ],
+    "big_flagged": [
+     20,
+     20
+    ],
+    "others_flagged": [
+     86,
+     105
+    ]
+   },
+   "test": {
+    "auc": 0.73,
+    "auc_ci": [
+     0.49,
+     0.95
+    ],
+    "big_flagged": [
+     5,
+     7
+    ],
+    "others_flagged": [
+     13,
+     31
+    ],
+    "fisher_p": 0.222
+   }
+  },
+  "one_coast": {
+   "risky_when": "at most 0.0",
+   "cutoff": 0.0,
+   "sign": -1,
+   "cut": {
+    "auc": 0.56,
+    "auc_ci": [
+     0.5,
+     0.62
+    ],
+    "big_flagged": [
+     252,
+     338
+    ],
+    "others_flagged": [
+     575,
+     912
+    ]
+   },
+   "uncut": {
+    "auc": 0.57,
+    "auc_ci": [
+     0.49,
+     0.64
+    ],
+    "big_flagged": [
+     18,
+     20
+    ],
+    "others_flagged": [
+     80,
+     105
+    ]
+   },
+   "test": {
+    "auc": 0.7,
+    "auc_ci": [
+     0.49,
+     0.88
+    ],
+    "big_flagged": [
+     5,
+     7
+    ],
+    "others_flagged": [
+     10,
+     31
+    ],
+    "fisher_p": 0.089
+   }
+  },
+  "gap_from_source": {
+   "risky_when": "at least 243.4",
+   "cutoff": 243.4145,
+   "sign": 1,
+   "cut": {
+    "auc": 0.78,
+    "auc_ci": [
+     0.7,
+     0.84
+    ],
+    "big_flagged": [
+     256,
+     338
+    ],
+    "others_flagged": [
+     283,
+     912
+    ]
+   },
+   "uncut": {
+    "auc": 0.86,
+    "auc_ci": [
+     0.74,
+     0.95
+    ],
+    "big_flagged": [
+     14,
+     20
+    ],
+    "others_flagged": [
+     10,
+     105
+    ]
+   },
+   "test": {
+    "auc": 0.76,
+    "auc_ci": [
+     0.48,
+     0.95
+    ],
+    "big_flagged": [
+     6,
+     7
+    ],
+    "others_flagged": [
+     16,
+     31
+    ],
+    "fisher_p": 0.203
+   }
+  },
+  "patch_km": {
+   "risky_when": "at least 1478.0",
+   "cutoff": 1478.0,
+   "sign": 1,
+   "cut": {
+    "auc": 0.62,
+    "auc_ci": [
+     0.55,
+     0.68
+    ],
+    "big_flagged": [
+     263,
+     338
+    ],
+    "others_flagged": [
+     456,
+     912
+    ]
+   },
+   "uncut": {
+    "auc": 0.69,
+    "auc_ci": [
+     0.56,
+     0.79
+    ],
+    "big_flagged": [
+     17,
+     20
+    ],
+    "others_flagged": [
+     39,
+     105
+    ]
+   },
+   "test": {
+    "auc": 0.41,
+    "auc_ci": [
+     0.21,
+     0.63
+    ],
+    "big_flagged": [
+     5,
+     7
+    ],
+    "others_flagged": [
+     23,
+     31
+    ],
+    "fisher_p": 1.0
+   }
+  },
+  "disagree_min": {
+   "risky_when": "at least 10.7",
+   "cutoff": 10.7,
+   "sign": 1,
+   "cut": {
+    "auc": 0.55,
+    "auc_ci": [
+     0.48,
+     0.62
+    ],
+    "big_flagged": [
+     147,
+     338
+    ],
+    "others_flagged": [
+     292,
+     912
+    ]
+   },
+   "uncut": {
+    "auc": 0.54,
+    "auc_ci": [
+     0.4,
+     0.69
+    ],
+    "big_flagged": [
+     13,
+     20
+    ],
+    "others_flagged": [
+     62,
+     105
+    ]
+   },
+   "test": {
+    "auc": 0.53,
+    "auc_ci": [
+     0.18,
+     0.86
+    ],
+    "big_flagged": [
+     4,
+     7
+    ],
+    "others_flagged": [
+     9,
+     31
+    ],
+    "fisher_p": 0.203
+   }
+  },
+  "warned": {
+   "risky_when": "at least 1.0",
+   "cutoff": 1.0,
+   "sign": 1,
+   "cut": {
+    "auc": 0.63,
+    "auc_ci": [
+     0.6,
+     0.66
+    ],
+    "big_flagged": [
+     326,
+     338
+    ],
+    "others_flagged": [
+     638,
+     912
+    ]
+   },
+   "uncut": {
+    "auc": 0.76,
+    "auc_ci": [
+     0.71,
+     0.8
+    ],
+    "big_flagged": [
+     20,
+     20
+    ],
+    "others_flagged": [
+     51,
+     105
+    ]
+   },
+   "test": {
+    "auc": 0.53,
+    "auc_ci": [
+     0.36,
+     0.65
+    ],
+    "big_flagged": [
+     6,
+     7
+    ],
+    "others_flagged": [
+     25,
+     31
+    ],
+    "fisher_p": 1.0
+   }
+  }
+ },
+ "picked": "gap_from_pin",
+ "kuril_1995": {
+  "event_id": 2257,
+  "big": true,
+  "miss_km": 6208.3,
+  "gauges": 5,
+  "gap_from_pin": 179.9,
+  "spread_km": 408.7,
+  "one_coast": 1.0,
+  "gap_from_source": 359.3,
+  "patch_km": 117.2,
+  "disagree_min": 23.3,
+  "warned": 0.0
+ },
+ "test_big_misses": [
+  {
+   "year": "1917",
+   "place": "KERMADEC ISLANDS",
+   "event_id": 1444,
+   "miss_km": 5290.3,
+   "gauges": 4,
+   "gap_from_pin": 286.5,
+   "spread_km": 4191.8,
+   "one_coast": 0.0,
+   "gap_from_source": 335.4,
+   "patch_km": 13545.4,
+   "disagree_min": 12.3,
+   "warned": 1.0
+  },
+  {
+   "year": "1928",
+   "place": "S. MEXICO",
+   "event_id": 1605,
+   "miss_km": 6386.5,
+   "gauges": 3,
+   "gap_from_pin": 168.2,
+   "spread_km": 8321.3,
+   "one_coast": 0.0,
+   "gap_from_source": 281.3,
+   "patch_km": 207.3,
+   "disagree_min": 38.6,
+   "warned": 1.0
+  },
+  {
+   "year": "1929",
+   "place": "FOX ISLANDS, ALEUTIAN ISLANDS, AK",
+   "event_id": 1613,
+   "miss_km": 1063.1,
+   "gauges": 4,
+   "gap_from_pin": 249.1,
+   "spread_km": 4185.3,
+   "one_coast": 0.0,
+   "gap_from_source": 278.0,
+   "patch_km": 6657.2,
+   "disagree_min": 2.5,
+   "warned": 1.0
+  },
+  {
+   "year": "1946",
+   "place": "HONSHU: S COAST",
+   "event_id": 1770,
+   "miss_km": 6618.6,
+   "gauges": 3,
+   "gap_from_pin": 274.1,
+   "spread_km": 8812.8,
+   "one_coast": 0.0,
+   "gap_from_source": 335.1,
+   "patch_km": 8949.2,
+   "disagree_min": 0.7,
+   "warned": 1.0
+  },
+  {
+   "year": "1994",
+   "place": "S. KURIL ISLANDS",
+   "event_id": 2230,
+   "miss_km": 6194.3,
+   "gauges": 5,
+   "gap_from_pin": 292.1,
+   "spread_km": 408.7,
+   "one_coast": 1.0,
+   "gap_from_source": 359.4,
+   "patch_km": 16399.9,
+   "disagree_min": 32.1,
+   "warned": 1.0
+  },
+  {
+   "year": "1995",
+   "place": "S. KURIL ISLANDS",
+   "event_id": 2257,
+   "miss_km": 6208.3,
+   "gauges": 5,
+   "gap_from_pin": 179.9,
+   "spread_km": 408.7,
+   "one_coast": 1.0,
+   "gap_from_source": 359.3,
+   "patch_km": 117.2,
+   "disagree_min": 23.3,
+   "warned": 0.0
+  },
+  {
+   "year": "2010",
+   "place": "BONIN ISLANDS",
+   "event_id": 5402,
+   "miss_km": 1373.7,
+   "gauges": 3,
+   "gap_from_pin": 250.0,
+   "spread_km": 3119.2,
+   "one_coast": 0.0,
+   "gap_from_source": 182.5,
+   "patch_km": 3395.5,
+   "disagree_min": 0.1,
+   "warned": 1.0
+  }
+ ],
+ "added_after_review": {
+  "note": "runs, not separate waves: each wave is cut 10 times. [over 1,000 km, all]",
+  "seen_cut_to": {
+   "10": {
+    "warned": [
+     59,
+     233
+    ],
+    "no warning": [
+     3,
+     177
+    ]
+   },
+   "7": {
+    "warned": [
+     127,
+     398
+    ],
+    "no warning": [
+     5,
+     202
+    ]
+   }
+  },
+  "cut_to_test_mix": {
+   "nontest": {
+    "warned": [
+     326,
+     964
+    ],
+    "no warning": [
+     12,
+     286
+    ]
+   },
+   "seen": {
+    "warned": [
+     188,
+     508
+    ],
+    "no warning": [
+     9,
+     152
+    ]
+   }
+  },
+  "same_way_runs": [
+   {
+    "keep": "all",
+    "clock_error_min": 1,
+    "pct": 12.2,
+    "middle_km_without_them": 138.9
+   },
+   {
+    "keep": "all",
+    "clock_error_min": 5,
+    "pct": 12.2,
+    "middle_km_without_them": 168.8
+   },
+   {
+    "keep": "all",
+    "clock_error_min": 15,
+    "pct": 12.2,
+    "middle_km_without_them": 289.9
+   },
+   {
+    "keep": "all",
+    "clock_error_min": 30,
+    "pct": 12.2,
+    "middle_km_without_them": 311.5
+   },
+   {
+    "keep": 5,
+    "clock_error_min": 1,
+    "pct": 6.9,
+    "middle_km_without_them": 106.6
+   },
+   {
+    "keep": 5,
+    "clock_error_min": 5,
+    "pct": 6.9,
+    "middle_km_without_them": 323.9
+   },
+   {
+    "keep": 5,
+    "clock_error_min": 15,
+    "pct": 6.9,
+    "middle_km_without_them": 397.0
+   },
+   {
+    "keep": 5,
+    "clock_error_min": 30,
+    "pct": 6.9,
+    "middle_km_without_them": 397.0
+   },
+   {
+    "keep": 4,
+    "clock_error_min": 1,
+    "pct": 12.5,
+    "middle_km_without_them": 145.0
+   },
+   {
+    "keep": 4,
+    "clock_error_min": 5,
+    "pct": 12.5,
+    "middle_km_without_them": 157.7
+   },
+   {
+    "keep": 4,
+    "clock_error_min": 15,
+    "pct": 12.5,
+    "middle_km_without_them": 271.0
+   },
+   {
+    "keep": 4,
+    "clock_error_min": 30,
+    "pct": 12.5,
+    "middle_km_without_them": 304.5
+   },
+   {
+    "keep": 3,
+    "clock_error_min": 1,
+    "pct": 25.1,
+    "middle_km_without_them": 245.9
+   },
+   {
+    "keep": 3,
+    "clock_error_min": 5,
+    "pct": 25.1,
+    "middle_km_without_them": 255.6
+   },
+   {
+    "keep": 3,
+    "clock_error_min": 15,
+    "pct": 25.1,
+    "middle_km_without_them": 319.8
+   },
+   {
+    "keep": 3,
+    "clock_error_min": 30,
+    "pct": 25.1,
+    "middle_km_without_them": 340.5
+   }
+  ],
+  "gauges_within_1000_km": {
+   "test": {
+    "yes": {
+     "waves": 23,
+     "middle_km": 84.9,
+     "over_1000": 2
+    },
+    "no": {
+     "waves": 15,
+     "middle_km": 420.7,
+     "over_1000": 5
+    }
+   },
+   "uncut": {
+    "yes": {
+     "waves": 27,
+     "middle_km": 54.6,
+     "over_1000": 2
+    },
+    "no": {
+     "waves": 98,
+     "middle_km": 172.2,
+     "over_1000": 18
+    }
+   }
+  }
+ }
+}

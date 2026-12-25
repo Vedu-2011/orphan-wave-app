@@ -4,17 +4,16 @@
  *  npm run open-data:copy    takes the copies again and rewrites SHA256SUMS (only works where the originals are) */
 import { createHash } from "node:crypto";
 import { cpSync, existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
-import { homedir } from "node:os";
 import { join, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const OPEN = fileURLToPath(new URL("../open-data", import.meta.url)), FROM = process.env.ORPHANWAVE_DATA ?? join(homedir(), "Hackathons/_data/orphanwave");
+const OPEN = fileURLToPath(new URL("../open-data", import.meta.url)), FROM = process.env.ORPHANWAVE_DATA ?? fileURLToPath(new URL("../../_data/orphanwave", import.meta.url));
 const PARTS = ["data/arrivals.csv", "data/dropped.csv", "data/events.csv", "data/split.json", "data/trial_ids.json", "docs/PREREG.md", "docs/CREDITS.md",
-  "scripts", "results", "recount", "settings.json", "requirements.txt", "story/broken-clock.json", "story/scripts/broken-clock.py"];
+  "scripts", "results", "recount", "settings.json", "requirements.txt", "story/broken-clock.json", "story/scripts/broken-clock.py", "story/hide-check", "trust"];
 /** Written for this folder, so there is no original to compare with. */
 const MINE = ["README.md", "LICENSE-DATA.md", "SHA256SUMS"];
 /** What a rerun leaves behind. */
-const skip = (path: string) => /(^|[/\\])(__pycache__|\.pytest_cache|\.DS_Store|raw|work|\.venv)([/\\]|$)/.test(path);
+const skip = (path: string) => /(^|[/\\])(__pycache__|\.pytest_cache|\.DS_Store|raw|work|parts|\.venv)([/\\]|$)/.test(path);
 
 const walk = (root: string, at = root): string[] => readdirSync(at, { withFileTypes: true }).flatMap((e) => {
   const p = join(at, e.name), name = relative(root, p).split(sep).join("/");

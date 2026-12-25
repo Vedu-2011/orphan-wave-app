@@ -1,0 +1,563 @@
+[
+ {
+  "event_id": 1856,
+  "exception": true,
+  "year": 1956,
+  "month": 3,
+  "place": "KAMCHATKA",
+  "cause_code": "6",
+  "validity": 2,
+  "listed_because": "validity 2",
+  "clocks": 7,
+  "used": 7,
+  "answered": false,
+  "why": "many far-apart places fit",
+  "lat": 49.75,
+  "lon": 175.75,
+  "disagree_min": 37.0,
+  "patch_km": 1236,
+  "patch_squares": 758,
+  "patch_area_km2": 1525801,
+  "start": "day 30 07:06",
+  "noaa_km": 1227,
+  "gauges": [
+   {
+    "gauge": "ATTU, MASSACRE BAY, AK",
+    "late_min": 0,
+    "trip_min": 52
+   },
+   {
+    "gauge": "ADAK, SWEEPER COVE, AK",
+    "late_min": 0,
+    "trip_min": 70
+   },
+   {
+    "gauge": "MIDWAY ISLANDS",
+    "late_min": -119,
+    "trip_min": 190
+   },
+   {
+    "gauge": "WAKE ISLAND",
+    "late_min": -49,
+    "trip_min": 252
+   },
+   {
+    "gauge": "HONOLULU, OAHU, HI",
+    "late_min": 7,
+    "trip_min": 299
+   },
+   {
+    "gauge": "HILO, HAWAII, HI",
+    "late_min": -3,
+    "trip_min": 319
+   },
+   {
+    "gauge": "JOHNSTON ISLAND",
+    "late_min": 81,
+    "trip_min": 295
+   }
+  ],
+  "leave_one_out": [
+   {
+    "without": "ATTU, MASSACRE BAY, AK",
+    "moves_km": 726
+   },
+   {
+    "without": "ADAK, SWEEPER COVE, AK",
+    "moves_km": 696
+   },
+   {
+    "without": "MIDWAY ISLANDS",
+    "moves_km": 0
+   },
+   {
+    "without": "WAKE ISLAND",
+    "moves_km": 117
+   },
+   {
+    "without": "HONOLULU, OAHU, HI",
+    "moves_km": 352
+   },
+   {
+    "without": "HILO, HAWAII, HI",
+    "moves_km": 352
+   },
+   {
+    "without": "JOHNSTON ISLAND",
+    "moves_km": 352
+   }
+  ]
+ },
+ {
+  "event_id": 2129,
+  "exception": false,
+  "year": 1981,
+  "month": 5,
+  "place": "AGULHAS BANK",
+  "cause_code": "8",
+  "validity": 2,
+  "listed_because": "validity 2",
+  "clocks": 7,
+  "used": 7,
+  "answered": true,
+  "why": null,
+  "lat": -34.25,
+  "lon": 18.25,
+  "disagree_min": 54.3,
+  "patch_km": 192,
+  "patch_squares": 9,
+  "patch_area_km2": 22980,
+  "start": "day 11 10:38",
+  "noaa_km": 238,
+  "gauges": [
+   {
+    "gauge": "SIMONSTOWN (SIMON'S BAY)",
+    "late_min": 0,
+    "trip_min": 12
+   },
+   {
+    "gauge": "SALDANHA BAY",
+    "late_min": -6,
+    "trip_min": 63
+   },
+   {
+    "gauge": "MOSSEL BAY (MOSSELBAAI)",
+    "late_min": -104,
+    "trip_min": 166
+   },
+   {
+    "gauge": "KNYSA",
+    "late_min": -62,
+    "trip_min": 159
+   },
+   {
+    "gauge": "PORT ELIZABETH",
+    "late_min": 90,
+    "trip_min": 147
+   },
+   {
+    "gauge": "EAST LONDON",
+    "late_min": 92,
+    "trip_min": 145
+   },
+   {
+    "gauge": "RICHARDS BAY",
+    "late_min": 26,
+    "trip_min": 211
+   }
+  ],
+  "leave_one_out": [
+   {
+    "without": "SIMONSTOWN (SIMON'S BAY)",
+    "moves_km": 368
+   },
+   {
+    "without": "SALDANHA BAY",
+    "moves_km": 368
+   },
+   {
+    "without": "MOSSEL BAY (MOSSELBAAI)",
+    "moves_km": 0
+   },
+   {
+    "without": "KNYSA",
+    "moves_km": 0
+   },
+   {
+    "without": "PORT ELIZABETH",
+    "moves_km": 0
+   },
+   {
+    "without": "EAST LONDON",
+    "moves_km": 0
+   },
+   {
+    "without": "RICHARDS BAY",
+    "moves_km": 0
+   }
+  ]
+ },
+ {
+  "event_id": 5483,
+  "exception": false,
+  "year": 2013,
+  "month": 6,
+  "place": "NORTHWEST ATLANTIC OCEAN",
+  "cause_code": "9",
+  "validity": 4,
+  "listed_because": "no source position",
+  "clocks": 37,
+  "used": 12,
+  "answered": false,
+  "why": "clocks disagree too much",
+  "lat": 38.75,
+  "lon": -70.75,
+  "disagree_min": 95.5,
+  "patch_km": 304,
+  "patch_squares": 97,
+  "patch_area_km2": 234790,
+  "start": "day 13 16:47",
+  "noaa_km": null,
+  "gauges": [
+   {
+    "gauge": "BALTIMORE, MD",
+    "late_min": -683,
+    "trip_min": 456
+   },
+   {
+    "gauge": "D44402 BPR, 130 NM SE FIRE IS, NY",
+    "late_min": 0,
+    "trip_min": 8
+   },
+   {
+    "gauge": "NEW LONDON, CT",
+    "late_min": -91,
+    "trip_min": 136
+   },
+   {
+    "gauge": "D41424 BPR, 370 NM E CHARLESTON, SC",
+    "late_min": -6,
+    "trip_min": 54
+   },
+   {
+    "gauge": "BERMUDA",
+    "late_min": 8,
+    "trip_min": 86
+   },
+   {
+    "gauge": "D41420 BPR, NNE SANTO DOMINGO, DO",
+    "late_min": -4,
+    "trip_min": 131
+   },
+   {
+    "gauge": "D41421 BPR, 300 NM N ST THOMAS, VI",
+    "late_min": 1,
+    "trip_min": 138
+   },
+   {
+    "gauge": "NANTUCKET, MA",
+    "late_min": 50,
+    "trip_min": 127
+   },
+   {
+    "gauge": "THE BATTERY, NY",
+    "late_min": 6,
+    "trip_min": 185
+   },
+   {
+    "gauge": "MAYAGUEZ",
+    "late_min": 48,
+    "trip_min": 185
+   },
+   {
+    "gauge": "WINDMILL POINT, VA",
+    "late_min": -4,
+    "trip_min": 250
+   },
+   {
+    "gauge": "DUCK PIER, NC",
+    "late_min": 244,
+    "trip_min": 129
+   }
+  ],
+  "leave_one_out": [
+   {
+    "without": "BALTIMORE, MD",
+    "moves_km": 0
+   },
+   {
+    "without": "D44402 BPR, 130 NM SE FIRE IS, NY",
+    "moves_km": 337
+   },
+   {
+    "without": "NEW LONDON, CT",
+    "moves_km": 0
+   },
+   {
+    "without": "D41424 BPR, 370 NM E CHARLESTON, SC",
+    "moves_km": 56
+   },
+   {
+    "without": "BERMUDA",
+    "moves_km": 0
+   },
+   {
+    "without": "D41420 BPR, NNE SANTO DOMINGO, DO",
+    "moves_km": 56
+   },
+   {
+    "without": "D41421 BPR, 300 NM N ST THOMAS, VI",
+    "moves_km": 56
+   },
+   {
+    "without": "NANTUCKET, MA",
+    "moves_km": 0
+   },
+   {
+    "without": "THE BATTERY, NY",
+    "moves_km": 43
+   },
+   {
+    "without": "MAYAGUEZ",
+    "moves_km": 0
+   },
+   {
+    "without": "WINDMILL POINT, VA",
+    "moves_km": 477
+   },
+   {
+    "without": "DUCK PIER, NC",
+    "moves_km": 43
+   }
+  ]
+ },
+ {
+  "event_id": 5988,
+  "exception": false,
+  "year": 2022,
+  "month": 12,
+  "place": "MAR DEL PLATA",
+  "cause_code": "9",
+  "validity": 4,
+  "listed_because": "no source position",
+  "clocks": 9,
+  "used": 9,
+  "answered": false,
+  "why": "clocks disagree too much",
+  "lat": -39.25,
+  "lon": -61.75,
+  "disagree_min": 123.1,
+  "patch_km": 43,
+  "patch_squares": 2,
+  "patch_area_km2": 4787,
+  "start": "day 7 19:32",
+  "noaa_km": null,
+  "gauges": [
+   {
+    "gauge": "PUERTO BELGRANO",
+    "late_min": 0,
+    "trip_min": 77
+   },
+   {
+    "gauge": "PUERTO QUEQUEN",
+    "late_min": -58,
+    "trip_min": 295
+   },
+   {
+    "gauge": "SANTA TERESITA",
+    "late_min": -197,
+    "trip_min": 561
+   },
+   {
+    "gauge": "MAR DEL PLATA",
+    "late_min": -4,
+    "trip_min": 381
+   },
+   {
+    "gauge": "COLONIA",
+    "late_min": -341,
+    "trip_min": 959
+   },
+   {
+    "gauge": "GENERAL LAVALLE",
+    "late_min": 80,
+    "trip_min": 637
+   },
+   {
+    "gauge": "FLORES ISLAND",
+    "late_min": 68,
+    "trip_min": 669
+   },
+   {
+    "gauge": "MONTEVIDEO",
+    "late_min": 38,
+    "trip_min": 711
+   },
+   {
+    "gauge": "LA PALOMA",
+    "late_min": 322,
+    "trip_min": 547
+   }
+  ],
+  "leave_one_out": [
+   {
+    "without": "PUERTO BELGRANO",
+    "moves_km": 265
+   },
+   {
+    "without": "PUERTO QUEQUEN",
+    "moves_km": 43
+   },
+   {
+    "without": "SANTA TERESITA",
+    "moves_km": 43
+   },
+   {
+    "without": "MAR DEL PLATA",
+    "moves_km": 43
+   },
+   {
+    "without": "COLONIA",
+    "moves_km": 0
+   },
+   {
+    "without": "GENERAL LAVALLE",
+    "moves_km": 0
+   },
+   {
+    "without": "FLORES ISLAND",
+    "moves_km": 0
+   },
+   {
+    "without": "MONTEVIDEO",
+    "moves_km": 0
+   },
+   {
+    "without": "LA PALOMA",
+    "moves_km": 0
+   }
+  ]
+ },
+ {
+  "event_id": 6008,
+  "exception": false,
+  "year": 2023,
+  "month": 8,
+  "place": "VANCOUVER ISLAND",
+  "cause_code": "9",
+  "validity": 4,
+  "listed_because": "no source position",
+  "clocks": 6,
+  "used": 6,
+  "answered": true,
+  "why": null,
+  "lat": 48.25,
+  "lon": -123.25,
+  "disagree_min": 5.4,
+  "patch_km": 134,
+  "patch_squares": 7,
+  "patch_area_km2": 14488,
+  "start": "day 29 09:11",
+  "noaa_km": null,
+  "gauges": [
+   {
+    "gauge": "VICTORIA, BRITISH COLUMBIA",
+    "late_min": -4,
+    "trip_min": 20
+   },
+   {
+    "gauge": "SIDNEY, BRITISH COLUMBIA",
+    "late_min": 0,
+    "trip_min": 43
+   },
+   {
+    "gauge": "PATRICIA BAY, BRITISH COLUMBIA",
+    "late_min": 3,
+    "trip_min": 43
+   },
+   {
+    "gauge": "BAMBERTON, BRITISH COLUMBIA",
+    "late_min": 6,
+    "trip_min": 43
+   },
+   {
+    "gauge": "PORT RENFREW, BRITISH COLUMBIA",
+    "late_min": -3,
+    "trip_min": 60
+   },
+   {
+    "gauge": "POINT ATKINSON, BRITISH COLUMBIA",
+    "late_min": 16,
+    "trip_min": 80
+   }
+  ],
+  "leave_one_out": [
+   {
+    "without": "VICTORIA, BRITISH COLUMBIA",
+    "moves_km": 0
+   },
+   {
+    "without": "SIDNEY, BRITISH COLUMBIA",
+    "moves_km": 0
+   },
+   {
+    "without": "PATRICIA BAY, BRITISH COLUMBIA",
+    "moves_km": 0
+   },
+   {
+    "without": "BAMBERTON, BRITISH COLUMBIA",
+    "moves_km": 0
+   },
+   {
+    "without": "PORT RENFREW, BRITISH COLUMBIA",
+    "moves_km": 37
+   },
+   {
+    "without": "POINT ATKINSON, BRITISH COLUMBIA",
+    "moves_km": 0
+   }
+  ]
+ },
+ {
+  "event_id": 6155,
+  "exception": false,
+  "year": 2011,
+  "month": 10,
+  "place": "S. KURIL ISLANDS",
+  "cause_code": "9",
+  "validity": 4,
+  "listed_because": "no source position",
+  "clocks": 4,
+  "used": 4,
+  "answered": false,
+  "why": "many far-apart places fit",
+  "lat": 48.75,
+  "lon": 149.25,
+  "disagree_min": 6.1,
+  "patch_km": 13178,
+  "patch_squares": 36625,
+  "patch_area_km2": 79392288,
+  "start": "day 16 00:02",
+  "noaa_km": null,
+  "gauges": [
+   {
+    "gauge": "KRABOVAYA INLET, SHIKOTAN ISLAND",
+    "late_min": -23,
+    "trip_min": 98
+   },
+   {
+    "gauge": "YUZHNO-KURIL'SK, KUNASHIR ISLAND",
+    "late_min": 0,
+    "trip_min": 75
+   },
+   {
+    "gauge": "MALOKURIL'SKAYA BAY, SHIKOTAN",
+    "late_min": 0,
+    "trip_min": 87
+   },
+   {
+    "gauge": "TSERKOVNAYA BAY, SHIKOTAN ISLAND",
+    "late_min": 0,
+    "trip_min": 98
+   }
+  ],
+  "leave_one_out": [
+   {
+    "without": "KRABOVAYA INLET, SHIKOTAN ISLAND",
+    "moves_km": 56
+   },
+   {
+    "without": "YUZHNO-KURIL'SK, KUNASHIR ISLAND",
+    "moves_km": 523
+   },
+   {
+    "without": "MALOKURIL'SKAYA BAY, SHIKOTAN",
+    "moves_km": 352
+   },
+   {
+    "without": "TSERKOVNAYA BAY, SHIKOTAN ISLAND",
+    "moves_km": 885
+   }
+  ]
+ }
+]

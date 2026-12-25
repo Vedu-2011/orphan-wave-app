@@ -9,29 +9,31 @@ import { gunzipSync } from "node:zlib";
 import { openU16 } from "../src/engine/load";
 import type { Settings } from "../src/engine/types";
 import { openFine } from "./fine";
-import { geojson, Oops, readCsv, svg, WARNING } from "./lib";
+import { AskMidnight, geojson, Oops, readCsv, svg, WARNING } from "./lib";
 import { solve } from "./solve";
 
 const HELP = `Finds where a past tsunami started, from the times it reached each gauge.
 
-  npm run find -- <gauges.csv> [map.svg or map.geojson]
+  npm run find -- <gauges.csv> [map.svg or map.geojson] [--times-ok]
 
 The CSV needs a first line of: gauge,latitude,longitude,time
 Times can be minutes (174), hours and minutes (2:54), or UTC dates (1946-04-01T15:23Z).
+Past midnight keep counting: 0:10 the next day is 24:10. I ask about times under 24:00. If they are right, add --times-ok.
 Only the gaps between them matter, so any shared zero works.
 
 ${WARNING}`;
 const data = (n: string) => readFileSync(new URL(`../public/data/${n}`, import.meta.url));
 
-export async function find(csv: string, now = Date.now(), step: (n: number, of: number) => void = () => {}) {
+export async function find(csv: string, now = Date.now(), step: (n: number, of: number) => void = () => {}, timesOk = false) {
   const readings = readCsv(csv, now); // a mistake in the file should show before the slow part
   const depth = await openU16(new Uint8Array(data("depth_05deg.u16.gz")).buffer), set = JSON.parse(data("settings.json").toString()) as Settings;
   const fine = openFine(gunzipSync(readFileSync(new URL("sea-fine.bin.gz", import.meta.url))));
-  const s = solve(readings, set, fine, step);
+  const s = solve(readings, set, fine, step, timesOk);
   return { ...s, depth, text: [s.title, ...s.lines, ...(s.zero === null ? ["Your times have no date, so I can’t check that this wave is long over. That part is up to you."] : []), WARNING].join("\n") };
 }
 
-async function main([from, to = "source-map.svg", ...rest]: string[]) {
+async function main(args: string[]) {
+  const [from, to = "source-map.svg", ...rest] = args.filter((a) => a !== "--times-ok");
   if (!from || from === "--help" || from === "-h") return console.log(HELP);
   const kind = extname(to).toLowerCase();
   if (rest.length) throw new Oops("I take one CSV file and one map name. Put quotes around a name that has spaces.");
@@ -39,7 +41,8 @@ async function main([from, to = "source-map.svg", ...rest]: string[]) {
   if (resolve(from) === resolve(to)) throw new Oops("The map would write over your gauge file. Give it another name.");
   let csv: string;
   try { csv = readFileSync(from, "utf8"); } catch { throw new Oops(`I can't open "${from}". Check the name and the folder.`); }
-  const r = await find(csv, Date.now(), (n, of) => { if (process.stderr.isTTY) process.stderr.write(`\rTracing back from gauge ${n} of ${of}${n === of ? "\n" : ""}`); });
+  const again = `npm run find -- ${[from, to].map((f) => (/[^\w./~-]/.test(f) ? `"${f}"` : f)).join(" ")} --times-ok`; // in full, since npm keeps the flag for itself without the --
+  const r = await find(csv, Date.now(), (n, of) => { if (process.stderr.isTTY) process.stderr.write(`\rTracing back from gauge ${n} of ${of}${n === of ? "\n" : ""}`); }, args.includes("--times-ok")).catch((e: unknown) => { throw e instanceof AskMidnight ? new Oops(`${e.message}\n\nIf ${e.when}, run:\n  ${again}`) : e; });
   try { writeFileSync(to, kind === ".svg" ? svg(r.depth, r.rows, r.found, r.title) : geojson(r.rows, r.found)); } catch { throw new Oops(`I can't save "${to}". Check that the folder exists.`); }
   console.log(`${r.text}\n\nMap saved: ${to}`);
 }

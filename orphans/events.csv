@@ -1,0 +1,7 @@
+event_id,exception,year,month,day,place,country,cause_code,validity,noaa_lat,noaa_lon,clocks,used,listed_because
+1856,1,1956,3,30,KAMCHATKA,RUSSIA,6,2,55.978,160.587,7,7,validity 2
+2129,0,1981,5,11,AGULHAS BANK,SOUTH AFRICA,8,2,-35.616,20.267,7,7,validity 2
+5483,0,2013,6,13,NORTHWEST ATLANTIC OCEAN,USA,9,4,,,37,12,no source position
+5988,0,2022,12,7,MAR DEL PLATA,ARGENTINA,9,4,,,9,9,no source position
+6008,0,2023,8,29,VANCOUVER ISLAND,CANADA,9,4,,,6,6,no source position
+6155,0,2011,10,16,S. KURIL ISLANDS,RUSSIA,9,4,,,4,4,no source position

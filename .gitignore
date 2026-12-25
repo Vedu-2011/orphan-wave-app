@@ -9,3 +9,5 @@ playwright-report
 .env*
 .DS_Store
 docs/GATE.md
+scratch-look/
+__pycache__/

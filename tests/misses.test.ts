@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { kmBetween, nearestSea } from "../src/engine/grid";
 import { WHY } from "../src/data/misses";
@@ -30,6 +31,12 @@ describe("the reasons on /misses are true", () => {
     const a = of(2257), b = of(2230), names = (e: EventFile) => e.gauges.map((g) => g.place).sort();
     expect(names(a)).toEqual(names(b)); expect(names(a).every((n) => n.includes("BRITISH COLUMBIA"))).toBe(true); expect(a.gauges).toHaveLength(5);
     expect(Math.round(a.result.gaugeSpreadKm)).toBe(409); expect(a.result.answered).toBe(true); expect(b.result.answered).toBe(false);
+  });
+  it("only six used gauges moved over 20 km, Port Alberni is the only one in a test wave", () => {
+    const far = readFileSync("open-data/data/arrivals.csv", "utf8").trim().split(/\r?\n/).slice(1).map((l) => l.match(/("[^"]*"|[^,]+)/g)!).filter((r) => r[10] === "1" && Number(r[8]) > 20);
+    const name = (r: string[]) => r[3]!.replace(/"/g, "").split(",")[0]!, test = new Set(fresh.map((e) => String(e.id)));
+    expect([...new Set(far.map(name))].sort()).toEqual(["BUENAVENTURA", "KITIMAT", "LEGASPI", "PORT ALBERNI", "PUERTO WILLIAMS", "SIWASH BAY"]);
+    expect([...new Set(far.filter((r) => test.has(r[0]!)).map(name))]).toEqual(["PORT ALBERNI"]);
   });
   it("1917: all four gauges are north-east of the start", () => {
     const e = of(1444); expect(e.gauges).toHaveLength(4);

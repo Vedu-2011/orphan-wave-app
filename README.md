@@ -45,10 +45,11 @@ npm run open-data:check  # the open data is unchanged
 ```
 
 ## Pages
-- `/` opens on Bismarck Sea, 2002, a test wave the app got 90 km off. Alaska, 1946 is next in the list, 312 km off and in the wrong sea. Any other wave: `/?wave=<id>`. You can also hide a wave yourself and break a gauge's clock.
+- `/` opens with "Hide a tsunami. I'll find where it began." Press **Try it yourself** and tap the sea, or let it pick a spot. A tap on land or past the edge of the map uses the nearest sea and says so. The wave runs out to the gauges, then back to a pin, and the page says how far off the pin is. Sometimes it says "Can't tell". Then you can break one gauge's clock and watch the answer change. **Try a real one: Bismarck Sea, 2002** runs a real test wave it got 90 km off. Any other real wave: `/?wave=<id>`. Further down is how it works, then six real waves, two of which it got badly wrong (tap one, then **Run this wave**), and the score.
 - `/own` takes your own gauge times, gives a best spot or "Can't tell", and saves a report. Nothing you paste leaves your browser.
 - `/waves` lists every wave with its miss, and compares the app with two simple guesses.
 - `/misses` shows every test wave that came out more than 1,000 km off and why, what one broken clock does, and the table to download.
+- `/orphans` runs five real waves whose start nobody is sure of. Two got a pin, three got "Can't tell", and none is solved. The plan, clocks and results are in [orphans/](orphans/RESULTS.md).
 - `/how` is one worked example to check with a calculator.
 
 ## The same thing from the command line
@@ -57,7 +58,7 @@ npm run find -- examples/bismarck-2002.csv map.svg
 ```
 The CSV starts with the line `gauge,latitude,longitude,time`. Times can be:
 - minutes: `174`
-- hours and minutes: `2:54`. Past midnight keep counting: `26:30`
+- hours and minutes: `2:54`. Past midnight keep counting: 2:30 the next day is `26:30`. Times under 24:00 make the tool stop and ask, because 0:10 looks the same on both days. If they are right, add `--times-ok`
 - UTC dates: `1946-04-01T15:23Z`. The wave must be at least 30 days old
 
 Tabs or semicolons from a spreadsheet work too. Only the gaps between the times matter. End the map's name in `.svg` for a picture or `.geojson` for map software. `examples/alaska-1946.csv` is a longer list, 12 gauges. `examples/kuril-1995.csv` is a wave the tool gets badly wrong while sounding sure.
@@ -76,6 +77,7 @@ TypeScript, Next.js (static export), React, web workers, canvas, SVG and plain C
 
 ## What was hard
 - **Clocks.** With one gauge set 3 hours late, the pin moved more than 1,000 km in 18% of 160 tries.
+- **Hidden waves aren't easier.** I hid 400 and the middle miss was 212 km, against 126 on the 38 real ones. I don't know why. The app said "Can't tell" on 93. [Plan, runs and how to repeat it](open-data/story/hide-check/RESULTS.md).
 - **Gauges on one coast.** For the Kuril Islands wave of 1995, all five are in British Columbia. The app answers with confidence and is 6,208 km off.
 - **Knowing when to stop.** On practice waves the ones my "Can't tell" rule let through did a bit better than the ones it stopped (102 km against 123). On the test waves they did worse. I left the rule alone, because changing it after seeing the score would be cheating.
 

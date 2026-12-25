@@ -3,10 +3,22 @@ import { COLS, ROWS, type Found, type Spot } from "../src/engine/types";
 
 /** A mistake in the person's file, told in plain words. */
 export class Oops extends Error {}
+/** 0:50 looks the same on both sides of midnight. Reading it as the wrong day can move the spot thousands of kilometres, so ask. */
+export class AskMidnight extends Oops {
+  /** The two answers, and how the first one reads in a sentence. */
+  yes: string; no: string; when: string;
+  constructor(firstDay: Row[], oneDay: boolean) {
+    const some = [...firstDay].sort((a, b) => a.hours - b.hours).slice(0, SHOWN), more = firstDay.length - some.length; // a missed one is most likely early in the day
+    const named = some.map((r) => { const m = Math.round(r.hours * 60); return `${r.gauge} ${Math.floor(m / 60)}:${String(m % 60).padStart(2, "0")}`; }).join(", ");
+    super(oneDay ? "Does this list run past midnight into the next day? I can’t tell 0:10 from 0:10 the next day, and a mix-up can move the spot thousands of kilometres. If it does, keep counting: 0:10 the next day is 24:10."
+      : `I read these times as the first day: ${named}${more ? `, and ${more} later` : ""}. Is that right? A next-day time read as the first day can move the spot thousands of kilometres. Add 24 hours to any that are from the next day: 0:10 is 24:10.`);
+    [this.yes, this.no, this.when] = oneDay ? ["No, it’s all one day", "Yes, I’ll fix them", "it is all one day"] : ["Yes, all the first day", "No, I’ll fix them", "that is right"];
+  }
+}
 export type Row = { gauge: string; lat: number; lon: number; hours: number };
-export type Readings = { rows: Row[]; /** the moment hours are counted from, in ms, when the file has real dates */ zero: number | null };
+export type Readings = { rows: Row[]; /** the moment hours are counted from, in ms, when the file has real dates */ zero: number | null; /** gauges with a time like 23:50, under 24:00. Any of them could really be the next day */ firstDay: Row[] };
 export const WARNING = "For past waves only. In a real event follow official warnings.";
-const MOST = 200, QUIET_DAYS = 30, SAME_KM = 0.1;
+const MOST = 200, QUIET_DAYS = 30, SAME_KM = 0.1, SHOWN = 6;
 
 /** Splits CSV text into cells. Handles "quoted, cells", Windows line ends, and tabs or semicolons from a spreadsheet. Keeps each row's line number. */
 function cells(raw: string) {
@@ -31,10 +43,10 @@ function cells(raw: string) {
 const COLUMNS = { gauge: ["gauge", "name", "place"], lat: ["latitude", "lat"], lon: ["longitude", "lon", "lng"], time: ["time"] };
 const number = (raw: string, s = raw.replace(/^\u2212/, "-")) => (/^[+-]?(\d+\.?\d*|\.\d+)$/.test(s) ? Number(s) : NaN);
 
-function time(s: string): { kind: "count" | "date"; hours: number } | null {
+function time(s: string): { kind: "count" | "date"; hours: number; clock?: true } | null {
   if (/^[+-]?(\d+\.?\d*|\.\d+)$/.test(s)) return { kind: "count", hours: Number(s) / 60 };
   const clock = /^(\d{1,3}):([0-5]\d)$/.exec(s);
-  if (clock) return { kind: "count", hours: Number(clock[1]) + Number(clock[2]) / 60 };
+  if (clock) return { kind: "count", hours: Number(clock[1]) + Number(clock[2]) / 60, clock: true };
   const date = /^(\d{4})-(\d\d)-(\d\d)[T ](\d\d):(\d\d)(?::(\d\d))?(?:\.\d+)?Z$/.exec(s);
   if (!date) return null;
   const [y, mo, d, h, mi, sec] = date.slice(1).map((x) => Number(x ?? 0)) as [number, number, number, number, number, number];
@@ -56,7 +68,7 @@ export function readCsv(text: string, now: number): Readings {
   })) as Record<keyof typeof COLUMNS, number>;
   if (!body.length) throw new Oops("There are no gauges under the first line.");
   if (body.length > MOST) throw new Oops(`That is ${body.length} gauges. The most I take is ${MOST}.`);
-  let kind = "";
+  let kind = ""; const firstDay: Row[] = [];
   const rows = body.map(({ line, cells: c }) => {
     const get = (k: keyof typeof COLUMNS) => c[at[k]] ?? "", gauge = get("gauge") || `Gauge on line ${line}`;
     const lat = number(get("lat")), lon = number(get("lon")), t = time(get("time"));
@@ -65,17 +77,18 @@ export function readCsv(text: string, now: number): Readings {
     if (!t) throw new Oops(`Line ${line} (${gauge}): I can't read the time "${get("time")}". Use minutes (174), hours and minutes (2:54), or a UTC date (1946-04-01T15:23Z).`);
     if (kind && t.kind !== kind) throw new Oops(`Line ${line} (${gauge}): some times are dates and some are not. Use one kind for every gauge.`);
     kind = t.kind;
-    return { gauge, lat, lon, hours: t.hours };
+    const row = { gauge, lat, lon, hours: t.hours }; if (t.clock && t.hours < 24) firstDay.push(row);
+    return row;
   });
   // The same gauge twice is one witness, not two. Counting it twice would slip past the four-gauge limit.
   rows.forEach((r, i) => {
     const j = rows.findIndex((q) => kmBetween(q, r) < SAME_KM);
     if (j < i) throw new Oops(`Lines ${body[j]!.line} and ${body[i]!.line} (${r.gauge}) are the same place. Keep one time for each gauge, the first arrival.`);
   });
-  if (kind !== "date") return { rows, zero: null };
+  if (kind !== "date") return { rows, zero: null, firstDay };
   const first = rows.reduce((a, r) => Math.min(a, r.hours), Infinity), last = rows.reduce((a, r) => Math.max(a, r.hours), -Infinity);
   mustBePast(last * 3.6e6, now);
-  return { rows: rows.map((r) => ({ ...r, hours: r.hours - first })), zero: first * 3.6e6 };
+  return { rows: rows.map((r) => ({ ...r, hours: r.hours - first })), zero: first * 3.6e6, firstDay };
 }
 
 const round = (n: number, d = 4) => Number(n.toFixed(d));
@@ -118,22 +131,22 @@ export function svg(depth: ArrayLike<number>, rows: Row[], found: Found, title: 
     const wide = name.length * 7.5 + 12, left = x + wide > W, from = left ? x - wide : x;
     if (taken.some(([a, b, w]) => Math.abs(b - y) < 16 && from < a + w && a < from + wide) || (Math.abs(py - 14 - y) < 26 && from < px + 14 && px - 14 < from + wide)) return "";
     taken.push([from, y, wide]);
-    return `<text x="${left ? x - 9 : x + 9}" y="${y + 4}" stroke="#062b38" stroke-width="3" stroke-linejoin="round" paint-order="stroke"${left ? ' text-anchor="end"' : ""}>${safe(name)}</text>`;
+    return `<text x="${left ? x - 9 : x + 9}" y="${y + 4}" stroke="#2a1b16" stroke-width="3" stroke-linejoin="round" paint-order="stroke"${left ? ' text-anchor="end"' : ""}>${safe(name)}</text>`;
   };
-  const dots = rows.map((r) => { const [x, y] = xy(r); return `<g><title>${safe(r.gauge)}</title><circle cx="${x}" cy="${y}" r="5" fill="#f3dfa6" stroke="#062b38" stroke-width="2"/>${label(r.gauge, x, y)}</g>`; }).join("\n");
-  const pin = found.answered ? `<path transform="translate(${px} ${py})" d="M0 0C-3-9-11-14-11-23a11 11 0 0 1 22 0C11-14 3-9 0 0z" fill="#ff8cc3" stroke="#062b38" stroke-width="2"/>` : "";
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H + TOP + FOOT}" font-family="Instrument Sans, Helvetica, Arial, sans-serif" font-size="14" fill="#eafaf4">
+  const dots = rows.map((r) => { const [x, y] = xy(r); return `<g><title>${safe(r.gauge)}</title><circle cx="${x}" cy="${y}" r="5" fill="#fff6e8" stroke="#2a1b16" stroke-width="2"/>${label(r.gauge, x, y)}</g>`; }).join("\n");
+  const pin = found.answered ? `<path transform="translate(${px} ${py})" d="M0 0C-3-9-11-14-11-23a11 11 0 0 1 22 0C11-14 3-9 0 0z" fill="#de360a" stroke="#2a1b16" stroke-width="2"/>` : "";
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H + TOP + FOOT}" font-family="Schibsted Grotesk, Helvetica, Arial, sans-serif" font-size="14" fill="#fffaf3">
 <title>${safe(title)}</title>
-<rect width="100%" height="100%" fill="#083746"/>
+<rect width="100%" height="100%" fill="#2a1b16"/>
 <text x="24" y="42" font-size="26" font-weight="700">${safe(title)}</text>
 <svg y="${TOP}" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
-<rect width="${W}" height="${H}" fill="#0d4a5c"/>
-<path fill="#c9b983" d="${path((s) => !(depth[s]! > 0))}"/>
-<path fill="#ff8cc3" fill-opacity=".6" d="${path((s) => patch.has(s))}"/>
+<rect width="${W}" height="${H}" fill="#2453c4"/>
+<path fill="#f3d2ae" d="${path((s) => !(depth[s]! > 0))}"/>
+<path fill="#de360a" fill-opacity=".55" d="${path((s) => patch.has(s))}"/>
 ${dots}
 ${pin}
 </svg>
-<text x="24" y="${H + TOP + 26}">Pink squares fit the clocks almost as well as the best spot. ${WARNING}</text>
+<text x="24" y="${H + TOP + 26}">Red squares fit the clocks almost as well as the best spot. ${WARNING}</text>
 </svg>
 `;
 }
