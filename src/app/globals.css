@@ -1,3 +1,8 @@
+/* One font file, and every page loads it. Fontsource's own stylesheet adds a second for letters such as ł, and a browser would ask for it
+   only when a list holds one: that would tell the host something about the list. Those letters are drawn in the visitor's own fonts. */
+@font-face { font-family: "Schibsted Grotesk Variable"; font-style: normal; font-display: swap; font-weight: 400 900;
+  src: url("@fontsource-variable/schibsted-grotesk/files/schibsted-grotesk-latin-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
 /* Warm studio: cream walls, a lamp up on the left, one hot colour. Vermilion has one job: the wave and what I worked out from it. */
 :root {
   --page: #f8ebdc; --lit: #fffaf3; --pale: #fdf4e8; --tint: #f5d6bb; --ink: #2a1b16; --clay: #9c4a27; --mark: #de360a; --sea: #1f6480; --deep: #0b2a72;
@@ -256,6 +261,8 @@ main > .sources { padding-block: clamp(48px, 7vw, 64px); background: linear-grad
 /* The reading pages: the same grid, the same edges. */
 .page { min-height: var(--screen); display: flex; flex-direction: column; }
 .page { --head: 74px; } .page > .top { padding: 12px var(--edge) 10px; height: var(--head); }
+footer.foot { padding: 14px var(--edge); font-size: var(--t5); font-weight: 650; } footer.foot a { display: inline-block; padding: 6px 0; }
+.plain > * + * { margin-top: 14px; } .plain ul { padding-left: 1.1em; } .plain li + li { margin-top: 10px; }
 .more { flex: 1; width: 100%; position: relative; }
 .more > * { padding-inline: var(--edge); }
 .more > section, .more > .opening { padding-block: var(--sec); position: relative; overflow-x: clip; }

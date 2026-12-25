@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { App } from "@/components/App";
 import { ThreeWays } from "@/components/charts";
 import { Seen } from "@/components/Seen";
@@ -5,6 +6,7 @@ import { eventName, km, OPENER, placeName } from "@/components/words";
 import { events, waveOf } from "@/data/read";
 import score from "../../public/data/score.json";
 
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 const six = events.filter((e) => e.picked).sort((a, b) => Number(b.id === OPENER) - Number(a.id === OPENER)).map((e) => ({ id: e.id, name: eventName(e), off: km(e.result.missKm) }));
 const japan = waveOf(5413), bismarck = waveOf(OPENER), kuril = waveOf(2257);
 const pinned = ({ lat, lon }: { lat: number; lon: number }) => `${Math.abs(lat)}° ${lat < 0 ? "S" : "N"}, ${Math.abs(lon)}° ${lon < 0 ? "W" : "E"}`;
@@ -54,10 +56,10 @@ export default function Page() {
           <tbody>{bismarck.gauges.map((g) => <tr key={g.rowId}><th scope="row">{placeName(g.place)}</th><td>{g.minutes} min</td></tr>)}</tbody>
         </table><p><span>My pin</span> {pinned(bismarck.result.pin)}</p></div>
         <div className="right"><h2>Got your own <i>gauge times?</i></h2>
-          <p>Paste them in and get a best spot, or “Can’t tell”, with a report to keep. I tried it on <a href="/orphans">five real waves with no sure start</a>. I made this for people who study past tsunamis. Nothing leaves your browser.</p>
+          <p>Paste them in and get a best spot, or “Can’t tell”, with a report to keep. I tried it on <a href="/orphans">five real waves with no sure start</a>. I made this for people who study past tsunamis. Nothing you paste leaves your browser.</p>
           <a className="main" href="/own">Use my own times</a></div>
       </div></section>
-      <footer className="sources"><div className="grid"><div className="left"><p className="name">Orphan Wave</p><p className="links"><a href="/waves">Waves</a> <a href="/misses">Misses</a> <a href="/how">How it works</a> <a href="/own">Your own times</a></p></div><div className="right"><p>The recorded source is usually an earthquake’s centre, and a big quake can break along hundreds of kilometres. So I say “distance from the recorded source”.</p><p>Arrival times: NCEI/WDS Global Historical Tsunami Database, NOAA, <a href="https://doi.org/10.7289/V5PN93H7">doi:10.7289/V5PN93H7</a>. Sea floor and mountains: ETOPO 2022, NOAA, <a href="https://doi.org/10.25921/fd45-gt74">doi:10.25921/fd45-gt74</a>. Land colour: Blue Marble Next Generation, NASA Earth Observatory.</p></div></div></footer>
+      <footer className="sources"><div className="grid"><div className="left"><p className="name">Orphan Wave</p><p className="links"><a href="/waves">Waves</a> <a href="/misses">Misses</a> <a href="/how">How it works</a> <a href="/own">Your own times</a> <a href="/privacy">Privacy</a></p></div><div className="right"><p>The recorded source is usually an earthquake’s centre, and a big quake can break along hundreds of kilometres. So I say “distance from the recorded source”.</p><p>Arrival times: NCEI/WDS Global Historical Tsunami Database, NOAA, <a href="https://doi.org/10.7289/V5PN93H7">doi:10.7289/V5PN93H7</a>. Sea floor and mountains: ETOPO 2022, NOAA, <a href="https://doi.org/10.25921/fd45-gt74">doi:10.25921/fd45-gt74</a>. Land colour: Blue Marble Next Generation, NASA Earth Observatory.</p></div></div></footer>
     </App>
   );
 }

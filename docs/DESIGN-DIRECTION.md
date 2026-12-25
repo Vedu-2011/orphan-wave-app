@@ -32,7 +32,7 @@ Below: six real waves as pictures, one accuracy chart, limits, the method in thr
 
 Motion: the wave after a tap is the one big motion (Dec 24). It goes out for 1.9 s and back for 1.6 s, then the pin and the answer appear together. The globe turns only when a visitor drags it. If a place is out of sight, the view changes at once, with no turning. The wave moves by sea crossed, not by the clock, so its front is easy to see from half a second after the tap: a pale swell with a warm edge.
 The magnifier opens over the pin and the recorded source when they are too close to tell apart. When the app says Can't tell, it opens over the area that fits instead, so the area is easy to see on a phone. That area is light in the water: gold where the clocks agree best, fading to pale lit blue at the edge.
-With reduced motion only the result shows. No scroll scenes, no looping motion, no grain.
+With reduced motion only the result shows. No scroll scenes, no looping motion, no grain. The full keep and cut list is in docs/MOTION-LIST.md.
 
 
 Other pages: words on one side and the thing they talk about on the other (a formula, a table, a chart, a globe). /misses alternates sides down the page. Every row in /waves has a red bar as long as its miss.

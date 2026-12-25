@@ -18,21 +18,27 @@ export class AskMidnight extends Oops {
 export type Row = { gauge: string; lat: number; lon: number; hours: number };
 export type Readings = { rows: Row[]; /** the moment hours are counted from, in ms, when the file has real dates */ zero: number | null; /** gauges with a time like 23:50, under 24:00. Any of them could really be the next day */ firstDay: Row[] };
 export const WARNING = "For past waves only. In a real event follow official warnings.";
+/** Far more than 200 gauges need, and small enough to read at once. */
+export const LONGEST = 500_000, TOO_LONG = "That list is too big. I take up to 200 gauges, and files up to 500 KB.";
 const MOST = 200, QUIET_DAYS = 30, SAME_KM = 0.1, SHOWN = 6;
 
+/** Hidden codes in someone else's file could clear or rewrite a terminal, turn a name back to front, or make a map that won't open. No name needs them. */
+export const HIDDEN = /[\u0000-\u0008\u000b-\u001f\u007f-\u009f\u202a-\u202e\u2066-\u2069\ufffe\uffff]/g;
 /** Splits CSV text into cells. Handles "quoted, cells", Windows line ends, and tabs or semicolons from a spreadsheet. Keeps each row's line number. */
 function cells(raw: string) {
-  const text = raw.replace(/\r\n?/g, "\n");
+  const text = raw.replace(/\r\n?/g, "\n").replace(HIDDEN, "");
   const top = text.trimStart().split("\n", 1)[0]!, comma = top.includes(",") ? "," : top.includes("\t") ? "\t" : top.includes(";") ? ";" : ",";
   const out: { line: number; cells: string[] }[] = [];
   let row: string[] = [], cell = "", quoted = false, line = 1, began = 1;
-  const endRow = () => { row.push(cell.trim()); if (row.some(Boolean)) out.push({ line: began, cells: row }); row = []; cell = ""; };
+  // A name with line breaks or a long gap inside its quotes could pass for a line of the tool's own words. The five codes are letters that look blank.
+  const endCell = () => { row.push(cell.replace(/[\s\u2800\u3164\uffa0\u115f\u1160]+/g, " ").trim()); cell = ""; };
+  const endRow = () => { endCell(); if (row.some(Boolean)) out.push({ line: began, cells: row }); row = []; };
   for (let i = 0; i < text.length; i++) {
     const c = text[i]!;
     if (c === "\n") line++;
     if (quoted) { if (c !== '"') cell += c; else if (text[i + 1] === '"') { cell += '"'; i++; } else quoted = false; }
     else if (c === '"') quoted = true;
-    else if (c === comma) { row.push(cell.trim()); cell = ""; }
+    else if (c === comma) endCell();
     else if (c === "\n") { endRow(); began = line; }
     else cell += c;
   }
@@ -41,10 +47,10 @@ function cells(raw: string) {
   return out;
 }
 const COLUMNS = { gauge: ["gauge", "name", "place"], lat: ["latitude", "lat"], lon: ["longitude", "lon", "lng"], time: ["time"] };
-const number = (raw: string, s = raw.replace(/^\u2212/, "-")) => (/^[+-]?(\d+\.?\d*|\.\d+)$/.test(s) ? Number(s) : NaN);
+const number = (raw: string, s = raw.replace(/^\u2212/, "-")) => (/^[+-]?(\d+(\.\d*)?|\.\d+)$/.test(s) ? Number(s) : NaN);
 
 function time(s: string): { kind: "count" | "date"; hours: number; clock?: true } | null {
-  if (/^[+-]?(\d+\.?\d*|\.\d+)$/.test(s)) return { kind: "count", hours: Number(s) / 60 };
+  if (/^[+-]?(\d+(\.\d*)?|\.\d+)$/.test(s)) return { kind: "count", hours: Number(s) / 60 };
   const clock = /^(\d{1,3}):([0-5]\d)$/.exec(s);
   if (clock) return { kind: "count", hours: Number(clock[1]) + Number(clock[2]) / 60, clock: true };
   const date = /^(\d{4})-(\d\d)-(\d\d)[T ](\d\d):(\d\d)(?::(\d\d))?(?:\.\d+)?Z$/.exec(s);
@@ -58,6 +64,7 @@ export function mustBePast(at: number, now: number) {
   if (at > now - QUIET_DAYS * 864e5) throw new Oops(`This tool is for past waves only, at least ${QUIET_DAYS} days old. For a wave happening now, follow official warnings.`);
 }
 export function readCsv(text: string, now: number): Readings {
+  if (text.length > LONGEST) throw new Oops(TOO_LONG);
   const [head, ...body] = cells(text.replace(/^\uFEFF/, ""));
   if (!head) throw new Oops("The list is empty.");
   const names = head.cells.map((c) => c.toLowerCase());
@@ -110,7 +117,7 @@ export function geojson(rows: Row[], found: Found) {
   }) + "\n";
 }
 
-export const safe = (s: string) => s.replace(/[\u0000-\u0008\u000b-\u001f]/g, "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
+export const safe = (s: string) => s.replace(HIDDEN, "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
 /** A flat world map with the pin's longitude in the middle: 2 units per square, north up. */
 export function svg(depth: ArrayLike<number>, rows: Row[], found: Found, title: string) {
   const shift = COLS / 2 - (found.square % COLS), S = 2, W = COLS * S, H = ROWS * S, TOP = 64, FOOT = 40;

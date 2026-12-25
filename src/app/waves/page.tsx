@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
 import { Page } from "@/components/frame";
 import { eventDate, GROUPS, km, wavePlace } from "@/components/words";
 import { events } from "@/data/read";
+import { about } from "../about";
 
-export const metadata: Metadata = { title: "Every wave, with its miss | Orphan Wave" };
+export const metadata = about("/waves", "Every wave, with its miss", `All ${events.length} old tsunamis I ran, with how far each pin landed from the recorded source.`);
 /** The longest bar is the worst miss of all 163, so every bar on the page is on one scale. */
 const most = Math.max(...events.map((e) => e.result.missKm));
 const ORDER = [

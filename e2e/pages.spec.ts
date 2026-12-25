@@ -3,7 +3,7 @@ import sharp from "sharp";
 import { expect, test, type Page } from "@playwright/test";
 import { clear } from "./help";
 const WARNING = "For past waves only. In a real event follow official warnings.";
-const PAGES = [["/waves", "waves"], ["/misses", "misses"], ["/how", "how"], ["/own", "own"], ["/orphans", "orphans"]] as const;
+const PAGES = [["/waves", "waves"], ["/misses", "misses"], ["/how", "how"], ["/own", "own"], ["/orphans", "orphans"], ["/privacy", "privacy"]] as const;
 const shot = (p: Page, name: string, fullPage = false) => p.screenshot({ path: `docs/screenshots/screens/${test.info().project.name}-${name}.jpg`, type: "jpeg", quality: 72, fullPage, scale: fullPage ? "css" : "device" }); // a long page at double size is more than a graphics chip can hold
 
 for (const [path, name] of PAGES) test(`${path}: loads clean, fits the screen, keeps the warning, no axe problems`, async ({ page }) => {
@@ -11,7 +11,7 @@ for (const [path, name] of PAGES) test(`${path}: loads clean, fits the screen, k
   await page.goto(path); await page.waitForLoadState("networkidle");
   for (const d of await page.locator("summary").all()) await d.click(); // the two long lists start closed
   await expect(page.locator("h1")).toHaveCount(1);
-  await expect(page.locator("nav a[aria-current]")).toHaveCount(["/own", "/orphans"].includes(path) ? 0 : 1); // these two open from other pages, not the menu
+  await expect(page.locator("nav a[aria-current]")).toHaveCount(["/own", "/orphans", "/privacy"].includes(path) ? 0 : 1); // these three open from other pages, not the menu
   await expect(page.locator(".warning")).toBeInViewport({ ratio: 1 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
   // Every link and button is at least 24 px tall, unless it sits inside a sentence.

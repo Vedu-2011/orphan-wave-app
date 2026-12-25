@@ -1,11 +1,11 @@
-import type { Metadata } from "next";
 import { Page } from "@/components/frame";
 import { eventName, km, placeName } from "@/components/words";
 import { events, waveOf } from "@/data/read";
 import w from "@/data/worked.json";
+import { about } from "../about";
 import settings from "../../../public/data/settings.json";
 
-export const metadata: Metadata = { title: "Check it by hand | Orphan Wave" };
+export const metadata = about("/how", "Check it by hand", "Work one old tsunami backwards with a calculator. Depth gives the speed, speed gives the trip, and the trip gives the start.");
 const wave = waveOf(w.id), yap = w.gauges[1]!, leg = yap.rows[0]!, ms = Math.sqrt(9.81 * leg.depth);
 const late = (n: number) => (n === 0 ? "0" : `${n > 0 ? "+" : "−"}${Math.abs(n)}`);
 const short = (raw: string) => placeName(raw).replace(" Island", "");

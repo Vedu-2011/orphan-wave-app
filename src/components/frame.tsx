@@ -12,5 +12,5 @@ export const Page = ({ here, title, art, open, side, children }: { here?: string
   <div className="page"><Nav here={here} /><main className="more">
     <div className="opening"><div className="grid"><div className="left"><h1>{title}</h1>{open}</div>
       <div className="right">{side ?? <img className="art" src={`/look/wave-${art}.webp`} alt="" width={900} height={900} decoding="async" />}</div></div></div>
-    {children}</main></div>
+    {children}</main><footer className="foot"><a href="/privacy">Privacy</a></footer></div>
 );

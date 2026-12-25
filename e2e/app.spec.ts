@@ -53,7 +53,7 @@ test("first screen: two buttons, the warning, no sideways scroll, no axe problem
   await page.getByRole("heading", { name: "Middle miss: 126 km." }).scrollIntoViewIfNeeded();
   await expect(page.locator(".warning")).toBeInViewport({ ratio: 1 });
   await page.evaluate(() => scrollTo(0, 0));
-  await page.screenshot({ path: `docs/screenshots/screens/${test.info().project.name}-whole.jpg`, type: "jpeg", quality: 72, fullPage: true });
+  await page.screenshot({ path: `docs/screenshots/screens/${test.info().project.name}-whole.jpg`, type: "jpeg", quality: 72, fullPage: true, scale: "css" }); // at phone sharpness the page is taller than the 16,384 pixels a graphics chip can draw
 });
 
 test("hide one: tap land, tap sea, break a clock, fix it", async ({ page }) => {

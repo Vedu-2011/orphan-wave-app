@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { readFileSync } from "node:fs";
 import { Page } from "@/components/frame";
 import { Own } from "@/components/Own";
@@ -6,8 +5,9 @@ import { km, OPENER, SECOND } from "@/components/words";
 import { APART, ORPHANS } from "@/data/orphans";
 import { waveOf } from "@/data/read";
 import { LIMITS, NOT_A_WARNING } from "@/own/report";
+import { about } from "../about";
 
-export const metadata: Metadata = { title: "Use your own gauge times | Orphan Wave" };
+export const metadata = about("/own", "Use your own gauge times", "Paste the times an old wave reached each gauge. Get a best spot, or “Can’t tell”, and a report to keep. For past waves only.");
 const miss = (id: number) => km(waveOf(id).result.missKm);
 const file = (n: string) => readFileSync(`examples/${n}.csv`, "utf8");
 

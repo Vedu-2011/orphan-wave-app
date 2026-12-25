@@ -82,7 +82,8 @@ describe("the answer", () => {
     expect(r.text).toMatch(/^Can’t tell.*\nI need at least 4 gauges and you gave 2/);
     expect(svg(r.depth, r.rows, r.found, r.title)).not.toContain('translate(');
     expect(geojson(r.rows, r.found)).toContain("not an answer");
-    const page = report(r, r.depth, "", "1946-04-01", new Date(NOW));
+    const page = report(r, r.depth, "old\rMac\r\nlines", "1946-04-01", new Date(NOW));
+    expect(page).toContain("old\nMac\nlines");
     expect(page).toContain("<h1>Can’t tell where the wave started</h1>"); expect(page).toContain("which is not an answer"); expect(page).not.toContain("translate(");
     expect(geojson([{ gauge: "Hilo", lat: 19.7, lon: 204.9, hours: 1 }], r.found)).toContain("[-155.1,19.7]");
   }, 60_000);

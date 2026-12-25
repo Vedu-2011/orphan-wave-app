@@ -1,14 +1,14 @@
 import { readFileSync } from "node:fs";
-import type { Metadata } from "next";
 import { FarFromGauges } from "@/components/charts";
 import { Page } from "@/components/frame";
 import { eventName, km } from "@/components/words";
 import { WHY } from "@/data/misses";
 import { fresh } from "@/data/read";
+import { about } from "../about";
 import broken from "../../../open-data/story/broken-clock.json";
 import score from "../../../public/data/score.json";
 
-export const metadata: Metadata = { title: "Where it fails | Orphan Wave" };
+export const metadata = about("/misses", "Where it fails", "The test waves where my pin landed more than 1,000 km from the recorded source, and why.");
 const worst = fresh.filter((e) => e.result.missKm > 1000).sort((a, b) => b.result.missKm - a.result.missKm);
 const rows = readFileSync("open-data/data/arrivals.csv", "utf8").trim().split("\n").length - 1;
 const near = fresh.filter((e) => e.result.nearestGaugeKm <= 300);

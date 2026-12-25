@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { LONGEST, TOO_LONG } from "../../cli/lib";
 import { clock, type Solved } from "../../cli/solve";
 import type { OwnAsk, OwnTell } from "../own/worker";
 import { late, report } from "../own/report";
@@ -53,7 +54,7 @@ export function Own({ examples, linked }: { examples: Example[]; /** Waves anoth
         <div className="row">
           {examples.map((x) => <button key={x.name} type="button" disabled={busy} onClick={() => { unlink(); setCsv(x.csv); setDay(x.day); find(x.csv, x.day); }}>Try {x.name}</button>)}
           <button type="button" disabled={busy} onClick={() => picker.current?.click()}>Open a CSV file</button>
-          <input ref={picker} type="file" accept=".csv,text/csv,text/plain" hidden onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ""; if (f) f.text().then((t) => change({ csv: t }), () => { change({}); setOops("I can’t read that file."); }); }} />
+          <input ref={picker} type="file" accept=".csv,text/csv,text/plain" hidden onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ""; if (f && f.size > LONGEST) { change({}); setOops(TOO_LONG); } else if (f) f.text().then((t) => change({ csv: t }), () => { change({}); setOops("I can’t read that file."); }); }} />
         </div>
         <div className="desk grid top-up"><div className="left">
         <label htmlFor="times">Gauge times, one gauge on each line</label>
