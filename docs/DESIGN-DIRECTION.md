@@ -25,13 +25,13 @@ What the strongest sites do that the old page did not:
 Colours: cream page #f8ebdc, dark brown ink #2a1b16, clay #9c4a27 for second lines and links, vermilion #de360a for the wave and what I worked out from it. The deep blue sea is the object, not a page colour.
 Type: Schibsted Grotesk only. 800 weight, -0.045em, for headlines. At most three sizes on a screen.
 
-First screen on a laptop: words in their own column at the left, the whole globe in the space that is left. Words, buttons and labels never touch the globe, in any state (`e2e/room.spec.ts` measures it).
-First screen on a phone: headline, globe, one red button, with "Pick a spot for me" as a plain link under it.
+First screen on a laptop: words in their own column at the left, the whole globe in the space that is left. Words, buttons and labels never touch the globe, in any state (`e2e/room.spec.ts` measures it). One exception: the short red message about a tap.
+First screen on a phone: headline, globe, one red button ("Try it yourself"), with "Watch a real one" beside it.
 The warning is a thin peach strip at the very top of every page. It stays there while scrolling and nothing slides under it (`--bar` in globals.css).
 Below: six real waves as pictures, one accuracy chart, limits, the method in three still pictures, own gauge times.
 
 Motion: the wave after a tap is the one big motion (Dec 24). It goes out for 1.9 s and back for 1.6 s, then the pin and the answer appear together. The globe turns only when a visitor drags it. If a place is out of sight, the view changes at once, with no turning. The wave moves by sea crossed, not by the clock, so its front is easy to see from half a second after the tap: a pale swell with a warm edge.
-The magnifier opens over the pin and the recorded source when they are too close to tell apart. When the app says Can't tell, it opens over the area that fits instead, so the area is easy to see on a phone. That area is light in the water: gold where the clocks agree best, fading to pale lit blue at the edge.
+The magnifier opens over the pin and the recorded source when they are too close to tell apart. When the app says Can't tell, it opens over the area that fits instead, so the area is easy to see on a phone. That area is light in the water: palest where the clocks agree best, fading to lit blue at the edge.
 With reduced motion only the result shows. No scroll scenes, no looping motion, no grain. The full keep and cut list is in docs/MOTION-LIST.md.
 
 

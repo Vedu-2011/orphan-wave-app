@@ -10,7 +10,7 @@
   /* Five sizes. Nothing on the site is set in any other. */
   --t1: clamp(44px, 12.6vw, 60px); --t2: clamp(40px, 11.4vw, 54px); --t3: 26px; --t4: 17px; --t5: 15px;
   /* One gap between sections, one inside them, one between lines that belong together. */
-  --sec: 56px; --in: 32px; --near: 16px;
+  --sec: 38px; --in: 32px; --near: 16px;
   /* Twelve columns between two edges, the same on every page. */
   --edge: 20px; --gap: 16px;
   --soft: 0 1px 2px rgba(94,44,20,.10), 0 10px 30px -12px rgba(94,44,20,.28);
@@ -63,14 +63,20 @@ p + a.main { margin-top: var(--in); }
 @media (min-width: 900px) { .grid > .left { grid-column: 1 / 7; } .grid > .right { grid-column: 7 / 13; } }
 
 /* 1. The table with the globe on it */
-main > .stage { position: relative; min-height: var(--screen); display: grid; grid-template: auto auto minmax(200px, 1fr) auto / minmax(0, 1fr); padding: 12px var(--edge) 16px; overflow: clip; isolation: isolate; --clay: #8d3f1f;
+main > .stage { position: relative; min-height: var(--screen); display: grid; grid-template: auto auto minmax(200px, 1fr) auto auto / minmax(0, 1fr); padding: 12px var(--edge) 16px; overflow: clip; isolation: isolate; --clay: #8d3f1f;
   background: radial-gradient(90% 60% at 30% 22%, #fffaf0, rgba(255,250,240,0) 72%), linear-gradient(180deg, #f8dfc6 0, #f6dcc1 62%, #eebd93 74%, #f4cfab 100%); }
-.stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y pinch-zoom; cursor: grab; opacity: 0; }
+.stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y pinch-zoom; cursor: grab; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; opacity: 0; }
 .stage[data-live="true"] canvas { opacity: 1; }
 .stage[data-live="true"] .slot img { visibility: hidden; }
 .stage:not([data-live="true"]) > .lens { opacity: 0 !important; }
-.top, .say, .slot, .act { position: relative; pointer-events: none; }
-.act button, .act a, .top a, .say a { pointer-events: auto; }
+/* For the keyboard: a line round the ball, and a small cross where Enter drops the wave. */
+.stage canvas:focus-visible { outline: none; }
+.aim { position: absolute; left: var(--bx); top: var(--by); width: calc(var(--br) * 2 + 14px); height: calc(var(--br) * 2 + 14px); transform: translate(-50%, -50%); border-radius: 50%; border: 3px solid var(--ink); pointer-events: none; visibility: hidden; }
+.aim::before { content: ""; position: absolute; left: 50%; top: 50%; width: 26px; height: 26px; transform: translate(-50%, -50%); background: linear-gradient(#fff, #fff) 50% / 3px 100% no-repeat, linear-gradient(#fff, #fff) 50% / 100% 3px no-repeat; filter: drop-shadow(0 0 2px #08182e); }
+.stage canvas:focus-visible ~ .aim { visibility: visible; }
+/* .steps on this page has a .time of its own, so the slider's is always .stage > .time */
+.top, .say, .slot, .act, .stage > .time { position: relative; pointer-events: none; }
+.act button, .act a, .top a, .say a, .stage > .time { pointer-events: auto; }
 .top { display: flex; align-items: center; justify-content: space-between; gap: 6px; z-index: 2; }
 .name { font-weight: 800; font-size: var(--t4); letter-spacing: -.045em; color: var(--ink); text-decoration: none; white-space: nowrap; padding: 10px 0; }
 .top nav { display: flex; background: var(--lit); border-radius: 10px; padding: 3px; box-shadow: var(--soft); }
@@ -94,6 +100,32 @@ main > .stage { position: relative; min-height: var(--screen); display: grid; gr
 .note { align-self: center; font-weight: 700; background: var(--ink); color: var(--lit); border-radius: 8px; padding: 8px 14px; }
 .lens { position: absolute; left: 0; top: 0; visibility: hidden; border-radius: 50%; pointer-events: none; box-shadow: 0 3px 8px rgba(6,14,32,.34), 0 16px 34px rgba(6,14,32,.42); }
 .lens::after { content: ""; position: absolute; inset: -1px; border: 1.5px solid var(--lit); border-radius: 50%; }
+/* Time in your hand: the wave's own colour as far as it has gone, and a small mark where each gauge heard it. */
+.stage > .time { z-index: 2; display: flex; align-items: center; gap: 14px; height: 44px; }
+.stage > .time output { flex: 0 0 6.9em; font-weight: 700; font-size: var(--t5); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sound { flex: none; margin-left: auto; display: flex; align-items: center; justify-content: center; gap: 8px; min-width: 44px; min-height: 44px; padding: 0 10px; font-size: var(--t5); }
+.track { position: relative; flex: 1; height: 44px; }
+.track input { appearance: none; -webkit-appearance: none; position: absolute; inset: 0; width: 100%; height: 44px; margin: 0; background: none; cursor: grab; touch-action: pan-y; --p: 0%; border-radius: 10px; }
+.track input:active { cursor: grabbing; }
+.track input::-webkit-slider-runnable-track { height: 8px; border-radius: 4px; background: linear-gradient(90deg, var(--mark) var(--p), rgba(42,27,22,.24) var(--p)); }
+.track input::-moz-range-track { height: 8px; border-radius: 4px; background: linear-gradient(90deg, var(--mark) var(--p), rgba(42,27,22,.24) var(--p)); }
+.track input::-webkit-slider-thumb { -webkit-appearance: none; width: 28px; height: 28px; margin-top: -10px; border-radius: 50%; background: radial-gradient(circle at 34% 28%, #ff9268, var(--mark) 62%); box-shadow: 0 0 0 4px var(--lit), 0 6px 12px rgba(94,44,20,.45); transition: transform .12s; }
+.track input::-moz-range-thumb { width: 28px; height: 28px; border: 0; border-radius: 50%; background: radial-gradient(circle at 34% 28%, #ff9268, var(--mark) 62%); box-shadow: 0 0 0 4px var(--lit), 0 6px 12px rgba(94,44,20,.45); }
+.track input:active::-webkit-slider-thumb { transform: scale(1.14); }
+.track i { position: absolute; left: calc(14px + (100% - 28px) * var(--x)); top: 30px; width: 4px; height: 8px; margin-left: -2px; border-radius: 2px; background: var(--ink); pointer-events: none; }
+/* One gauge's clock: it starts in the middle, and the colour grows from there to where it was pulled. */
+.track.two input { --a: 50%; --p: 50%; --bar2: linear-gradient(90deg, rgba(42,27,22,.24) var(--a), var(--ink) var(--a) var(--p), rgba(42,27,22,.24) var(--p)); }
+.track.two input::-webkit-slider-runnable-track { background: var(--bar2); }
+.track.two input::-moz-range-track { background: var(--bar2); }
+.track.two input::-webkit-slider-thumb { background: radial-gradient(circle at 34% 28%, #7a5546, var(--ink) 62%); }
+.track.two input::-moz-range-thumb { background: radial-gradient(circle at 34% 28%, #7a5546, var(--ink) 62%); }
+.say b.wrap { white-space: normal; }
+@media (max-width: 899px) { .act .key .spare { display: none; } }
+/* Beat the app: two distances side by side, and a white pin for the visitor. */
+.duel .both { display: flex; flex-wrap: wrap; gap: 4px 24px; font-size: var(--t4); font-weight: 650; } .duel .both b { display: block; font-size: min(var(--t2), 9.6vw); line-height: 1; letter-spacing: -.05em; font-weight: 800; } .duel .both .app b { color: var(--mark); }
+.guess .clock { font-variant-numeric: normal; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: var(--t4); letter-spacing: -.01em; color: var(--ink); }
+.key .k-guess::before { background: #fff; box-shadow: 0 0 0 1.5px #a98672, 0 2px 4px rgba(94,44,20,.4); }
+.versus .main { margin-top: var(--near); } @media (max-width: 899px) { section.versus { padding-bottom: 0; } }
 /* What lies over the globe: a ring that says tap here, and anything I have to tell you, in red at its top right. */
 .slot.over { z-index: 2; } .slot.over::before { content: none; }
 .stage .note { position: absolute; right: 0; top: 0; max-width: 250px; background: #b92a04; color: #fff; font-size: var(--t5); line-height: 1.3; box-shadow: 0 12px 26px -8px rgba(70,16,0,.6); }
@@ -105,24 +137,27 @@ main > .stage { position: relative; min-height: var(--screen); display: grid; gr
 @media (prefers-reduced-motion: no-preference) { .stage::after { animation: lamp .6s ease-out; } .stage .say { animation: rise .5s cubic-bezier(.2,.8,.3,1); } }
 @keyframes lamp { from { opacity: 1; } to { opacity: 0; } }
 @keyframes rise { from { transform: translateY(22px); } to { transform: none; } }
-@media (max-width: 899px) { .slot::before, .slot img { --ball: min(100cqw, 98cqh); } .stage .top { grid-row: 1; } .say { grid-row: 2; } .slot { grid-row: 3; } .act { grid-row: 4; } .stage > * { grid-column: 1; } .stage > :is(canvas, .lens) { grid-column: auto; }
+@media (max-width: 899px) { .slot::before, .slot img { --ball: min(100cqw, 98cqh); } .stage .top { grid-row: 1; } .say { grid-row: 2; } .slot { grid-row: 3; } .stage > .time { grid-row: 4; margin-top: 4px; } .act { grid-row: 5; } .stage > * { grid-column: 1; } .stage > :is(canvas, .lens, .aim) { grid-column: auto; }
+  /* The words change once your pin is in. The globe must not move under your finger then. */ .guess h1 + p { min-height: 4lh; }
+  /* The time slider takes its room from the empty lines under the answer, not from the globe. */ .stage:is([data-phase="done"], [data-phase="guess"]) .say { min-height: calc(var(--say, 252px) - 44px); }
   /* An answer has two buttons: side by side they leave the globe more room. */
-  .stage:is([data-phase="done"], [data-phase="ready"]) .act { display: grid; grid-template-columns: 1fr 1fr; align-content: end; min-height: 0; } .stage:is([data-phase="done"], [data-phase="ready"]) .act > p { grid-column: 1 / -1; } .stage:is([data-phase="done"], [data-phase="ready"]) .act button { padding-inline: 6px; font-size: min(var(--t4), 4.4vw); white-space: nowrap; } }
+  .stage:is([data-phase="working"], [data-phase="out"], [data-phase="back"]) .act { min-height: 74px; } .stage:is([data-phase="done"], [data-phase="guess"], [data-phase="ready"]) .act { display: grid; grid-template-columns: 1fr 1fr; align-content: end; min-height: 0; } .stage:is([data-phase="done"], [data-phase="guess"], [data-phase="ready"]) .act > p { grid-column: 1 / -1; } .stage:is([data-phase="done"], [data-phase="guess"], [data-phase="ready"]) .act button { padding-inline: 6px; font-size: min(var(--t4), 4.4vw); white-space: nowrap; } }
 @media (min-width: 900px) {
   /* Two columns with a fixed space between them. The globe takes the room under the menu, up to half the width, and the words get all the rest: nothing written can reach the ball. */
-  main > .stage { --wide: calc(100vw - 2 * var(--edge)); --top: 104px; --space: 64px; --ball: min(calc(var(--screen) - var(--top) - 48px), var(--wide) * .53); --col: calc(var(--wide) - var(--ball) - var(--space)); --big: min(var(--col) / 7, calc(20svh - 50px), 132px);
+  main > .stage { --wide: calc(100vw - 2 * var(--edge)); --top: 104px; --under: 66px; --space: 64px; --ball: min(calc(var(--screen) - var(--top) - var(--under)), var(--wide) * .53); --col: calc(var(--wide) - var(--ball) - var(--space)); --big: min((var(--col) - 18px) / 7, calc(20svh - 50px), 132px);
     grid-template: auto 1fr auto auto 1fr / minmax(0, var(--col)); padding: 20px var(--edge) 28px; }
   .top { width: var(--wide); } .name { font-size: var(--t3); }
   .top nav a { padding: 12px 18px; letter-spacing: -.01em; }
   .say { grid-row: 3; padding-top: 0; min-height: 0; } .act { grid-row: 4; }
   .say h1 { font-size: var(--big); } .say h1.answer { font-size: var(--t3); } .say h1.busy { font-size: min(var(--big), var(--t2)); }
-  .say .figure { font-size: min(var(--col) / 4.7, 15svh, 150px); }
+  .say .figure { font-size: min(var(--col) / 4.7, 15svh, 150px); } .duel .both b { font-size: min(var(--t2), (var(--col) - 24px) / 8.8); }
   .say p { max-width: 34em; margin-top: 24px; } .say p + p { margin-top: 14px; }
-  .slot, .slot::before, .slot img { --mid: calc(var(--top) + (var(--screen) - var(--top) - 48px) / 2); }
+  .slot, .slot::before, .slot img { --mid: calc(var(--top) + (var(--screen) - var(--top) - var(--under)) / 2); }
   .slot { container-type: normal; position: absolute; inset: 0; margin: 0; }
   .slot img { left: calc(100% - var(--edge) - var(--ball) * .5); top: var(--mid); width: calc(var(--ball) * 1.1); }
   .stage .note { right: var(--edge); top: calc(var(--top) - 6px); } .ring { left: calc(100% - var(--edge) - var(--ball) * .5); top: var(--mid); }
   .slot::before { left: calc(100% - var(--edge) - var(--ball) * .46); top: calc(var(--mid) + var(--ball) * .487); width: var(--ball); height: calc(var(--ball) * .1); }
+  .stage > .time { position: absolute; right: calc(var(--edge) + var(--ball) * .06); width: calc(var(--ball) * .88); top: calc(var(--mid) + var(--ball) * .5 + 18px); --mid: calc(var(--top) + (var(--screen) - var(--top) - var(--under)) / 2); }
   .act { flex-direction: row; flex-wrap: wrap; justify-content: flex-start; align-items: center; align-content: flex-start; gap: 12px; padding-top: 24px; min-height: 0; }
   .act button, .act button.main { padding-inline: min(28px, calc(var(--col) * .045)); font-size: min(var(--t4), calc(var(--col) * .052)); white-space: nowrap; }
   .act .or { flex-basis: 100%; line-height: 1.5; text-align: left; }
@@ -132,8 +167,8 @@ main > .stage { position: relative; min-height: var(--screen); display: grid; gr
 }
 @media (min-width: 900px) and (max-height: 700px) { .say p { margin-top: 14px; } .act { padding-top: 16px; } }
 /* The narrowest and shortest phones give up some globe before they hide a button. */
-@media (max-width: 899px) and (max-height: 700px) { main > .stage { grid-template-rows: auto auto minmax(150px, 1fr) auto; padding-top: 4px; padding-bottom: 10px; } .say { padding-top: 10px; min-height: 216px; } .slot { margin-top: 18px; } .say p { margin-top: 8px; line-height: 1.38; } .act button:not(.word) { min-height: 48px; padding: 10px 12px; } .act { min-height: 100px; } }
-@media (max-width: 899px) and (max-height: 600px) { :root { --t1: 36px; --t4: 15px; --t5: 14px; } main > .stage { grid-template-rows: auto auto minmax(110px, 1fr) auto; padding: 4px var(--edge) 8px; } .act { min-height: 96px; gap: 6px; padding-top: 4px; } .say { min-height: 176px; } .act button:not(.word) { min-height: 44px; } }
+@media (max-width: 899px) and (max-height: 700px) { main > .stage { grid-template-rows: auto auto minmax(150px, 1fr) auto auto; padding-top: 4px; padding-bottom: 10px; } .say { padding-top: 10px; --say: 216px; min-height: 216px; } .slot { margin-top: 18px; } .stage:is([data-phase="done"], [data-phase="guess"]) { & .slot { margin-top: 8px; } & > .time { margin-top: 3px; } & .act { padding-top: 4px; } } .say p { margin-top: 8px; line-height: 1.38; } .act button:not(.word) { min-height: 48px; padding: 10px 12px; } .act { min-height: 100px; } }
+@media (max-width: 899px) and (max-height: 600px) { :root { --t1: 36px; --t4: 15px; --t5: 14px; } main > .stage { grid-template-rows: auto auto minmax(104px, 1fr) auto auto; padding: 4px var(--edge) 8px; } .act { min-height: 96px; gap: 6px; padding-top: 4px; } .say { --say: 176px; min-height: 176px; } .act button:not(.word) { min-height: 44px; } }
 @media (max-width: 899px) { .top nav { background: none; box-shadow: none; padding: 0; margin-right: -5px; } }
 @media (max-width: 370px) { .top { gap: 4px; } .top nav a { font-size: 14px; padding: 12px 4px; letter-spacing: -.04em; } }
 @media (max-width: 335px) { .top nav a { font-size: 13px; padding: 12px 3px; } }

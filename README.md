@@ -45,7 +45,7 @@ npm run open-data:check  # the open data is unchanged
 ```
 
 ## Pages
-- `/` opens with "Hide a tsunami. I'll find where it began." Press **Try it yourself** and tap the sea, or let it pick a spot. A tap on land or past the edge of the map uses the nearest sea and says so. The wave runs out to the gauges, then back to a pin, and the page says how far off the pin is. Sometimes it says "Can't tell". Then you can break one gauge's clock and watch the answer change. **Try a real one: Bismarck Sea, 2002** runs a real test wave it got 90 km off. Any other real wave: `/?wave=<id>`. Further down is how it works, then six real waves, two of which it got badly wrong (tap one, then **Run this wave**), and the score.
+- `/` opens with "Hide a tsunami. I'll find where it began." Press **Try it yourself** and tap the sea, or let it pick a spot. A tap on land or past the edge of the map uses the nearest sea and says so. The wave runs out to the gauges, then back to a pin, and the page says how far off the pin is. Sometimes it says "Can't tell". Then you can break one gauge's clock and watch the answer change. **Watch a real one** runs the Bismarck Sea tsunami of 2002, a real test wave it got 90 km off. Any other real wave: `/?wave=<id>`. Further down is how it works, then six real waves, two of which it got badly wrong (tap one, then **Run this wave**), and the score.
 - `/own` takes your own gauge times, gives a best spot or "Can't tell", and saves a report. Nothing you paste leaves your browser.
 - `/waves` lists every wave with its miss, and compares the app with two simple guesses.
 - `/misses` shows every test wave that came out more than 1,000 km off and why, what one broken clock does, and the table to download.

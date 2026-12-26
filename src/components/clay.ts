@@ -2,6 +2,7 @@ import { spotOf, squareAt } from "../engine/grid";
 import { COLS, ROWS, type Spot } from "../engine/types";
 import { glowMap } from "./glow";
 import { packed } from "./soften";
+import { PRESS_PX, type Press } from "./touch";
 
 /**
  * The clay globe. One lit ball in WebGL: the sea floor is carved in, and a wave is light and shade on the water.
@@ -18,7 +19,7 @@ export type Clay = {
   /** Fronts: which stored travel-time map, and how many hours the wave has run in it. */
   waves: { layer: number; hours: number }[];
   /** 1 = one wave going out, 0 = many coming back, where only the places they agree on light up. */ out: number;
-  lift: number; beads: Bead[]; pin: Spot | null; /** height of the pin over the ground, 0 = landed */ fall: number; source: Spot | null; patch: number;
+  lift: number; beads: Bead[]; pin: Spot | null; /** the pin a visitor put in, in the game */ guess?: Spot | null; /** height of the pin over the ground, 0 = landed */ fall: number; source: Spot | null; patch: number;
   /** Hours between rings, for the still pictures. 0 = off */ rings: number;
   /** 0..1, how far the magnifier over the pin has opened */ lens: number;
 };
@@ -65,7 +66,7 @@ vec3 lin(vec3 c){ return pow(c, vec3(2.2)); }
 `;
 const BALL_F = COMMON + LIGHT + `
 in vec3 vP; out vec4 oC;
-uniform vec3 uLens; uniform vec4 uSpot[16]; uniform float uGlow[16]; uniform int uSpots; uniform sampler2D uPatch; uniform float uPatchOn;
+uniform vec3 uLens, uPress, uPush; uniform vec4 uSpot[16]; uniform float uGlow[16]; uniform int uSpots; uniform sampler2D uPatch; uniform float uPatchOn;
 float hash(vec3 p){ p = fract(p * .3183099 + .1) * 17.; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
 float cloud(vec3 p){ vec3 i = floor(p), f = p - i; f = f * f * (3. - 2. * f);
   return mix(mix(mix(hash(i), hash(i + vec3(1,0,0)), f.x), mix(hash(i + vec3(0,1,0)), hash(i + vec3(1,1,0)), f.x), f.y), mix(mix(hash(i + vec3(0,0,1)), hash(i + vec3(1,0,1)), f.x), mix(hash(i + vec3(0,1,1)), hash(i + vec3(1,1,1)), f.x), f.y), f.z); }
@@ -82,7 +83,7 @@ float fineRelief(vec2 q, float part){
 float fineSlope(vec2 q, float part){ float s = fineRelief(q, part) * 2. - 1.; return s * abs(s) * 40.; }
 /** Kilometres to the coast: under 0 at sea, over 0 on land. The coast is drawn from this as a line, so it is never a row of squares. */
 float shore(vec2 q){
-  vec2 b; float in_ = inTiles(q, b), far = 0., near = 0.;
+  vec2 b; float in_ = inTiles(q, b) * (1. - smoothstep(4., 7., 6371. / uR)), far = 0., near = 0.; // the sharp map only knows the last 12 km: from further back, open sea would all count as coast
   if (in_ < 1.) far = (textureGrad(uCoast, vec2(q.x * FAR.x + .5, .5 - q.y / PI), qx * FAR, qy * FAR).r * 255. - 128.) * (40. / 127.);
   if (in_ > 0.) { vec2 k = vec2(1., -1.) / uBox.zw; near = (textureGrad(uNear, vec3(b, 3.), qx * k, qy * k).r * 255. - 128.) * (12. / 127.); }
   return mix(far, near, in_);
@@ -183,10 +184,15 @@ void main(){
       foam = (1. - dark) * max(mix(.34, .56, cloud(p * 5.)), smoothstep(1.05, 2.2, cross_)); wash = min(trail, .6) + by * .30;
     }
   }
-  vec2 ws = vec2(dot(W.xyz, E), dot(W.xyz, N)), under = q + ws / vec2(cl, 1.) * (wet * 7. * uDots / uR) - lean / vec2(cl, 1.) * sea01 * .011; // the floor swims a little, seen through the small waves, and bends where the big one passes
+  vec2 push = vec2(0.); float hollow = 0., splash = 0.;
+  if (uPush.z > 0. && wet > 0.) { // a finger on the water: how deep, how far the splash is, how wide
+    vec3 far = v - uPress; float l = length(far), s = l / uPush.z, k = uPush.y, left = (1. - k) * (1. - k), w = .13 + .13 * k, R = .45 + 2.1 * (1. - left);
+    if (s < 6.) { float e = (s - R) / w, e2 = (s - R * .55) / w, a = exp(-e * e) * left, b = exp(-e2 * e2) * left * .55, sink = exp(-s * s), lip = (s - 1.32) / .20;
+      hollow = uPush.x * sink; splash = a + b + uPush.x * .34 * exp(-lip * lip); vec3 dir = uTurn * (far / max(l, 1e-5)); push = vec2(dot(dir, E), dot(dir, N)) * wet * (.95 * uPush.x * 2. * s * sink - 1.3 * (e * a + e2 * b)); } }
+  vec2 ws = vec2(dot(W.xyz, E), dot(W.xyz, N)), under = q + ws / vec2(cl, 1.) * (wet * 7. * uDots / uR) - push / vec2(cl, 1.) * uPush.z * .30 - lean / vec2(cl, 1.) * sea01 * .011; // the floor swims a little, seen through the small waves, and bends where the big one passes
   float g = fineRelief(under, 2.) * 2. - 1., dry = max(g - .1, 0.) * (1. - wet);
   vec2 sl = vec2(fineSlope(under, 0.), fineSlope(under, 1.)), t = sl * uCarve * mix(close ? 1.25 - .5 * inland : 1.9, .34, wet);
-  t += clamp(lean, -.9, .9) * sea01;
+  t += clamp(lean, -.9, .9) * sea01 + clamp(push, -1., 1.);
   vec3 n = normalize(transpose(uTurn) * normalize(p - E * t.x - N * t.y));
   float ao = mix(clamp(1. + (dry - max(broad - .1, 0.)) * 2.2, .72, 1.12), clamp(1. + (g - broad) * .35, .88, 1.1), wet), shade = 1.;
   if (wet < 1.) { // mountains throw a soft shadow on the land
@@ -204,6 +210,7 @@ void main(){
   base *= 1. - dip * sea01;
   base = mix(base, FOAM, clamp(foam, 0., 1.) * .92 * sea01);
   base = mix(base, mix(HOT, lin(vec3(1.,.90,.72)), core * .85), smoothstep(.30, .85, crest) * sea01); // pale where the water is highest, warm on the leading side
+  base = mix(base * (1. - .62 * hollow * wet), FOAM, clamp(splash, 0., 1.) * .70 * wet);
   for (int i = 0; i < uSpots; i++) { // a soft shadow under the pin and the gauges, and a soft light as the wave reaches a gauge
     vec3 c = uSpot[i].xyz; float s = uSpot[i].w; vec3 far = v - c, dd = far - vec3(-KEY.x, -KEY.y, 0.) * s * -.45;
     ao *= 1. - .45 * exp(-dot(dd, dd) / (s * s) * 1.3); base = mix(base, FOAM, uGlow[i] * exp(-dot(far, far) / (s * s) * .16) * .75 * wet); }
@@ -220,9 +227,9 @@ void main(){
     base *= 1. + wet * clamp(face_ * 2.6, -.5, 1.1) * mix(.45, 1., day) * (close ? 1. : .68) * (1. - .50 * in01);
     base += wet * W.w * pow(1. - smoothstep(0., .34, d), 2.) * lin(vec3(.36, .62, .60)) * .5 * day; // light on a shallow floor
   }
-  vec3 c = lit(base, n, ao, shade, wet * mix(.05, .55, min(1., length(lean) * 2.) * sea01));
+  vec3 c = lit(base, n, ao, shade, wet * mix(.05, .55, min(1., length(lean) * 2. * sea01 + length(push) * .5)));
   if (live_) {
-    vec3 H = normalize(KEY + vec3(0., 0., 1.)), roll = transpose(uTurn) * (E * lean.x + N * lean.y) * .5 * sea01, wn = normalize(dome - tilt * .5 - roll);
+    vec3 H = normalize(KEY + vec3(0., 0., 1.)), roll = transpose(uTurn) * ((E * lean.x + N * lean.y) * sea01 + (E * push.x + N * push.y) * .25) * .5, wn = normalize(dome - tilt * .5 - roll);
     float flat_ = max(dot(normalize(dome - roll), H), 0.), sky = .02 + .98 * pow(1. - clamp(wn.z, 0., 1.), 5.);
     vec3 sun = vec3(.72, .90, 1.) * pow(max(dot(wn, H), 0.), 26.) * .15;
     if (flat_ > .86 && uDetail > .7) { // the sun breaks into small sparks on much finer waves, thickest where a calm sea would mirror it
@@ -349,7 +356,7 @@ export class ClayGlobe {
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); this.keen(gl.TEXTURE_2D);
   }
   private waves: WebGLTexture | null = null;
-  /** Seconds the water has moved, and how much of it is drawn: 1 all, .5 fewer sheets, 0 none. */ time = 0; detail = 1;
+  /** Seconds the water has moved, and how much of it is drawn: 1 all, .5 fewer sheets, 0 none. */ time = 0; detail = 1; /** A finger on the water. */ press: Press | null = null; /** How bright each gauge still flashes from being reached, 0 to 1. */ hits: number[] = [];
   /** Kilometres to the coast. Set before setRelief() too. */
   setCoast(img: TexImageSource) {
     const gl = this.gl; this.coast ??= gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, this.coast); gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE);
@@ -389,9 +396,10 @@ export class ClayGlobe {
     const far = all.map((v) => between(mid, v)).sort((a, b) => a - b);
     return { at: { lat: Math.atan2(mid[2], Math.hypot(mid[0], mid[1])) / RAD, lon: Math.atan2(mid[1], mid[0]) / RAD }, mid, reach: Math.max(.012, far[Math.floor(far.length * .95)]!) };
   }
-  setPatch(patch: Int32Array | null, strength?: Float32Array | null) {
+  /** With the picture ready made (map), nothing is worked out here. */
+  setPatch(patch: Int32Array | null, strength?: Float32Array | null, map: Uint8Array = glowMap(patch, strength)) {
     this.area = this.areaOf(patch); const gl = this.gl; gl.bindTexture(gl.TEXTURE_2D, this.patchTex); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
-    gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, COLS, ROWS, gl.RG, gl.UNSIGNED_BYTE, glowMap(patch, strength));
+    gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, COLS, ROWS, gl.RG, gl.UNSIGNED_BYTE, map);
   }
   resize(width: number, height: number, cx: number, cy: number, radius: number, sharp = 2) {
     this.dpr = sharp; // drawn at this many dots per point, even on a plain screen, so the edge stays smooth
@@ -434,9 +442,23 @@ export class ClayGlobe {
     return this.opening(s, [a[0], a[1]], { ...at, full, lean, ...(whole ? { cx: at.x - m![0] * R, cy: at.y + m![1] * R } : { cx: at.x - x * R, cy: at.y + full * .3 + y * R }), radius: R });
   }
   /** It opens out of the pin: a small circle there grows and slides to its place. What is seen in it stays the same size. */
-  private opening<L extends { x: number; y: number; full: number; cx: number; cy: number }>(s: Clay, from: readonly [number, number], l: L): L & { r: number } {
-    const end = this.inside(l), k = 1 - s.lens, r = Math.max(1, l.full * s.lens), mx = (this.cx + from[0] * this.radius - end.x) * k, my = (this.cy - from[1] * this.radius - end.y) * k;
+  private opening<L extends { x: number; y: number; full: number; cx: number; cy: number; radius: number }>(s: Clay, from: readonly [number, number], l: L): L & { r: number } {
+    const end = this.aside(s, this.inside(l)), k = 1 - s.lens, r = Math.max(1, end.full * s.lens), mx = (this.cx + from[0] * this.radius - end.x) * k, my = (this.cy - from[1] * this.radius - end.y) * k;
     return { ...end, r, x: end.x + mx, y: end.y + my, cx: end.cx + mx, cy: end.cy + my };
+  }
+  /** In the game the magnifier never lies on the visitor's own pin: it steps away from it, and gets smaller only when the ball has no room left. */
+  private aside<L extends { x: number; y: number; full: number; cx: number; cy: number; radius: number }>(s: Clay, l: L): L {
+    if (!s.guess) return l;
+    const v = this.seen(s.guess); if (v[2] <= .06) return l;
+    const tall = Math.max(14, this.radius * .052), free = tall * 1.5, gx = this.cx + v[0] * this.radius, gy = this.cy - v[1] * this.radius - tall; // the middle of the standing pin
+    if (Math.hypot(l.cx + v[0] * l.radius - l.x, l.cy - v[1] * l.radius - tall - l.y) < l.full - free) return l; // all of it shows inside
+    let o = l; for (let i = 0; i < 6; i++) {
+      const dx = o.x - gx, dy = o.y - gy, d = Math.hypot(dx, dy), need = o.full + free; if (d >= need - .5) break;
+      const ux = d > 1 ? dx / d : 0, uy = d > 1 ? dy / d : 1, mx = ux * (need - d), my = uy * (need - d), at = this.inside({ ...o, x: o.x + mx, y: o.y + my, cx: o.cx + mx, cy: o.cy + my });
+      const f = Math.max(.6 * l.full / at.full, Math.min(1, (Math.hypot(at.x - gx, at.y - gy) - free) / at.full));
+      o = { ...at, full: at.full * f, radius: at.radius * f, cx: at.x + (at.cx - at.x) * f, cy: at.y + (at.cy - at.y) * f };
+    }
+    return o;
   }
   /** The magnifier never leaves the ball, so it can never cover a word. Near the edge it moves in, picture and all. */
   private inside<L extends { x: number; y: number; full: number; cx: number; cy: number }>(l: L): L {
@@ -452,9 +474,9 @@ export class ClayGlobe {
     const at = { x: this.cx + v[0] * this.radius, y: this.cy - v[1] * this.radius }, R = this.radius * zoom;
     return this.opening(s, [v[0], v[1]], { ...at, full, lean: 0, cx: at.x - v[0] * R, cy: at.y + v[1] * R, radius: R });
   }
-  /** Where a place shows, seen through the magnifier when it is open. */
+  /** Where a place shows, seen through the magnifier when it is open. Null when it does not show. */
   through(p: Spot): [number, number] | null { const l = this.lens; if (!l) return this.project(p); const s = this.seen(p); if (s[2] <= .06) return null;
-    const x = l.cx + l.radius * s[0], y = l.cy - l.radius * s[1]; return Math.hypot(x - l.x, y - l.y) <= l.full ? [x, y] : this.project(p); }
+    const x = l.cx + l.radius * s[0], y = l.cy - l.radius * s[1]; if (Math.hypot(x - l.x, y - l.y) <= l.r) return [x, y]; const q = this.project(p); return q && Math.hypot(q[0] - l.x, q[1] - l.y) <= l.r ? null : q; } // behind the glass nobody can see it, so nobody can take hold of it
   draw(all: Clay) {
     const gl = this.gl, s = this.waiting.size ? { ...all, waves: all.waves.filter((w) => !this.waiting.has(w.layer)) } : all;
     if (!this.ready || !this.radius || gl.isContextLost()) return;
@@ -471,11 +493,14 @@ export class ClayGlobe {
     const b = this.ball; base(b);
     gl.uniformMatrix3fv(this.u(b, "uTurn"), false, this.turn); gl.uniform1f(this.u(b, "uTexW"), this.reliefW); gl.uniform1f(this.u(b, "uCarve"), .055);
     gl.uniform1f(this.u(b, "uLift"), s.rings || s.waves.length ? s.lift : 0); gl.uniform1f(this.u(b, "uOut"), s.out); gl.uniform1f(this.u(b, "uRings"), s.rings);
+    const f = this.press, at = f && (f.deep > 0 || f.splash < 1) ? this.seen(f.at) : null; // the same size on the screen, in the magnifier too
+    if (f && at && at[2] > 0) { gl.uniform3f(this.u(b, "uPress"), ...at); gl.uniform3f(this.u(b, "uPush"), f.deep, f.splash, PRESS_PX / radius); } else gl.uniform3f(this.u(b, "uPush"), 0, 1, 0);
     gl.uniform1i(this.u(b, "uN"), Math.min(WAVES, s.waves.length));
     if (s.waves.length) gl.uniform2fv(this.u(b, "uWave[0]"), s.waves.slice(0, WAVES).flatMap((w) => [w.layer, w.hours]));
     const dark: number[] = [], glow: number[] = [];
-    for (const m of s.beads) { const v = this.seen(m); if (v[2] > 0) { dark.push(...v, bead * 1.5); glow.push(m.bad ? 0 : Math.sin(Math.PI * smooth(0, 1, m.lit)) + .22 * m.lit); } }
+    for (const [i, m] of s.beads.entries()) { const v = this.seen(m), hit = this.hits[i] ?? 0; if (v[2] > 0) { dark.push(...v, bead * (1.5 + .9 * hit)); glow.push(m.bad ? 0 : Math.max(Math.sin(Math.PI * smooth(0, 1, m.lit)) * (1 - hit), hit) + .22 * m.lit); } }
     if (s.pin) { const v = this.seen(s.pin); if (v[2] > -.1) { dark.push(...v, pin * (.5 + s.fall * 1.6)); glow.push((s.waves.length ? .5 : 0) * Math.max(0, 1 - s.fall * 3)); } }
+    if (s.guess) { const v = this.seen(s.guess); if (v[2] > -.1) { dark.push(...v, pin * .5); glow.push(0); } }
     if (s.source) { const v = this.seen(s.source); if (v[2] > 0) { dark.push(...v, bead * 2.2); glow.push(0); } }
     gl.uniform1i(this.u(b, "uSpots"), dark.length / 4); if (dark.length) { gl.uniform4fv(this.u(b, "uSpot[0]"), dark); gl.uniform1fv(this.u(b, "uGlow[0]"), glow); }
     gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, this.relief); gl.uniform1i(this.u(b, "uRelief"), 0);
@@ -497,14 +522,15 @@ export class ClayGlobe {
       gl.uniform3f(this.u(p, "uInk"), ...ink); gl.uniform1f(this.u(p, "uGloss"), gloss); gl.bindVertexArray(o.vao); gl.drawArrays(gl.TRIANGLES, 0, o.n);
     };
     const rim = this.lens, cut = (at: V3) => !!rim && Math.abs(Math.hypot(cx + at[0] * radius - rim.x, cy - at[1] * radius - rim.y) - rim.r) < bead * radius * 1.7; // no half gauges at the edge of the magnifier
-    for (const m of s.beads) { const at = this.seen(m), l = smooth(0, 1, m.lit); if (at[2] < 0 || cut(at)) continue; // an open ring that fills as the wave arrives
-      if (m.bad) { put("ring", at, 1, bead * 1.4, [.99, .95, .88], .1); put("bead", at, 1, bead * 1.15, [.17, .09, .07], .1); } else { if (l < 1) put("ring", at, 1, bead * 1.12, [.93, .93, .90], .1); if (l > 0) put("bead", at, 1, bead * l, [.99, .95, .88], .1); } }
+    for (const [i, m] of s.beads.entries()) { const at = this.seen(m), hit = this.hits[i] ?? 0, l = smooth(0, 1, m.lit); if (at[2] < 0 || cut(at)) continue; // an open ring that fills as the wave arrives
+      if (m.bad) { put("ring", at, 1, bead * 1.4, [.99, .95, .88], .1); put("bead", at, 1, bead * 1.15, [.17, .09, .07], .1); } else { if (l < 1) put("ring", at, 1, bead * 1.12, [.93, .93, .90], .1); if (l > 0) put("bead", at, 1, bead * l * (1 + .7 * hit), [.99, .95, .88], .1); } }
     if (s.source && s.pin && s.fall < .05 && (lens || !this.lens)) { // small beads from one to the other: that is the miss
       const a = unit(s.source.lat, s.source.lon), z = unit(s.pin.lat, s.pin.lon), arc = Math.acos(Math.min(1, a[0] * z[0] + a[1] * z[1] + a[2] * z[2])), gap = lens ? Math.max(5.2, Math.min(11, arc * radius / 6)) : 13, n = Math.min(60, Math.floor(arc * radius / gap)), dot = lens ? Math.min(bead * .54, gap * .30 / radius) : bead * .42; // a short trail gets smaller dots, so it is still a trail
       for (const edge of [true, false]) { /* each with a dark edge, like the ring */ if (!edge) gl.clear(gl.DEPTH_BUFFER_BIT); for (let i = 1; i < n; i++) { const t = i / n, p = Math.sin((1 - t) * arc) / Math.sin(arc), q = Math.sin(t * arc) / Math.sin(arc), v: V3 = [a[0] * p + z[0] * q, a[1] * p + z[1] * q, a[2] * p + z[2] * q];
         const at: V3 = [v[0] * this.east[0] + v[1] * this.east[1], v[0] * this.north[0] + v[1] * this.north[1] + v[2] * this.north[2], v[0] * this.out[0] + v[1] * this.out[1] + v[2] * this.out[2]];
         if (at[2] > .02 && t * arc > bead * 2.3 + dot + 1.6 / radius) put("bead", at, 1, dot + (edge ? (gap < 8 ? .8 : 1.3) / radius : 0), edge ? [.13, .08, .07] : [.99, .95, .88], edge ? .05 : .1); } } }
     if (s.source && this.seen(s.source)[2] > 0) { const v = this.seen(s.source); put("ring", v, 1, bead * 1.98, [.13, .08, .07], .05); gl.clear(gl.DEPTH_BUFFER_BIT); put("ring", v, 1, bead * 1.58, [.99, .95, .88], .1); } // light with a dark edge: easy to see on the sea and on the glow
+    if (s.guess && this.seen(s.guess)[2] > 0) { const v = this.seen(s.guess); put("pin", v, 1, pin, [1, .95, .86], .16, [v[0] * .3 - .25, 1 + v[1] * .4, .55]); }
     if (s.pin && this.seen(s.pin)[2] > 0) { const v = this.seen(s.pin); put("pin", v, 1 + s.fall * .5, pin, [1, .27, .07], .16, lens && this.lens?.lean ? [this.lens.lean * .9, 1, .6] : [v[0] * .3, 1 + v[1] * .4, .55]); }
     gl.bindVertexArray(null);
   }

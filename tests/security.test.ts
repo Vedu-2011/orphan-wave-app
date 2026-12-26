@@ -75,7 +75,7 @@ test("the privacy page never promises how rough the host's idea of a hidden spot
   // The tiles are 15 degrees wide, but a tile round a small sea, or two sets of tiles, can give the spot away far more closely.
   const page = readFileSync("src/app/privacy/page.tsx", "utf8");
   expect(page).toContain("sometimes almost the exact spot"); expect(page).not.toMatch(/within about|\d degrees|\d km|only roughly/);
-  for (const said of ["That you ran a list.", "the same for everybody and for the examples too", "then around the middle between it and what the app found", "npm, which goes online", "sea-floor pictures around it", "sometimes only after a few seconds", "whether your list worked and roughly how long it was"]) expect(page).toContain(said);
+  for (const said of ["That you ran a list.", "the same for everybody and for the examples too", "then around the middle between it and what the app found", "npm, which goes online", "sea-floor pictures around it", "sometimes only after a while", "whether your list worked and roughly how long it was"]) expect(page).toContain(said);
 });
 
 test("hidden codes in a gauge name never reach a terminal, and a suggested command runs only what it says", () => {

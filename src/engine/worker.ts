@@ -64,7 +64,7 @@ async function answer(m: Ask) {
   if (m.type === "prepare") return tell({ type: "ready", id: e.id });
   // For the picture only, as with a hidden wave: the real wave going out from the recorded source. locate() below never gets it.
   const s = (sea ??= buildSea(depth)), from = nearestSea((q) => depth[q]! > 0, e.source);
-  if (from >= 0) tell({ type: "hide-out", trip: tripTimes(s, from), source: e.source });
+  if (from >= 0) tell({ type: "hide-out", id: e.id, trip: tripTimes(s, from), source: e.source });
   const gauges = e.gauges.map((g) => ({ place: g.place, lat: g.lat, lon: g.lon, hours: g.minutes / 60 }));
   const found = locate(gauges.map((g, i) => ({ hours: g.hours, trip: trips[i]! })), settings);
   tell({ type: "event-solved", id: e.id, gauges, trips, found, broken: null });

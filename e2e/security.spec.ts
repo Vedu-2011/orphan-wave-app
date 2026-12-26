@@ -113,7 +113,7 @@ test("what the privacy page says: hiding a wave tells the host the part of the s
 
 test("what the privacy page says: the plainer globe, for a browser with no graphics chip, asks for nothing when a wave is hidden", async ({ baseURL }) => {
   const b = await chromium.launch({ args: ["--mute-audio", "--disable-gpu", "--disable-3d-apis"] }), page = await b.newPage({ baseURL, viewport: test.info().project.use.viewport! }), sent: string[] = [];
-  await page.goto("/privacy"); await expect(page.locator("main")).toContainText("most browsers fetch close-up pictures"); await expect(page.locator("main")).toContainText("sometimes almost the exact spot"); await expect(page.locator("main")).toContainText("or draws too slowly, the page uses a plainer globe instead, sometimes only after a few seconds. The plainer globe fetches none.");
+  await page.goto("/privacy"); await expect(page.locator("main")).toContainText("most browsers fetch close-up pictures"); await expect(page.locator("main")).toContainText("sometimes almost the exact spot"); await expect(page.locator("main")).toContainText("or draws too slowly, the page uses a plainer globe instead, sometimes only after a while. The plainer globe fetches none.");
   await page.goto("/"); await ready(page); await live(page); await page.waitForLoadState("networkidle");
   expect(await page.locator("canvas[role=img]").evaluate((c: HTMLCanvasElement) => !!c.getContext("2d"))).toBe(true);
   page.on("request", (r) => sent.push(new URL(r.url()).pathname));
@@ -135,6 +135,35 @@ test("what the privacy page says: a browser that hides its slow drawing starts o
   const p = (await spot(page, -12, 170))!; await page.mouse.click(p.x, p.y);
   await expect(page.locator(".stage")).toHaveAttribute("data-phase", "done", { timeout: 60_000 }); await page.waitForLoadState("networkidle");
   expect(sent).toEqual([]); await b.close();
+});
+
+test("what the privacy page says: the sound choice is the only thing kept, and it stays on the device", async ({ page, context }) => {
+  const sent: string[] = [], kept = () => page.evaluate(async () => ({ local: { ...localStorage }, session: { ...sessionStorage }, bases: (await indexedDB.databases()).length, copies: (await caches.keys()).length, cookies: document.cookie }));
+  const none = { local: {}, session: {}, bases: 0, copies: 0, cookies: "" }; await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/?wave=2398"); await expect(page.locator(".stage")).toHaveAttribute("data-phase", "done", { timeout: 60_000 }); await page.waitForLoadState("networkidle"); expect(await kept()).toEqual(none);
+  page.on("request", (r) => sent.push(r.url())); const button = page.getByRole("button", { name: "Sound", exact: true });
+  await button.click(); expect(await kept()).toEqual({ ...none, local: { "orphan-wave-sound": "on" } });
+  await page.locator(".time input").focus(); for (let i = 0; i < 10; i++) await page.keyboard.press("ArrowRight"); // notes play, and the slider asks for nothing either
+  await button.click(); expect(await kept()).toEqual({ ...none, local: { "orphan-wave-sound": "off" } }); await page.waitForTimeout(500); expect(sent).toEqual([]); expect(await context.cookies()).toEqual([]);
+  await page.goto("/privacy"); await expect(page.locator("main")).toContainText("If you turn the sound on or off, your browser saves that choice on your device, and it is not sent anywhere.");
+});
+
+test("what the privacy page says: Beat the app never sends your pin, and moving a clock asks only for its program", async ({ page }) => {
+  await page.addInitScript(() => { Math.random = () => .5; }); await page.emulateMedia({ reducedMotion: "reduce" });
+  const names: string[][] = [], sent: string[] = []; page.context().on("request", (r) => { if (!/^blob:/.test(r.url())) sent.push(`${r.method()} ${r.url().replace(/^https?:\/\/[^/]+/, "")}${r.postData() ?? ""}`); });
+  for (const turn of [-40, 0]) { // the same wave, with the pin in two far places
+    await page.goto("/"); await ready(page); await live(page); await page.waitForLoadState("networkidle"); sent.length = 0;
+    await page.locator(".versus").getByRole("button").click(); await expect(page.locator(".stage")).toHaveAttribute("data-phase", "guess", { timeout: 30_000 });
+    await page.evaluate((lon) => { const o = (window as unknown as { orphan: { lat: number; lon: number } }).orphan; o.lat = 0; o.lon = lon - 130; }, turn);
+    await page.locator("canvas[role=img]").focus(); await page.keyboard.press("Enter"); await page.getByRole("button", { name: "This is my guess" }).click();
+    await expect(page.locator(".stage")).toHaveAttribute("data-phase", "done", { timeout: 60_000 }); await page.waitForLoadState("networkidle"); names.push([...sent].sort());
+  }
+  expect(names[0]!.some((s) => s.includes("/data/tt/")), "the wave's maps").toBe(true); expect(names[0]!.some((s) => s.includes("/look/near/")), "close-up pictures, so a pin in their names would show").toBe(true); expect(names[1]).toEqual(names[0]);
+  for (const s of names[0]!) expect(s).toMatch(/^GET \/(data\/tt|look\/near|_next)\/[\w./-]+$/);
+  await page.goto("/?wave=2398"); await expect(page.locator(".stage")).toHaveAttribute("data-phase", "done", { timeout: 60_000 }); await page.waitForLoadState("networkidle"); sent.length = 0;
+  await page.getByRole("button", { name: "Move one gauge’s clock" }).click(); const clock = page.locator(".time input"); await clock.focus(); for (let i = 0; i < 6; i++) await page.keyboard.press("ArrowRight");
+  await page.waitForTimeout(1500); await page.waitForLoadState("networkidle"); expect(sent.length).toBeGreaterThan(0); for (const s of sent) expect(s).toMatch(/^GET \/_next\/static\/[\w./-]+\.js$/);
+  await expect(page.locator(".time output")).toHaveText("30 min late"); sent.length = 0; for (let i = 0; i < 4; i++) await page.keyboard.press("ArrowLeft"); await expect(page.locator(".time output")).toHaveText("10 min late"); await page.waitForTimeout(1000); expect(sent).toEqual([]); // only the first time
 });
 
 test("a saved report can run no script, even one written into the file", async ({ page }, info) => {

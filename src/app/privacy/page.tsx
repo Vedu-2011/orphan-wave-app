@@ -16,14 +16,17 @@ export default function Privacy() {
         <p>Those addresses can say something about what you did here:</p>
         <ul>
           <li><b>Which wave you opened.</b> Its number can be in the web address, and its gauges and the sea-floor pictures around it have their own files.</li>
-          <li><b>Which part of the sea you picked.</b> When you hide a wave on the globe, most browsers fetch close-up pictures of the sea floor around your spot, then around the middle between it and what the app found. If yours can’t use a graphics chip, or draws too slowly, the page uses a plainer globe instead, sometimes only after a few seconds. The plainer globe fetches none. The exact spot is not sent. But from the pictures asked for, someone could work out which part of the sea it was in, and sometimes almost the exact spot, above all near land.</li>
+          <li><b>Which part of the sea you picked.</b> When you hide a wave on the globe, most browsers fetch close-up pictures of the sea floor around your spot, then around the middle between it and what the app found. If yours can’t use a graphics chip, or draws too slowly, the page uses a plainer globe instead, sometimes only after a while. The plainer globe fetches none. The exact spot is not sent. But from the pictures asked for, someone could work out which part of the sea it was in, and sometimes almost the exact spot, above all near land.</li>
+          <li><b>That you played Beat the app.</b> The files asked for can show which wave you got, and hint at when you made your guess. Where you put your pin is not sent.</li>
+          <li><b>That you moved a gauge’s clock.</b> The first time, the page fetches the small program that does it. Which clock you moved, and how far, is not sent.</li>
           <li><b>That you ran a list.</b> The page then fetches the sea map, settings and globe picture it needs. Those files are the same for everybody and for the examples too, and nothing from your list is in the request. But from which files are asked for and when, someone could guess whether your list worked and roughly how long it was.</li>
         </ul>
         <p>How long Vercel keeps this is up to Vercel: see <a href="https://vercel.com/legal/privacy-notice">its privacy notice</a>.</p>
       </div></div></section>
       <section><div className="grid top-up"><div className="left"><h2>Cookies and tracking</h2></div><div className="right plain">
-        <p>The app sets no cookies and saves nothing in your browser’s storage. Your browser may keep copies of the site’s files and the addresses you visited, as it does for any site.</p>
-        <p>There are no ads and no visitor tracking. Nothing goes to an AI model. The maps, pictures and fonts all come from this site.</p>
+        <p>The app sets no cookies. If you turn the sound on or off, your browser saves that choice on your device, and it is not sent anywhere. You can remove it by clearing this site’s data. Some browsers forget it sooner by themselves, and so does a private window. The app saves nothing else in your browser’s storage.</p>
+        <p>Your browser may keep copies of the site’s files and the addresses you visited, as it does for any site.</p>
+        <p>There are no ads and no visitor tracking. Nothing goes to an AI model. The maps, pictures and fonts all come from this site, and the sounds are made on your device.</p>
         <p>If you tap a link to another site, that site can see you came from Orphan Wave, but not which wave you were looking at. After that, its own rules apply.</p>
       </div></div></section>
       <section><div className="grid top-up"><div className="left"><h2>On your own computer</h2></div><div className="right plain">
@@ -31,7 +34,7 @@ export default function Privacy() {
       </div></div></section>
       <section><div className="grid top-up"><div className="left"><h2>Kids, removal and questions</h2></div><div className="right plain">
         <p>Nobody has to say who they are or how old they are, and there is nowhere to sign up.</p>
-        <p>I hold nothing of yours to delete. To clear your side, clear this site’s files and history in your browser, and delete any report you saved.</p>
+        <p>I hold nothing of yours to delete. To clear your side, clear this site’s data and history in your browser, and delete any report you saved.</p>
         <p>Questions? Ask on <a href="https://github.com/Vedu-2011/orphan-wave-app/issues">the project’s GitHub page</a>. Posts there are public, so please leave out anything private.</p>
         <p>Last updated December 25, 2026. If the app changes what it does with your data, I will change this page too.</p>
       </div></div></section>

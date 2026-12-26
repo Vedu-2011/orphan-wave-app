@@ -1,16 +1,17 @@
 import { ClayGlobe, hasChip, type Clay } from "./clay";
-import { drawnLand, EMPTY, Globe } from "./globe";
+import { drawnLand, EMPTY, FOAM, Globe } from "./globe";
+import { PRESS_PX, type Press } from "./touch";
 import type { Spot } from "../engine/types";
 
 /** What the first screen needs from a globe. The clay one needs a graphics chip; the drawn one works anywhere. */
 export type View = {
   readonly clay: boolean; readonly radius: number;
   /** The magnifier over the pin, when it is open. */ readonly lens: { x: number; y: number; r: number; full: number; lean: number } | null; through(p: Spot): [number, number] | null;
-  /** Seconds the water has moved, and how much of it is drawn, 0 to 1. */ time: number; detail: number;
+  /** Seconds the water has moved, and how much of it is drawn, 0 to 1. */ time: number; detail: number; /** A finger on the water. */ press: Press | null; /** How bright each gauge still flashes, 0 to 1. */ hits: number[];
   resize(w: number, h: number, cx: number, cy: number, r: number, sharp?: number): void; look(at: Spot): void;
   project(p: Spot): [number, number] | null; place(x: number, y: number): Spot | null; onMap(p: Spot): boolean; isSea(p: Spot): boolean;
   /** Gets the sharper sea floor for the magnifier. */ sharpen(p: Spot): Promise<void>;
-  setDepth(d: Float32Array): void; setTrip(layer: number, trip: Float32Array): void; /** When the first wave is ready to show. */ first(): Promise<void>; setPatch(p: Int32Array | null, strength?: Float32Array | null): void; draw(s: Clay): void; close(): void;
+  setDepth(d: Float32Array): void; setTrip(layer: number, trip: Float32Array): void; /** When the first wave is ready to show. */ first(): Promise<void>; setPatch(p: Int32Array | null, strength?: Float32Array | null, map?: Uint8Array): void; draw(s: Clay): void; close(): void;
 };
 /** How long a wave waits for its smooth map before it is drawn from the plain one (ms). */ const PATIENCE = 250;
 class Clayed extends ClayGlobe {
@@ -52,7 +53,7 @@ class Clayed extends ClayGlobe {
 
 /** Same calls, drawn flat. */
 class Drawn implements View {
-  readonly clay = false; time = 0; detail = 0; readonly lens = null; private g: Globe | null = null; private trips: Float32Array[] = []; private patch: Int32Array | null = null; private strength: Float32Array | null = null; private land: ImageBitmap | null = null;
+  readonly clay = false; time = 0; detail = 0; press: Press | null = null; hits: number[] = []; readonly lens = null; private g: Globe | null = null; private trips: Float32Array[] = []; private patch: Int32Array | null = null; private strength: Float32Array | null = null; private land: ImageBitmap | null = null;
   private box: [number, number, number, number, number] = [0, 0, 0, 0, 0]; private at: Spot = { lat: 0, lon: 0 };
   /** While it turns it is drawn coarsely, then once more in full. */ private rest = 0; private last: (() => void) | null = null;
   constructor(private canvas: HTMLCanvasElement) {}
@@ -73,8 +74,12 @@ class Drawn implements View {
   dress(land: ImageBitmap) { this.land = land; if (this.g) { this.g.land = land; this.g.look(this.at); this.last?.(); } }
   draw(s: Clay) {
     this.last = () => this.draw(s);
-    this.g?.draw({ ...EMPTY, gauges: s.beads.map((b) => ({ lat: b.lat, lon: b.lon, label: "", bad: b.bad, waiting: !b.bad && b.lit < .5 })), pin: s.pin, drop: 1 - Math.min(1, s.fall), source: s.source, patch: s.patch > 0 ? this.patch : null, strength: this.strength,
+    this.g?.draw({ ...EMPTY, gauges: s.beads.map((b) => ({ lat: b.lat, lon: b.lon, label: "", bad: b.bad, waiting: !b.bad && b.lit < .5 })), pin: s.pin, drop: 1 - Math.min(1, s.fall), source: s.source, guess: s.guess, patch: s.patch > 0 ? this.patch : null, strength: this.strength,
       rings: s.lift > .1 ? s.waves.flatMap((w) => (this.trips[w.layer] ? [{ trip: this.trips[w.layer]!, hours: w.hours, hot: s.out > .5 }] : [])) : [] });
+    const ink = this.canvas.getContext("2d", { willReadFrequently: true }); /* the first call decides, so it asks for the same as globe.ts: off the pretend chip */ if (ink) s.beads.forEach((b, i) => { const k = this.hits[i], q = k && !b.bad ? this.project(b) : null; if (!k || !q) return; const light = ink.createRadialGradient(...q, 0, ...q, 22); light.addColorStop(0, `rgba(255,244,214,${.85 * k})`); light.addColorStop(1, "rgba(255,244,214,0)"); ink.fillStyle = light; ink.beginPath(); ink.arc(...q, 22, 0, 7); ink.fill(); });
+    const f = this.press, at = f && (f.deep > 0 || f.splash < 1) ? this.project(f.at) : null, g = at && ink; if (!f || !at || !g) return;
+    const dip = g.createRadialGradient(...at, 0, ...at, PRESS_PX * 1.4); dip.addColorStop(0, `rgba(6,22,48,${.5 * f.deep})`); dip.addColorStop(1, "rgba(6,22,48,0)"); g.fillStyle = dip; g.beginPath(); g.arc(...at, PRESS_PX * 1.4, 0, 7); g.fill();
+    if (f.splash < 1) { g.globalAlpha = (1 - f.splash) ** 2; g.strokeStyle = FOAM; g.lineWidth = 2.5; for (const k of [1, .55]) { g.beginPath(); g.arc(...at, PRESS_PX * (.45 + 2.1 * (1 - (1 - f.splash) ** 2)) * k, 0, 7); g.stroke(); } g.globalAlpha = 1; }
   }
   close() { clearTimeout(this.rest); }
 }

@@ -19,8 +19,8 @@ export type Tell =
   | { type: "opened"; depth: Float32Array; settings: Settings; events: EventFile[]; typicalClockErrorMin: number }
   | { type: "ready"; id: number }
   | ({ type: "event-solved"; id: number } & Solved)
-  /** The wave on its way out from the hidden spot or the recorded source, for the picture. The search never sees it. */
-  | { type: "hide-out"; trip: Float32Array; source: Spot }
+  /** The wave on its way out from the hidden spot or the recorded source, for the picture. The search never sees it. `id`: which real wave, none for a hidden one. */
+  | { type: "hide-out"; id?: number; trip: Float32Array; source: Spot }
   | { type: "hide-step"; done: number; of: number }
   | ({ type: "hide-solved"; source: Spot } & Solved)
   | { type: "not-sea"; cutOff: boolean }

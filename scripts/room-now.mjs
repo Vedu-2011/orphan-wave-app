@@ -1,0 +1,7 @@
+// Where everything sits on a small phone after an answer, and how long the page is. node scripts/room-now.mjs [url] [width] [height]
+import { chromium } from "@playwright/test";
+const [url="http://localhost:3166",w="375",h="667"]=process.argv.slice(2), b = await chromium.launch({ args: ["--use-angle=metal","--enable-gpu","--ignore-gpu-blocklist","--mute-audio"] }), p = await b.newPage({ viewport:{width:+w,height:+h}, reducedMotion:"reduce", hasTouch:true,isMobile:true,deviceScaleFactor:2 });
+await p.goto(url); await p.waitForSelector('.stage[data-phase="ready"][data-live="true"]'); console.log("page", await p.evaluate(()=>[document.documentElement.scrollHeight, ...[...document.querySelectorAll("main>*")].map(e=>(e.className||e.tagName)+" "+Math.round(e.getBoundingClientRect().height))].join(" | ")));
+await p.locator(".stage button",{hasText:/^Try a real one/}).click(); await p.waitForSelector('.stage[data-phase="done"]',{timeout:60000}); await p.waitForTimeout(600);
+console.log(await p.evaluate(()=>[...document.querySelectorAll(".stage, .stage *")].filter(e=>e.getBoundingClientRect().height>0&&(e.className||e.tagName==="BUTTON"||e.tagName==="IMG")&&!["svg","path"].includes(e.tagName)).map(e=>{const r=e.getBoundingClientRect();return `${e.tagName}.${e.className} x${Math.round(r.x)} y${Math.round(r.y)} ${Math.round(r.width)}x${Math.round(r.height)}`}).join("\n")));
+await b.close();

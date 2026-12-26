@@ -13,7 +13,7 @@ export type Scene = {
   gauges: Mark[]; labels: boolean;
   /** hours each ring has run back from its gauge; below 0 = not started */
   rings: { trip: Float32Array; hours: number; /** the one wave going out, in the wave colour */ hot?: boolean }[];
-  patch: Int32Array | null; /** how well each square of it fits, 0..1 */ strength?: Float32Array | null; pin: Spot | null; /** 0..1, how far the pin has dropped */ drop: number; source: Spot | null;
+  patch: Int32Array | null; /** how well each square of it fits, 0..1 */ strength?: Float32Array | null; pin: Spot | null; /** 0..1, how far the pin has dropped */ drop: number; source: Spot | null; /** the pin a visitor put in, in the game */ guess?: Spot | null;
 };
 export const EMPTY: Scene = { gauges: [], labels: false, rings: [], patch: null, pin: null, drop: 1, source: null };
 
@@ -117,6 +117,7 @@ export class Globe {
     g.drawImage(this.dry, this.cx - this.radius, this.cy - this.radius, this.radius * 2, this.radius * 2);
     this.paintGauges(g, s);
     if (s.source) this.paintSource(g, s.source, s.pin);
+    if (s.guess) this.paintPin(g, s.guess, 1, ["#ffffff", "#e9dcc6"]);
     if (s.pin) this.paintPin(g, s.pin, s.drop);
   }
   /** The glow has a sheet of its own. It is drawn again only when the area or the view changes. */ private glow = document.createElement("canvas"); private sheetOf: Int32Array | null = null; /** worked out once for each answer */ private map: Uint8Array | null = null; private glowOf: Int32Array | null = null;
@@ -124,15 +125,15 @@ export class Globe {
     if (this.sheetOf !== patch) { this.fillSheet(patch, strength); this.sheetOf = patch; }
     g.drawImage(this.glow, this.cx - this.radius, this.cy - this.radius, this.radius * 2, this.radius * 2);
   }
-  /** Warm, pale light in the water, brightest where the clocks agree best, as on the clay globe. */
+  /** Lit blue water, palest where the clocks agree best, as on the clay globe. */
   private fillSheet(patch: Int32Array, strength: Float32Array | null) {
     if (this.glowOf !== patch) { this.glowOf = patch; this.map = glowMap(patch, strength); }
     const map = this.map!, size = Math.max(2, Math.ceil(this.radius * (this.rough ? .7 : 2))), img = new ImageData(size, size), px = img.data;
     this.each(size, (i, lat, lon) => {
       const fr = Math.min(ROWS - 1.001, Math.max(0, (lat + 74.75) * 2)), fc = (lon + 179.75) * 2 + COLS, r = Math.floor(fr), c = Math.floor(fc), ty = fr - r, tx = fc - c, a = (r * COLS + c % COLS) * 2, b = (r * COLS + (c + 1) % COLS) * 2, up = COLS * 2;
       const at = (k: number) => ((map[a + k]! * (1 - tx) + map[b + k]! * tx) * (1 - ty) + (map[a + up + k]! * (1 - tx) + map[b + up + k]! * tx) * ty) / 255;
-      const end = Math.max(0, Math.min(1, (78 - Math.abs(lat)) / 3)), t = Math.max(0, Math.min(1, (at(0) * end * end * (3 - 2 * end) - .22) / .48)), much = at(1) ** 1.5; if (!t) return; const g = Math.max(0, Math.min(1, (much - .06) / .74)), gold = .07 + .93 * g * g * (3 - 2 * g);
-      px[i] = 104 + 151 * gold; px[i + 1] = 200 + 22 * gold; px[i + 2] = 232 - 100 * gold; px[i + 3] = 255 * t * t * (3 - 2 * t) * (.46 + .24 * gold);
+      const end = Math.max(0, Math.min(1, (78 - Math.abs(lat)) / 3)), t = Math.max(0, Math.min(1, (at(0) * end * end * (3 - 2 * end) - .22) / .48)), g = Math.max(0, Math.min(1, (at(1) - .05) / .9)), pale = g * g * (3 - 2 * g); if (!t) return;
+      px[i] = 41 + 163 * pale; px[i + 1] = 168 + 79 * pale; px[i + 2] = 230 + 12 * pale; px[i + 3] = 255 * t * t * (3 - 2 * t) * (.58 + .20 * pale);
     });
     this.glow.width = this.glow.height = size; this.glow.getContext("2d", { willReadFrequently: true })!.putImageData(img, 0, 0); // kept off the pretend chip too, or the first answer waits 4 seconds
   }
@@ -203,12 +204,12 @@ export class Globe {
     if (q) { g.beginPath(); g.moveTo(q[0], q[1]); g.lineTo(p[0], p[1]); g.setLineDash([2, 5]); g.lineWidth = 2; g.strokeStyle = CHART; g.stroke(); g.setLineDash([]); }
     this.shadow(g, () => { g.beginPath(); g.arc(p[0], p[1], 8, 0, 7); g.lineWidth = 5.4; g.strokeStyle = "#2a1b16"; g.stroke(); g.lineWidth = 2.6; g.strokeStyle = CHART; g.stroke(); });
   }
-  private paintPin(g: CanvasRenderingContext2D, at: Spot, drop: number) {
+  private paintPin(g: CanvasRenderingContext2D, at: Spot, drop: number, ink = ["#f2592c", MARK]) {
     const p = this.project(at);
     if (!p) return;
     const y = p[1] - (1 - drop) * 90;
     g.globalAlpha = Math.min(1, drop * 2.5);
-    const skin = g.createRadialGradient(p[0] - 4, y - 35, 1, p[0], y - 30, 17); skin.addColorStop(0, "#f2592c"); skin.addColorStop(1, MARK);
+    const skin = g.createRadialGradient(p[0] - 4, y - 35, 1, p[0], y - 30, 17); skin.addColorStop(0, ink[0]!); skin.addColorStop(1, ink[1]!);
     this.shadow(g, () => { g.beginPath(); g.moveTo(p[0], y); g.bezierCurveTo(p[0] - 3, y - 11, p[0] - 12, y - 18, p[0] - 12, y - 30); g.arc(p[0], y - 30, 12, Math.PI, 0); g.bezierCurveTo(p[0] + 12, y - 18, p[0] + 3, y - 11, p[0], y); g.closePath(); g.fillStyle = skin; g.fill(); });
     g.globalAlpha = 1;
   }
